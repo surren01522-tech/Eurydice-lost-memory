@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using Unity.Collections;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Eurydice.Gameplay.Environment
 {
@@ -30,19 +32,19 @@ namespace Eurydice.Gameplay.Environment
         private Mesh _mesh;
         private Material _material;
 
-        private readonly struct FaceSurface
+        private readonly struct SurfaceTriangle
         {
-            public readonly Vector3 Center, Normal, Tangent, Bitangent;
-            public readonly float HalfWidth, HalfHeight;
+            public readonly int A, B, C;
+            public readonly Vector3 Normal;
+            public readonly float Area;
 
-            public FaceSurface(Vector3 center, Vector3 normal, Vector3 tangent, float halfWidth, float halfHeight)
+            public SurfaceTriangle(int a, int b, int c, Vector3 normal, float area)
             {
-                Center = center;
+                A = a;
+                B = b;
+                C = c;
                 Normal = normal;
-                Tangent = tangent;
-                Bitangent = Vector3.Cross(normal, tangent).normalized;
-                HalfWidth = halfWidth;
-                HalfHeight = halfHeight;
+                Area = area;
             }
         }
 
@@ -57,11 +59,18 @@ namespace Eurydice.Gameplay.Environment
             Shader shader = Shader.Find("Eurydice/URP Moss Ground Sway");
             if (shader == null) return;
 
-            Bounds sourceBounds = source.sharedMesh.bounds;
+#if !UNITY_EDITOR
+            if (!source.sharedMesh.isReadable)
+            {
+                ClearPreview();
+                Debug.LogWarning($"Enable Read/Write on '{source.sharedMesh.name}' to build surface moss in a player build.", this);
+                return;
+            }
+#endif
             EnsurePreview();
             EnsureMaterial(shader);
             DestroyObject(_mesh);
-            _mesh = BuildMesh(sourceBounds);
+            _mesh = BuildMesh(source.sharedMesh);
             _mesh.name = "Object Moss Surface Mesh";
             _mesh.hideFlags = HideFlags.DontSave;
             _preview.GetComponent<MeshFilter>().sharedMesh = _mesh;
@@ -97,76 +106,123 @@ namespace Eurydice.Gameplay.Environment
             _material.SetFloat("_WindSpeed", 1.1f);
         }
 
-        private Mesh BuildMesh(Bounds bounds)
+        private Mesh BuildMesh(Mesh source)
         {
-            List<FaceSurface> selected = CollectSelectedFaces(bounds);
-            var vertices = new List<Vector3>(); var colors = new List<Color>();
-            var uvs = new List<Vector2>(); var triangles = new List<int>();
-            var random = new System.Random(seed); int remainingBlades = maximumBladeCount;
+#if UNITY_EDITOR
+            using var meshData = UnityEditor.MeshUtility.AcquireReadOnlyMeshData(source);
+#else
+            using var meshData = Mesh.AcquireReadOnlyMeshData(source);
+#endif
+            Mesh.MeshData data = meshData[0];
+            using var positions = new NativeArray<Vector3>(data.vertexCount, Allocator.Temp);
+            using var normals = new NativeArray<Vector3>(data.vertexCount, Allocator.Temp);
+            data.GetVertices(positions);
+            bool hasNormals = data.HasVertexAttribute(VertexAttribute.Normal);
+            if (hasNormals)
+                data.GetNormals(normals);
 
-            foreach (FaceSurface surface in selected)
+            List<SurfaceTriangle> surfaces = CollectTriangles(data, positions);
+            var vertices = new List<Vector3>();
+            var colors = new List<Color>();
+            var uvs = new List<Vector2>();
+            var triangles = new List<int>();
+            var random = new System.Random(seed);
+            float totalArea = 0f;
+            foreach (SurfaceTriangle surface in surfaces)
+                totalArea += surface.Area;
+
+            int bladeTotal = Mathf.Min(maximumBladeCount, Mathf.RoundToInt(totalArea * bladesPerSquareMeter));
+            float coveredArea = 0f;
+            int bladesAdded = 0;
+            Color moss = new(mossDark.r, mossDark.g, mossDark.b, 0f);
+            foreach (SurfaceTriangle surface in surfaces)
             {
-                AddSurfaceQuad(vertices, colors, uvs, triangles, surface);
-                float normalScale = DirectionScale(surface.Normal);
-                float tangentScale = DirectionScale(surface.Tangent);
-                float bitangentScale = DirectionScale(surface.Bitangent);
-                float area = surface.HalfWidth * 2f * tangentScale
-                    * surface.HalfHeight * 2f * bitangentScale;
-                int bladeCount = Mathf.Min(remainingBlades, Mathf.RoundToInt(area * bladesPerSquareMeter));
-                remainingBlades -= bladeCount;
-                for (int i = 0; i < bladeCount; i++)
+                Vector3 a = positions[surface.A];
+                Vector3 b = positions[surface.B];
+                Vector3 c = positions[surface.C];
+                Vector3 normalA = hasNormals ? normals[surface.A] : surface.Normal;
+                Vector3 normalB = hasNormals ? normals[surface.B] : surface.Normal;
+                Vector3 normalC = hasNormals ? normals[surface.C] : surface.Normal;
+
+                int start = vertices.Count;
+                vertices.Add(a + WorldNormalOffset(normalA, surfaceOffset));
+                vertices.Add(b + WorldNormalOffset(normalB, surfaceOffset));
+                vertices.Add(c + WorldNormalOffset(normalC, surfaceOffset));
+                colors.Add(moss); colors.Add(moss); colors.Add(moss);
+                uvs.Add(Vector2.zero); uvs.Add(Vector2.right); uvs.Add(Vector2.up);
+                triangles.Add(start); triangles.Add(start + 1); triangles.Add(start + 2);
+
+                coveredArea += surface.Area;
+                int bladeTarget = Mathf.Min(bladeTotal, Mathf.RoundToInt(coveredArea / totalArea * bladeTotal));
+                while (bladesAdded < bladeTarget)
                 {
-                    float x = Mathf.Lerp(-surface.HalfWidth, surface.HalfWidth, (float)random.NextDouble());
-                    float y = Mathf.Lerp(-surface.HalfHeight, surface.HalfHeight, (float)random.NextDouble());
-                    Vector3 root = surface.Center + surface.Normal * ((surfaceOffset + 0.002f) / normalScale)
-                        + surface.Tangent * x + surface.Bitangent * y;
-                    float worldHeight = bladeHeight * Mathf.Lerp(0.55f, 1.35f, (float)random.NextDouble());
-                    float angle = (float)random.NextDouble() * Mathf.PI;
-                    Vector3 side = (surface.Tangent * Mathf.Cos(angle) + surface.Bitangent * Mathf.Sin(angle)).normalized;
-                    float height = worldHeight / normalScale;
-                    float worldWidth = worldHeight * Mathf.Lerp(0.07f, 0.13f, (float)random.NextDouble());
-                    float width = worldWidth / DirectionScale(side);
-                    AddBlade(vertices, colors, uvs, triangles, root, side, surface.Normal, width, height);
+                    float u = (float)random.NextDouble();
+                    float v = (float)random.NextDouble();
+                    if (u + v > 1f) { u = 1f - u; v = 1f - v; }
+                    Vector3 normal = (normalA * (1f - u - v) + normalB * u + normalC * v).normalized;
+                    if (normal.sqrMagnitude < 0.001f) normal = surface.Normal;
+                    Vector3 root = a + (b - a) * u + (c - a) * v + WorldNormalOffset(normal, surfaceOffset + 0.002f);
+                    Vector3 bladeUp = WorldNormalOffset(normal, 1f);
+                    Vector3 worldNormal = transform.TransformVector(bladeUp).normalized;
+                    Vector3 worldEdge = transform.TransformVector(b - a);
+                    Vector3 tangent = Vector3.ProjectOnPlane(worldEdge, worldNormal).normalized;
+                    if (tangent.sqrMagnitude < 0.001f)
+                        tangent = Vector3.Cross(worldNormal, Mathf.Abs(worldNormal.y) < 0.9f ? Vector3.up : Vector3.right).normalized;
+                    Vector3 worldSide = Quaternion.AngleAxis((float)random.NextDouble() * 180f, worldNormal) * tangent;
+                    Vector3 side = transform.InverseTransformVector(worldSide);
+                    float height = bladeHeight * Mathf.Lerp(0.55f, 1.35f, (float)random.NextDouble());
+                    float width = height * Mathf.Lerp(0.07f, 0.13f, (float)random.NextDouble());
+                    AddBlade(vertices, colors, uvs, triangles, root, side, bladeUp, width, height);
+                    bladesAdded++;
                 }
-                if (remainingBlades <= 0) break;
             }
 
-            Mesh mesh = new() { indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+            Mesh mesh = new() { indexFormat = IndexFormat.UInt32 };
             mesh.SetVertices(vertices); mesh.SetColors(colors); mesh.SetUVs(0, uvs);
             mesh.SetTriangles(triangles, 0); mesh.RecalculateNormals(); mesh.RecalculateBounds();
             return mesh;
         }
 
-        private List<FaceSurface> CollectSelectedFaces(Bounds bounds)
+        private List<SurfaceTriangle> CollectTriangles(Mesh.MeshData data, NativeArray<Vector3> positions)
         {
-            var result = new List<FaceSurface>(); Vector3 c = bounds.center; Vector3 e = bounds.extents;
-            if (faces.HasFlag(MossFaces.Top)) result.Add(new FaceSurface(c + Vector3.up * e.y, Vector3.up, Vector3.right, e.x, e.z));
-            if (faces.HasFlag(MossFaces.Bottom)) result.Add(new FaceSurface(c + Vector3.down * e.y, Vector3.down, Vector3.right, e.x, e.z));
-            if (faces.HasFlag(MossFaces.Left)) result.Add(new FaceSurface(c + Vector3.left * e.x, Vector3.left, Vector3.up, e.y, e.z));
-            if (faces.HasFlag(MossFaces.Right)) result.Add(new FaceSurface(c + Vector3.right * e.x, Vector3.right, Vector3.up, e.y, e.z));
-            if (faces.HasFlag(MossFaces.Front)) result.Add(new FaceSurface(c + Vector3.forward * e.z, Vector3.forward, Vector3.right, e.x, e.y));
-            if (faces.HasFlag(MossFaces.Back)) result.Add(new FaceSurface(c + Vector3.back * e.z, Vector3.back, Vector3.right, e.x, e.y));
-            return result;
+            var surfaces = new List<SurfaceTriangle>();
+            for (int submesh = 0; submesh < data.subMeshCount; submesh++)
+            {
+                SubMeshDescriptor descriptor = data.GetSubMesh(submesh);
+                if (descriptor.topology != MeshTopology.Triangles)
+                    continue;
+
+                using var indices = new NativeArray<int>(descriptor.indexCount, Allocator.Temp);
+                data.GetIndices(indices, submesh);
+                for (int i = 0; i + 2 < indices.Length; i += 3)
+                {
+                    int a = indices[i], b = indices[i + 1], c = indices[i + 2];
+                    Vector3 ab = positions[b] - positions[a];
+                    Vector3 ac = positions[c] - positions[a];
+                    Vector3 normal = Vector3.Cross(ab, ac).normalized;
+                    if ((faces & GetFace(normal)) == MossFaces.None)
+                        continue;
+
+                    float area = Vector3.Cross(transform.TransformVector(ab), transform.TransformVector(ac)).magnitude * 0.5f;
+                    if (area > 0.000001f)
+                        surfaces.Add(new SurfaceTriangle(a, b, c, normal, area));
+                }
+            }
+            return surfaces;
         }
 
-        private void AddSurfaceQuad(List<Vector3> vertices, List<Color> colors, List<Vector2> uvs,
-            List<int> triangles, FaceSurface surface)
+        private static MossFaces GetFace(Vector3 normal)
         {
-            int start = vertices.Count;
-            Vector3 center = surface.Center + surface.Normal * (surfaceOffset / DirectionScale(surface.Normal));
-            Vector3 u = surface.Tangent * surface.HalfWidth; Vector3 v = surface.Bitangent * surface.HalfHeight;
-            vertices.Add(center - u - v); vertices.Add(center + u - v);
-            vertices.Add(center + u + v); vertices.Add(center - u + v);
-            Color moss = new(mossDark.r, mossDark.g, mossDark.b, 0f);
-            for (int i = 0; i < 4; i++) colors.Add(moss);
-            uvs.Add(Vector2.zero); uvs.Add(Vector2.right); uvs.Add(Vector2.one); uvs.Add(Vector2.up);
-            triangles.Add(start); triangles.Add(start + 1); triangles.Add(start + 2);
-            triangles.Add(start); triangles.Add(start + 2); triangles.Add(start + 3);
+            float x = Mathf.Abs(normal.x), y = Mathf.Abs(normal.y), z = Mathf.Abs(normal.z);
+            if (y >= x && y >= z) return normal.y >= 0f ? MossFaces.Top : MossFaces.Bottom;
+            if (x >= z) return normal.x >= 0f ? MossFaces.Right : MossFaces.Left;
+            return normal.z >= 0f ? MossFaces.Front : MossFaces.Back;
         }
 
-        private float DirectionScale(Vector3 localDirection)
+        private Vector3 WorldNormalOffset(Vector3 localNormal, float distance)
         {
-            return Mathf.Max(transform.TransformVector(localDirection.normalized).magnitude, 0.0001f);
+            Vector3 worldNormal = transform.worldToLocalMatrix.transpose.MultiplyVector(localNormal).normalized;
+            return transform.InverseTransformVector(worldNormal * distance);
         }
 
         private static void AddBlade(List<Vector3> vertices, List<Color> colors, List<Vector2> uvs,

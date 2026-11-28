@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 902163645516000884}
   - component: {fileID: 7749868402899333086}
   - component: {fileID: 5072901120281847047}
+  - component: {fileID: 8907126500778314500}
   m_Layer: 0
   m_Name: PlayerFollowCamera
   m_TagString: Untagged
@@ -19,6 +20,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &8907126500778314500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2070925441746177671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7cd564c43e6479c98e601090a6bd935, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  minDistance: 2
+  maxDistance: 7
+  distancePerNotch: 0.45
+  smoothTime: 0.12
 --- !u!4 &2070925441746177912
 Transform:
   m_ObjectHideFlags: 0
