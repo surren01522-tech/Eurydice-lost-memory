@@ -1,3 +1,4 @@
+using Unity.Cinemachine;
 using UnityEngine;
 
 namespace Eurydice.Gameplay.Player
@@ -74,7 +75,6 @@ namespace Eurydice.Gameplay.Player
             _characterController = GetComponent<CharacterController>();
             _input = GetComponent<EurydiceInputReader>();
             animator ??= GetComponentInChildren<Animator>();
-            cameraTransform ??= Camera.main != null ? Camera.main.transform : null;
 
             if (cameraTarget != null)
             {
@@ -197,11 +197,33 @@ namespace Eurydice.Gameplay.Player
                 return Vector3.zero;
             }
 
-            Vector3 forward = cameraTransform != null ? cameraTransform.forward : Vector3.forward;
-            Vector3 right = cameraTransform != null ? cameraTransform.right : Vector3.right;
-            forward.y = 0f;
-            right.y = 0f;
-            return (forward.normalized * input.y + right.normalized * input.x).normalized;
+            Transform view = ResolveMovementView();
+            Vector3 forward = view != null ? Vector3.ProjectOnPlane(view.forward, Vector3.up) : Vector3.forward;
+            if (forward.sqrMagnitude < 0.0001f)
+                forward = Vector3.Cross(Vector3.ProjectOnPlane(view.right, Vector3.up), Vector3.up);
+
+            forward.Normalize();
+            Vector3 right = Vector3.Cross(Vector3.up, forward);
+            return (forward * input.y + right * input.x).normalized;
+        }
+
+        private Transform ResolveMovementView()
+        {
+            if (cameraTransform != null && cameraTransform.gameObject.activeInHierarchy)
+                return cameraTransform;
+
+            Camera main = Camera.main;
+            if (main != null && main.TryGetComponent(out CinemachineBrain mainBrain) && mainBrain.isActiveAndEnabled)
+                return main.transform;
+
+            for (int i = 0; i < CinemachineBrain.ActiveBrainCount; i++)
+            {
+                Camera output = CinemachineBrain.GetActiveBrain(i).OutputCamera;
+                if (output != null && output.isActiveAndEnabled && output.gameObject.scene == gameObject.scene)
+                    return output.transform;
+            }
+
+            return main != null ? main.transform : cameraTarget;
         }
 
         private void UpdateRotation(Vector3 moveDirection)

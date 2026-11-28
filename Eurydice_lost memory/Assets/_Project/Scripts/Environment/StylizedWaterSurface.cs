@@ -41,7 +41,16 @@ namespace Eurydice.Gameplay.Environment
         [SerializeField, Range(0.02f, 0.5f)] private float rippleWidth = 0.14f;
         [SerializeField, Range(0f, 0.2f)] private float rippleHeight = 0.045f;
 
-        [Header("Mesh Quality")]
+        private enum SurfaceShape
+        {
+            Rectangle,
+            Circle
+        }
+
+        private const float SurfaceRadius = 5f;
+
+        [Header("Mesh Shape")]
+        [SerializeField] private SurfaceShape surfaceShape;
         [SerializeField, Range(8, 128)] private int subdivisions = 64;
 
         private struct RippleState
@@ -95,8 +104,13 @@ namespace Eurydice.Gameplay.Environment
             Vector3 velocity = (position - _lastPlayerPosition) / Mathf.Max(Time.deltaTime, 0.0001f);
             velocity.y = 0f;
             if (velocity.magnitude > 12f) velocity = Vector3.zero;
-            float verticalDistance = Mathf.Abs(position.y - transform.position.y);
-            bool inWater = verticalDistance < interactionDepth;
+            float verticalDistance = Mathf.Abs(Vector3.Dot(position - transform.position, transform.up));
+            Vector3 localPosition = transform.InverseTransformPoint(position);
+            var footprint = new Vector2(localPosition.x, localPosition.z);
+            bool insideSurface = surfaceShape == SurfaceShape.Circle
+                ? footprint.sqrMagnitude <= SurfaceRadius * SurfaceRadius
+                : Mathf.Abs(footprint.x) <= SurfaceRadius && Mathf.Abs(footprint.y) <= SurfaceRadius;
+            bool inWater = insideSurface && verticalDistance < interactionDepth;
             Vector2 currentPosition = new(position.x, position.z);
             bool movedFarEnough = Vector2.Distance(currentPosition, _lastRipplePosition) >= rippleSpacing;
 
@@ -204,8 +218,16 @@ namespace Eurydice.Gameplay.Environment
                 {
                     float u = x / (float)resolution;
                     float v = z / (float)resolution;
-                    vertices.Add(new Vector3((u - 0.5f) * 10f, 0f, (v - 0.5f) * 10f));
-                    uvs.Add(new Vector2(u, v));
+                    Vector2 point = new Vector2(u * 2f - 1f, v * 2f - 1f);
+                    if (surfaceShape == SurfaceShape.Circle)
+                    {
+                        // Map the quad grid onto a disk without collapsing the center or perimeter.
+                        point = new Vector2(
+                            point.x * Mathf.Sqrt(1f - point.y * point.y * 0.5f),
+                            point.y * Mathf.Sqrt(1f - point.x * point.x * 0.5f));
+                    }
+                    vertices.Add(new Vector3(point.x * SurfaceRadius, 0f, point.y * SurfaceRadius));
+                    uvs.Add(point * 0.5f + Vector2.one * 0.5f);
                 }
             }
             for (int z = 0; z < resolution; z++)
@@ -217,7 +239,7 @@ namespace Eurydice.Gameplay.Environment
                     triangles.Add(i + 1); triangles.Add(i + resolution + 1); triangles.Add(i + resolution + 2);
                 }
             }
-            _waterMesh = new Mesh { name = "Stylized Water Grid", indexFormat = UnityEngine.Rendering.IndexFormat.UInt32, hideFlags = HideFlags.DontSave };
+            _waterMesh = new Mesh { name = $"Stylized Water {surfaceShape}", indexFormat = UnityEngine.Rendering.IndexFormat.UInt32, hideFlags = HideFlags.DontSave };
             _waterMesh.SetVertices(vertices);
             _waterMesh.SetUVs(0, uvs);
             _waterMesh.SetTriangles(triangles, 0);

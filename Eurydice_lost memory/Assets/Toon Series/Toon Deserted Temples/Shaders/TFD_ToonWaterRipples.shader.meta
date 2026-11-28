@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: ac6d0254eb95b5c488a858cf85980f1d
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 295189
+  packageName: Toon Deserted Temples
+  packageVersion: 1.0.3
+  assetPath: Assets/Toon Series/Toon Deserted Temples/Shaders/TFD_ToonWaterRipples.shader
+  uploadId: 970994

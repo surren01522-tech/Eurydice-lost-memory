@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: bd057a6c141731c4b80c1cc648bdae8f
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 295189
+  packageName: Toon Deserted Temples
+  packageVersion: 1.0.3
+  assetPath: Assets/Toon Series/Toon Deserted Temples/Shaders/TFD_CustomToon.shader
+  uploadId: 970994
