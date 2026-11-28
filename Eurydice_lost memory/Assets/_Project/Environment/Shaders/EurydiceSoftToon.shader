@@ -35,6 +35,8 @@ Shader "Eurydice/Soft Toon Lit"
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #pragma multi_compile_fog
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
+            #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #pragma multi_compile_instancing
             #pragma multi_compile_local_fragment _ _ALPHATEST_ON
             #pragma multi_compile_local_fragment _ _EMISSION
@@ -65,6 +67,9 @@ Shader "Eurydice/Soft Toon Lit"
                 float3 positionWS : TEXCOORD1;
                 half3 normalWS : TEXCOORD2;
                 half fogFactor : TEXCOORD3;
+                #if defined(_ADDITIONAL_LIGHTS_VERTEX)
+                    half3 vertexLight : TEXCOORD5;
+                #endif
                 #if defined(_MAIN_LIGHT_SHADOWS_SCREEN)
                     float4 screenShadow : TEXCOORD4;
                 #endif
@@ -82,6 +87,9 @@ Shader "Eurydice/Soft Toon Lit"
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);
                 output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
                 output.fogFactor = ComputeFogFactor(position.positionCS.z);
+                #if defined(_ADDITIONAL_LIGHTS_VERTEX)
+                    output.vertexLight = VertexLighting(position.positionWS, output.normalWS);
+                #endif
                 #if defined(_MAIN_LIGHT_SHADOWS_SCREEN)
                     output.screenShadow = GetShadowCoord(position);
                 #endif
@@ -111,6 +119,19 @@ Shader "Eurydice/Soft Toon Lit"
                 half3 tint = lerp(_ShadeTint.rgb, _SunTint.rgb, band);
                 half3 sunlight = key.color * (0.34h * band);
                 half3 color = albedo.rgb * tint * (fill + sunlight);
+                #if defined(_ADDITIONAL_LIGHTS)
+                    InputData inputData = (InputData)0;
+                    inputData.positionWS = input.positionWS;
+                    inputData.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(input.positionCS);
+                    uint lightCount = GetAdditionalLightsCount();
+                    LIGHT_LOOP_BEGIN(lightCount)
+                        Light localLight = GetAdditionalLight(lightIndex, inputData.positionWS);
+                        half facingLight = saturate(dot(normalWS, localLight.direction));
+                        color += albedo.rgb * localLight.color * saturate(localLight.distanceAttenuation) * facingLight;
+                    LIGHT_LOOP_END
+                #elif defined(_ADDITIONAL_LIGHTS_VERTEX)
+                    color += albedo.rgb * input.vertexLight;
+                #endif
 
                 half3 viewDir = GetWorldSpaceNormalizeViewDir(input.positionWS);
                 half edge = 1.0h - saturate(dot(normalWS, viewDir));

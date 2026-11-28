@@ -10,12 +10,15 @@ namespace Eurydice.Gameplay.Progression
         [SerializeField] private ChapterProgress progress;
         [SerializeField] private GameObject unlitVisual;
         [SerializeField] private GameObject litVisual;
+        [SerializeField] private bool allowExtinguish;
         [SerializeField] private UnityEvent onLit;
         [SerializeField] private string interactionAnimationState = "LightBrazier";
         [SerializeField, Min(0f)] private float interactionAnimationDuration = 1.2f;
 
         public bool IsLit { get; private set; }
-        public bool CanInteract => !IsLit;
+        private bool countedForProgress;
+
+        public bool CanInteract => !IsLit || allowExtinguish;
         public string InteractionAnimationState => interactionAnimationState;
         public float InteractionAnimationDuration => interactionAnimationDuration;
 
@@ -26,14 +29,21 @@ namespace Eurydice.Gameplay.Progression
 
         public void Interact()
         {
-            if (IsLit)
+            if (!CanInteract)
             {
                 return;
             }
 
-            IsLit = true;
+            IsLit = !IsLit;
             ApplyVisualState();
-            progress?.LightBrazier();
+            if (!IsLit)
+                return;
+
+            if (!countedForProgress && progress != null)
+            {
+                countedForProgress = true;
+                progress.LightBrazier();
+            }
             onLit?.Invoke();
         }
 
