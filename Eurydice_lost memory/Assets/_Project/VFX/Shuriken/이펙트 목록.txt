@@ -1,0 +1,48 @@
+에우리디케 | Shuriken 이펙트 목록
+
+Project 창에서 프리팹을 Scene으로 드래그해 배치합니다.
+Loop는 반복 재생, Burst는 한 번 재생입니다. 프리팹 루트의 Particle System 미리보기로 모든 레이어를 함께 확인할 수 있습니다.
+이동하며 흔적을 남기는 Glide Wisps는 캐릭터의 자식으로, Water Ripple은 보이는 수면 바로 위에 배치합니다.
+점화·수집·포탈 개방은 해당 이벤트에서 루트 ParticleSystem.Play(true)를 호출해 재생합니다. 이벤트용으로 미리 배치할 때는 루트와 자식의 Play On Awake를 모두 끕니다.
+
+Fire  /  불
+  Torch Flame - Loop   |   화로 심지에 올려 계속 타는 불
+  Flame Jet - Loop   |   입구나 분화구에서 위로 뿜는 불기둥
+  Ember Drift - Loop   |   공간을 천천히 떠다니는 잔불
+  Brazier Ignite - Burst   |   불을 붙일 때 솟는 불꽃과 열기
+  Firework Bloom - Burst   |   공중에서 둥글게 퍼지는 축제 불꽃
+
+Ice  /  얼음
+  Frost Mist - Loop   |   차가운 바닥에 낮게 깔리는 냉기
+  Snowfall - Loop   |   위에서 천천히 내려오는 눈송이
+  Ice Shatter - Burst   |   수정 조각과 흰 가루가 흩어지는 순간
+
+Water  /  물
+  Waterfall Spray - Loop   |   폭포 아래에서 계속 튀는 비말
+  Water Ripple - Burst   |   수면을 따라 속도를 달리해 퍼지는 두 물결
+  Splash - Burst   |   물방울과 수면의 파문
+
+Wind  /  바람
+  Wind Current - Loop   |   가느다란 바람 자국과 나뭇잎
+  Glide Wisps - Loop   |   이동하는 캐릭터가 지나간 공간에 잠시 남는 바람
+
+Earth  /  흙·돌
+  Landing Dust - Burst   |   발밑에서 옆으로 퍼지는 흙먼지와 자갈
+  Jump Puff - Burst   |   점프하는 순간의 작은 먼지
+  Stone Fragments - Burst   |   돌조각이 튀었다가 떨어지는 효과
+
+Lightning  /  전기
+  Electric Field - Loop   |   주변에 짧은 전류가 간헐적으로 번쩍임
+  Lightning Flash - Burst   |   한 번 내리치는 번개와 튀는 불꽃
+
+Spirit  /  기억·포탈
+  Memory Mote - Loop   |   기억 조각 주위를 천천히 도는 금빛 입자
+  Memory Pickup - Burst   |   획득 지점에서 솟아 흩어지는 별빛
+  Portal Veil - Loop   |   문 입구에 계속 머무는 빛
+  Portal Open - Burst   |   문이 열릴 때 퍼지는 빛의 고리와 파편
+
+Nature  /  자연
+  Falling Petals - Loop   |   바람에 옆으로 흩날리는 분홍 꽃잎
+  Fireflies - Loop   |   낮은 풀밭을 맴도는 연노란 빛
+
+Shared/Materials와 Shared/Textures에는 여러 효과가 함께 사용하는 재질과 입자 모양이 있습니다.

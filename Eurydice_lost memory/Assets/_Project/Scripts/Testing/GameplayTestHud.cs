@@ -1,6 +1,7 @@
 using Eurydice.Gameplay.Player;
 using Eurydice.Gameplay.Progression;
 using UnityEngine;
+using Eurydice.Gameplay.UI;
 
 namespace Eurydice.Gameplay.Testing
 {
@@ -17,6 +18,7 @@ namespace Eurydice.Gameplay.Testing
 
         private void OnGUI()
         {
+            if (GameOverlay.IsPresent) return;
             GUI.Box(new Rect(16f, 16f, 440f, 145f), "Eurydice Gameplay Test");
             GUI.Label(new Rect(32f, 48f, 410f, 22f), "WASD: Move   Space: Jump / Hold in air to Glide   E: Light brazier");
             GUI.Label(new Rect(32f, 74f, 410f, 22f), "Collect 3 blue memory fragments and light 2 braziers.");

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -11,10 +12,40 @@ namespace Eurydice.Gameplay.Progression
     public sealed class PortalTravel : MonoBehaviour
     {
         [SerializeField] private string destinationScene;
+        [SerializeField] private string destinationLabel;
         [SerializeField] private string destinationArrival;
         [SerializeField, Min(0f)] private float fadeSeconds = 0.25f;
 
         private static bool transitionInProgress;
+        public static bool IsTransitioning => transitionInProgress;
+        private static readonly List<PortalTravel> Active = new();
+        private BoxCollider entrance;
+
+        public string DestinationLabel => destinationLabel;
+        public string DestinationScene => destinationScene;
+
+        private void OnEnable()
+        {
+            entrance = GetComponent<BoxCollider>();
+            Active.Add(this);
+        }
+
+        private void OnDisable() => Active.Remove(this);
+
+        public static PortalTravel Nearby(Transform player, float range)
+        {
+            PortalTravel result = null;
+            float nearest = range * range;
+            foreach (var portal in Active)
+            {
+                if (portal.gameObject.scene != player.gameObject.scene || !portal.entrance.enabled) continue;
+                float distance = (portal.entrance.ClosestPoint(player.position) - player.position).sqrMagnitude;
+                if (distance > nearest) continue;
+                nearest = distance;
+                result = portal;
+            }
+            return result;
+        }
 
         private void Reset() => GetComponent<BoxCollider>().isTrigger = true;
 

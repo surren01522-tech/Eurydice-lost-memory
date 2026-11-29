@@ -1,5 +1,6 @@
 using Eurydice.Gameplay.Player;
 using UnityEngine;
+using Eurydice.Gameplay.UI;
 
 namespace Eurydice.Gameplay.Interaction
 {
@@ -23,7 +24,7 @@ namespace Eurydice.Gameplay.Interaction
 
         private void Update()
         {
-            if (!_input.InteractPressedThisFrame)
+            if (GameOverlay.IsPaused || !_input.InteractPressedThisFrame)
             {
                 return;
             }
@@ -41,7 +42,7 @@ namespace Eurydice.Gameplay.Interaction
             _controller?.PlayInteraction(closest.InteractionAnimationState, duration);
         }
 
-        private IInteractable FindClosestInteractable()
+        public IInteractable FindClosestInteractable()
         {
             int count = Physics.OverlapSphereNonAlloc(transform.position, radius, _hits, interactionLayers, QueryTriggerInteraction.Collide);
             IInteractable closest = null;
@@ -49,7 +50,7 @@ namespace Eurydice.Gameplay.Interaction
 
             for (int i = 0; i < count; i++)
             {
-                IInteractable candidate = FindInteractable(_hits[i]);
+                IInteractable candidate = _hits[i].GetComponentInParent<IInteractable>();
                 if (candidate == null || !candidate.CanInteract)
                 {
                     continue;
@@ -64,20 +65,6 @@ namespace Eurydice.Gameplay.Interaction
             }
 
             return closest;
-        }
-
-        private static IInteractable FindInteractable(Collider target)
-        {
-            MonoBehaviour[] behaviours = target.GetComponentsInParent<MonoBehaviour>(true);
-            foreach (MonoBehaviour behaviour in behaviours)
-            {
-                if (behaviour is IInteractable interactable)
-                {
-                    return interactable;
-                }
-            }
-
-            return null;
         }
 
         private void OnDrawGizmosSelected()

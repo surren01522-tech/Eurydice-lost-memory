@@ -12,6 +12,8 @@ namespace Eurydice.Gameplay.Progression
         [SerializeField] private UnityEvent onChapterCompleted;
 
         public int CollectedMemoryFragments { get; private set; }
+        public int RequiredMemoryFragments => requiredMemoryFragments;
+        public int RequiredBraziers => requiredBraziers;
         public int LitBraziers { get; private set; }
         public bool IsComplete { get; private set; }
 
