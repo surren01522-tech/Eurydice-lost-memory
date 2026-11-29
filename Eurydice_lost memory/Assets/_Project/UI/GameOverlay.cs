@@ -51,7 +51,7 @@ namespace Eurydice.Gameplay.UI
             player = GetComponentInParent<PlayerInput>();
             if (player == null) player = FindFirstObjectByType<PlayerInput>();
             interactor = player != null ? player.GetComponent<PlayerInteractor>() : null;
-            progress = FindFirstObjectByType<ChapterProgress>();
+            progress = ChapterProgress.ForScene(gameObject.scene);
             if (progress != null)
             {
                 progress.ProgressChanged += OnProgress;
@@ -115,7 +115,7 @@ namespace Eurydice.Gameplay.UI
                 introPending = false;
             }
             float now = Time.time;
-            bool showGoals = progress != null && (settings.AlwaysShow || now < goalsEnd);
+            bool showGoals = HasVisibleGoals && (settings.AlwaysShow || now < goalsEnd);
             goals.EnableInClassList("hidden", !showGoals);
             if (showGoals)
                 goals.style.opacity = settings.AlwaysShow ? 1f : Mathf.Clamp01((goalsEnd - now) / 0.4f);
@@ -166,18 +166,25 @@ namespace Eurydice.Gameplay.UI
             RefreshProgress();
         }
 
+        private bool HasVisibleGoals => progress != null && (!progress.IsLightingTally || progress.RequiredBraziers > 0);
+
         private void RefreshProgress()
         {
             if (shell == null) return;
-            shell.Q("card-goals").EnableInClassList("hidden", progress == null);
-            if (progress == null)
+            shell.Q("card-goals").EnableInClassList("hidden", !HasVisibleGoals);
+            if (!HasVisibleGoals)
             {
                 cardCaption.text = string.Empty;
                 return;
             }
             hudFragments.text = cardFragments.text = $"{progress.CollectedMemoryFragments} / {progress.RequiredMemoryFragments}";
+            hudFragments.parent.EnableInClassList("hidden", progress.IsLightingTally);
+            cardFragments.parent.EnableInClassList("hidden", progress.IsLightingTally);
             hudBraziers.text = cardBraziers.text = $"{progress.LitBraziers} / {progress.RequiredBraziers}";
-            cardCaption.text = progress.IsComplete ? "새로운 길이 열렸습니다." : "기억 조각을 모으고 화로를 밝혀 보세요.";
+            if (progress.IsLightingTally)
+                cardCaption.text = progress.LitBraziers == progress.RequiredBraziers ? "이곳의 불빛을 모두 밝혔습니다." : "주변의 등불과 촛불을 밝혀 보세요.";
+            else
+                cardCaption.text = progress.IsComplete ? "새로운 길이 열렸습니다." : "기억 조각을 모으고 불을 밝혀 보세요.";
         }
 
         private void OnCompleted()

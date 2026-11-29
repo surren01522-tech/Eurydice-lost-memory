@@ -4,7 +4,7 @@
         <ui:VisualElement name="hud" picking-mode="Ignore">
             <ui:VisualElement name="goals" class="hud-card hidden" picking-mode="Ignore">
                 <ui:VisualElement class="goal-row"><ui:VisualElement class="glyph shard" picking-mode="Ignore" /><ui:Label text="기억 조각" class="goal-name" picking-mode="Ignore" /><ui:Label name="hud-fragments" text="" class="number" picking-mode="Ignore" /></ui:VisualElement>
-                <ui:VisualElement class="goal-row"><ui:VisualElement class="glyph flame" picking-mode="Ignore" /><ui:Label text="밝힌 화로" class="goal-name" picking-mode="Ignore" /><ui:Label name="hud-braziers" text="" class="number" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:VisualElement class="goal-row"><ui:VisualElement class="glyph flame" picking-mode="Ignore" /><ui:Label text="밝힌 불빛" class="goal-name" picking-mode="Ignore" /><ui:Label name="hud-braziers" text="" class="number" picking-mode="Ignore" /></ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="notice" class="notice hidden" picking-mode="Ignore">
                 <ui:VisualElement class="glyph gate" picking-mode="Ignore" />
@@ -27,7 +27,7 @@
                         <ui:Label name="chapter-name" text="" class="chapter-name" picking-mode="Ignore" />
                         <ui:VisualElement name="card-goals">
                             <ui:VisualElement class="goal-row"><ui:VisualElement class="glyph shard" picking-mode="Ignore" /><ui:Label text="기억 조각" class="goal-name" picking-mode="Ignore" /><ui:Label name="card-fragments" text="" class="number" picking-mode="Ignore" /></ui:VisualElement>
-                            <ui:VisualElement class="goal-row"><ui:VisualElement class="glyph flame" picking-mode="Ignore" /><ui:Label text="밝힌 화로" class="goal-name" picking-mode="Ignore" /><ui:Label name="card-braziers" text="" class="number" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement class="goal-row"><ui:VisualElement class="glyph flame" picking-mode="Ignore" /><ui:Label text="밝힌 불빛" class="goal-name" picking-mode="Ignore" /><ui:Label name="card-braziers" text="" class="number" picking-mode="Ignore" /></ui:VisualElement>
                         </ui:VisualElement>
                         <ui:Label name="card-caption" text="" class="caption" picking-mode="Ignore" />
                     </ui:VisualElement>
@@ -60,7 +60,7 @@
                     <ui:VisualElement class="key-row"><ui:Label text="Shift" class="key" picking-mode="Ignore" /><ui:Label text="달리기" class="copy" picking-mode="Ignore" /></ui:VisualElement>
                     <ui:VisualElement class="key-row"><ui:Label text="Space" class="key" picking-mode="Ignore" /><ui:Label text="점프 · 공중에서 길게 눌러 활공" class="copy" picking-mode="Ignore" /></ui:VisualElement>
                     <ui:VisualElement class="key-row"><ui:Label text="마우스 · 휠" class="key" picking-mode="Ignore" /><ui:Label text="시점 회전 · 확대와 축소" class="copy" picking-mode="Ignore" /></ui:VisualElement>
-                    <ui:VisualElement class="key-row"><ui:Label text="E" class="key" picking-mode="Ignore" /><ui:Label text="화로 밝히기와 끄기" class="copy" picking-mode="Ignore" /></ui:VisualElement>
+                    <ui:VisualElement class="key-row"><ui:Label text="E" class="key" picking-mode="Ignore" /><ui:Label text="등불과 촛불 켜기 · 끄기" class="copy" picking-mode="Ignore" /></ui:VisualElement>
                     <ui:VisualElement class="key-row"><ui:Label text="F2" class="key" picking-mode="Ignore" /><ui:Label text="기억 연출 보기" class="copy" picking-mode="Ignore" /></ui:VisualElement>
                     <ui:VisualElement class="key-row"><ui:Label text="Esc" class="key" picking-mode="Ignore" /><ui:Label text="일시정지 · 뒤로" class="copy" picking-mode="Ignore" /></ui:VisualElement>
                 </ui:VisualElement>

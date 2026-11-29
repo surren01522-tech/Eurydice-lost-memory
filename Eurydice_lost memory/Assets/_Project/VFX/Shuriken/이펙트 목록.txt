@@ -6,6 +6,7 @@ Loop는 반복 재생, Burst는 한 번 재생입니다. 프리팹 루트의 Par
 점화·수집·포탈 개방은 해당 이벤트에서 루트 ParticleSystem.Play(true)를 호출해 재생합니다. 이벤트용으로 미리 배치할 때는 루트와 자식의 Play On Awake를 모두 끕니다.
 
 Fire  /  불
+  Candle Flame - Loop   |   촛불 심지에 놓는 호박빛 불꽃과 아이보리색 속불
   Torch Flame - Loop   |   화로 심지에 올려 계속 타는 불
   Flame Jet - Loop   |   입구나 분화구에서 위로 뿜는 불기둥
   Ember Drift - Loop   |   공간을 천천히 떠다니는 잔불

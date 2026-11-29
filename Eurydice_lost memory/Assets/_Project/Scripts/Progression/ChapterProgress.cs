@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 
 namespace Eurydice.Gameplay.Progression
 {
@@ -16,9 +17,39 @@ namespace Eurydice.Gameplay.Progression
         public int RequiredBraziers => requiredBraziers;
         public int LitBraziers { get; private set; }
         public bool IsComplete { get; private set; }
+        public bool IsLightingTally { get; private set; }
 
         public event Action ProgressChanged;
         public event Action ChapterCompleted;
+
+        internal static ChapterProgress ForScene(Scene scene)
+        {
+            foreach (var tracker in FindObjectsByType<ChapterProgress>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (tracker.gameObject.scene == scene) return tracker;
+            }
+
+            var host = new GameObject("Scene Lighting Counter");
+            SceneManager.MoveGameObjectToScene(host, scene);
+            var tally = host.AddComponent<ChapterProgress>();
+            tally.IsLightingTally = true;
+            return tally;
+        }
+
+        internal void RegisterLight()
+        {
+            if (!IsLightingTally) return;
+            requiredBraziers++;
+            ProgressChanged?.Invoke();
+        }
+
+        internal void UnregisterLight(bool counted)
+        {
+            if (!IsLightingTally) return;
+            requiredBraziers--;
+            if (counted) LitBraziers--;
+            ProgressChanged?.Invoke();
+        }
 
         public void CollectMemoryFragment()
         {
@@ -35,7 +66,7 @@ namespace Eurydice.Gameplay.Progression
         private void EvaluateProgress()
         {
             ProgressChanged?.Invoke();
-            if (IsComplete || CollectedMemoryFragments < requiredMemoryFragments || LitBraziers < requiredBraziers)
+            if (IsLightingTally || IsComplete || CollectedMemoryFragments < requiredMemoryFragments || LitBraziers < requiredBraziers)
             {
                 return;
             }

@@ -24,7 +24,14 @@ namespace Eurydice.Gameplay.Progression
 
         private void Awake()
         {
+            if (progress == null) progress = ChapterProgress.ForScene(gameObject.scene);
+            progress.RegisterLight();
             ApplyVisualState();
+        }
+
+        private void OnDestroy()
+        {
+            if (progress != null) progress.UnregisterLight(countedForProgress);
         }
 
         public void Interact()

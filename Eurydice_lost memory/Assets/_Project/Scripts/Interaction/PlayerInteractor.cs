@@ -56,7 +56,12 @@ namespace Eurydice.Gameplay.Interaction
                     continue;
                 }
 
-                float distance = (_hits[i].ClosestPoint(transform.position) - transform.position).sqrMagnitude;
+                // Unity only supports Collider.ClosestPoint on convex mesh colliders.
+                Collider hit = _hits[i];
+                Vector3 point = hit is MeshCollider mesh && !mesh.convex
+                    ? hit.bounds.ClosestPoint(transform.position)
+                    : hit.ClosestPoint(transform.position);
+                float distance = (point - transform.position).sqrMagnitude;
                 if (distance < closestDistance)
                 {
                     closestDistance = distance;
