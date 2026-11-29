@@ -24,13 +24,19 @@ namespace Eurydice.Gameplay.Environment
         [SerializeField, Range(0.01f, 0.25f)] private float bladeHeight = 0.075f;
         [SerializeField] private int seed = 7281;
         [Header("Appearance")]
+        [SerializeField, HideInInspector] private Shader mossShader;
+        [Tooltip("이끼가 짙은 부분과 풀잎 뿌리 쪽의 색입니다.")]
         [SerializeField] private Color mossDark = new(0.055f, 0.22f, 0.035f, 1f);
+        [Tooltip("이끼가 밝은 부분과 풀잎 끝의 색입니다.")]
         [SerializeField] private Color mossLight = new(0.34f, 0.58f, 0.12f, 1f);
+        [Tooltip("0은 지정한 색 그대로, 1은 씬의 조명과 그림자를 전부 반영합니다.")]
+        [SerializeField, Range(0f, 1f)] private float lightInfluence = 0.85f;
         [SerializeField, Range(0f, 0.1f)] private float windStrength = 0.025f;
 
         private GameObject _preview;
         private Mesh _mesh;
         private Material _material;
+        private (Mesh source, MossFaces faces, float offset, float density, int limit, float height, int seed, Vector3 scale) _builtFor;
 
         private readonly struct SurfaceTriangle
         {
@@ -48,15 +54,31 @@ namespace Eurydice.Gameplay.Environment
             }
         }
 
+        private void Reset() => mossShader = Shader.Find("Eurydice/URP Moss Ground Sway");
         private void OnEnable() => Rebuild();
-        private void OnValidate() { if (isActiveAndEnabled) Rebuild(); }
+
+#if UNITY_EDITOR
+        private void OnValidate()
+        {
+            UnityEditor.EditorApplication.delayCall -= RefreshAfterEdit;
+            UnityEditor.EditorApplication.delayCall += RefreshAfterEdit;
+        }
+
+        private void RefreshAfterEdit()
+        {
+            if (this != null && isActiveAndEnabled && !UnityEditor.EditorUtility.IsPersistent(this))
+                Refresh(false);
+        }
+#endif
 
         [ContextMenu("Rebuild Moss On Selected Faces")]
-        public void Rebuild()
+        public void Rebuild() => Refresh(true);
+
+        private void Refresh(bool forceGeometry)
         {
             MeshFilter source = GetComponent<MeshFilter>();
             if (source == null || source.sharedMesh == null) { ClearPreview(); return; }
-            Shader shader = Shader.Find("Eurydice/URP Moss Ground Sway");
+            Shader shader = mossShader != null ? mossShader : Shader.Find("Eurydice/URP Moss Ground Sway");
             if (shader == null) return;
 
 #if !UNITY_EDITOR
@@ -69,11 +91,16 @@ namespace Eurydice.Gameplay.Environment
 #endif
             EnsurePreview();
             EnsureMaterial(shader);
-            DestroyObject(_mesh);
-            _mesh = BuildMesh(source.sharedMesh);
-            _mesh.name = "Object Moss Surface Mesh";
-            _mesh.hideFlags = HideFlags.DontSave;
-            _preview.GetComponent<MeshFilter>().sharedMesh = _mesh;
+            var geometry = (source.sharedMesh, faces, surfaceOffset, bladesPerSquareMeter, maximumBladeCount, bladeHeight, seed, transform.lossyScale);
+            if (forceGeometry || _mesh == null || geometry != _builtFor)
+            {
+                DestroyObject(_mesh);
+                _mesh = BuildMesh(source.sharedMesh);
+                _mesh.name = "Object Moss Surface Mesh";
+                _mesh.hideFlags = HideFlags.DontSave;
+                _preview.GetComponent<MeshFilter>().sharedMesh = _mesh;
+                _builtFor = geometry;
+            }
             MeshRenderer renderer = _preview.GetComponent<MeshRenderer>();
             renderer.sharedMaterial = _material;
             renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
@@ -101,6 +128,7 @@ namespace Eurydice.Gameplay.Environment
                 _material = new Material(shader) { name = "Object Moss Preview", hideFlags = HideFlags.DontSave };
             _material.SetColor("_MossDark", mossDark);
             _material.SetColor("_MossLight", mossLight);
+            _material.SetFloat("_LightInfluence", lightInfluence);
             _material.SetFloat("_NoiseScale", 0.65f);
             _material.SetFloat("_WindStrength", windStrength);
             _material.SetFloat("_WindSpeed", 1.1f);
@@ -123,7 +151,8 @@ namespace Eurydice.Gameplay.Environment
 
             List<SurfaceTriangle> surfaces = CollectTriangles(data, positions);
             var vertices = new List<Vector3>();
-            var colors = new List<Color>();
+            var surfaceNormals = new List<Vector3>();
+            var colors = new List<Color32>();
             var uvs = new List<Vector2>();
             var triangles = new List<int>();
             var random = new System.Random(seed);
@@ -134,7 +163,6 @@ namespace Eurydice.Gameplay.Environment
             int bladeTotal = Mathf.Min(maximumBladeCount, Mathf.RoundToInt(totalArea * bladesPerSquareMeter));
             float coveredArea = 0f;
             int bladesAdded = 0;
-            Color moss = new(mossDark.r, mossDark.g, mossDark.b, 0f);
             foreach (SurfaceTriangle surface in surfaces)
             {
                 Vector3 a = positions[surface.A];
@@ -148,7 +176,8 @@ namespace Eurydice.Gameplay.Environment
                 vertices.Add(a + WorldNormalOffset(normalA, surfaceOffset));
                 vertices.Add(b + WorldNormalOffset(normalB, surfaceOffset));
                 vertices.Add(c + WorldNormalOffset(normalC, surfaceOffset));
-                colors.Add(moss); colors.Add(moss); colors.Add(moss);
+                surfaceNormals.Add(normalA); surfaceNormals.Add(normalB); surfaceNormals.Add(normalC);
+                colors.Add(Color.clear); colors.Add(Color.clear); colors.Add(Color.clear);
                 uvs.Add(Vector2.zero); uvs.Add(Vector2.right); uvs.Add(Vector2.up);
                 triangles.Add(start); triangles.Add(start + 1); triangles.Add(start + 2);
 
@@ -173,13 +202,15 @@ namespace Eurydice.Gameplay.Environment
                     float height = bladeHeight * Mathf.Lerp(0.55f, 1.35f, (float)random.NextDouble());
                     float width = height * Mathf.Lerp(0.07f, 0.13f, (float)random.NextDouble());
                     AddBlade(vertices, colors, uvs, triangles, root, side, bladeUp, width, height);
+                    // Shade both sides of a thin blade with the normal of its supporting surface.
+                    for (int corner = 0; corner < 4; corner++) surfaceNormals.Add(normal);
                     bladesAdded++;
                 }
             }
 
             Mesh mesh = new() { indexFormat = IndexFormat.UInt32 };
-            mesh.SetVertices(vertices); mesh.SetColors(colors); mesh.SetUVs(0, uvs);
-            mesh.SetTriangles(triangles, 0); mesh.RecalculateNormals(); mesh.RecalculateBounds();
+            mesh.SetVertices(vertices); mesh.SetNormals(surfaceNormals); mesh.SetColors(colors); mesh.SetUVs(0, uvs);
+            mesh.SetTriangles(triangles, 0); mesh.RecalculateBounds();
             return mesh;
         }
 
@@ -225,14 +256,13 @@ namespace Eurydice.Gameplay.Environment
             return transform.InverseTransformVector(worldNormal * distance);
         }
 
-        private static void AddBlade(List<Vector3> vertices, List<Color> colors, List<Vector2> uvs,
+        private static void AddBlade(List<Vector3> vertices, List<Color32> colors, List<Vector2> uvs,
             List<int> triangles, Vector3 root, Vector3 sideDirection, Vector3 normal, float width, float height)
         {
             int start = vertices.Count; Vector3 side = sideDirection * width; Vector3 tip = normal * height;
             vertices.Add(root - side); vertices.Add(root + side);
             vertices.Add(root + side * 0.2f + tip); vertices.Add(root - side * 0.2f + tip);
-            Color baseColor = new(0.18f, 0.40f, 0.08f, 0f); Color tipColor = new(0.48f, 0.72f, 0.22f, 1f);
-            colors.Add(baseColor); colors.Add(baseColor); colors.Add(tipColor); colors.Add(tipColor);
+            colors.Add(Color.clear); colors.Add(Color.clear); colors.Add(Color.white); colors.Add(Color.white);
             uvs.Add(new Vector2(0f, 0f)); uvs.Add(new Vector2(1f, 0f)); uvs.Add(new Vector2(1f, 1f)); uvs.Add(new Vector2(0f, 1f));
             triangles.Add(start); triangles.Add(start + 1); triangles.Add(start + 2);
             triangles.Add(start); triangles.Add(start + 2); triangles.Add(start + 3);

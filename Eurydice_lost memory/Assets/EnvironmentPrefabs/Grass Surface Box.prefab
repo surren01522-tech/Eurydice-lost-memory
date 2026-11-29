@@ -131,6 +131,8 @@ MonoBehaviour:
   maximumBladeCount: 20000
   bladeHeight: 0.151
   seed: 7281
+  mossShader: {fileID: 4800000, guid: 90c70cafc77691a4b806dd09b20f1871, type: 3}
   mossDark: {r: 0.055, g: 0.22, b: 0.035, a: 1}
   mossLight: {r: 0.34, g: 0.58, b: 0.12, a: 1}
+  lightInfluence: 0.85
   windStrength: 0.0418
