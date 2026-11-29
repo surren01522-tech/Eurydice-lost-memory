@@ -13055,6 +13055,103 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7053348500398212501, guid: b41e96db2e064684da22ffd37a55d536, type: 3}
   m_PrefabInstance: {fileID: 259647510}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &260075339
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 553509090763768596, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      propertyPath: m_Name
+      value: Portal Surface Visual (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2240987505189305438, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5957047045460077172, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.589478
+      objectReference: {fileID: 0}
+    - target: {fileID: 5957047045460077172, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 4.088573
+      objectReference: {fileID: 0}
+    - target: {fileID: 5957047045460077172, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -11.86
+      objectReference: {fileID: 0}
+    - target: {fileID: 5957047045460077172, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.22
+      objectReference: {fileID: 0}
+    - target: {fileID: 5957047045460077172, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -20.33
+      objectReference: {fileID: 0}
+    - target: {fileID: 5957047045460077172, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9998202
+      objectReference: {fileID: 0}
+    - target: {fileID: 5957047045460077172, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5957047045460077172, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.018963223
+      objectReference: {fileID: 0}
+    - target: {fileID: 5957047045460077172, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5957047045460077172, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5957047045460077172, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 2.173
+      objectReference: {fileID: 0}
+    - target: {fileID: 5957047045460077172, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6848915298140454110, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      propertyPath: opacity
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 6848915298140454110, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      propertyPath: edgeColor.b
+      value: 0.56900036
+      objectReference: {fileID: 0}
+    - target: {fileID: 6848915298140454110, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      propertyPath: edgeColor.g
+      value: 0.3537736
+      objectReference: {fileID: 0}
+    - target: {fileID: 6848915298140454110, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      propertyPath: edgeColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6848915298140454110, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      propertyPath: tintColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6848915298140454110, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      propertyPath: tintColor.g
+      value: 0.60016376
+      objectReference: {fileID: 0}
+    - target: {fileID: 6848915298140454110, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      propertyPath: tintColor.r
+      value: 0.6
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
 --- !u!1001 &266311932
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -96469,3 +96566,4 @@ SceneRoots:
   - {fileID: 10528561}
   - {fileID: 323801040}
   - {fileID: 1762879968}
+  - {fileID: 260075339}
