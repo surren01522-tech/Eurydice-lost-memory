@@ -1,6 +1,7 @@
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Eurydice.Gameplay.UI;
 
 namespace Eurydice.Gameplay.Player
 {
@@ -28,7 +29,7 @@ namespace Eurydice.Gameplay.Player
 
         private void Update()
         {
-            if (!CinemachineCore.IsLive(virtualCamera))
+            if (GameOverlay.IsPaused || !CinemachineCore.IsLive(virtualCamera))
                 return;
 
             Mouse mouse = Mouse.current;

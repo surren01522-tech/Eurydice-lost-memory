@@ -1,4 +1,6 @@
 using System.Collections;
+using System.Collections.Generic;
+using Eurydice.Gameplay.UI;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -33,6 +35,34 @@ namespace Eurydice.Gameplay.Interaction
         private PlayerInput playerInput;
         private bool playerInside;
         private bool playing;
+        private static readonly List<OneShotCutsceneTrigger> Active = new();
+        public static OneShotCutsceneTrigger Playing { get; private set; }
+        public string HudPrompt
+        {
+            get
+            {
+                if (string.IsNullOrWhiteSpace(prompt)) return null;
+                string caption = prompt == "F2  연출 보기" ? $"{activationKey}   기억 들여다보기" : prompt;
+                return $"{caption}  ·  {sequenceNumber:00}";
+            }
+        }
+
+        private void OnEnable() => Active.Add(this);
+
+        public static OneShotCutsceneTrigger Nearest(PlayerInput player)
+        {
+            OneShotCutsceneTrigger result = null;
+            float nearest = float.PositiveInfinity;
+            foreach (var trigger in Active)
+            {
+                if (!trigger.playerInside || trigger.playerInput != player) continue;
+                float distance = (trigger.transform.position - player.transform.position).sqrMagnitude;
+                if (distance >= nearest) continue;
+                nearest = distance;
+                result = trigger;
+            }
+            return result;
+        }
 
         private string SaveKey => SavePrefix + sequenceNumber;
 
@@ -65,12 +95,13 @@ namespace Eurydice.Gameplay.Interaction
 
         private void Update()
         {
-            if (!playerInside || playing || Keyboard.current == null)
+            if (!playerInside || Playing != null || GameOverlay.IsPaused || playerInput == null ||
+                !playerInput.inputIsActive || Keyboard.current == null)
             {
                 return;
             }
 
-            if (Keyboard.current[activationKey].wasPressedThisFrame)
+            if (Keyboard.current[activationKey].wasPressedThisFrame && Nearest(playerInput) == this)
             {
                 StartCoroutine(PlaySequence());
             }
@@ -99,6 +130,7 @@ namespace Eurydice.Gameplay.Interaction
         private IEnumerator PlaySequence()
         {
             playing = true;
+            Playing = this;
 
             if (lockPlayerInput && playerInput != null)
             {
@@ -145,6 +177,7 @@ namespace Eurydice.Gameplay.Interaction
             }
 
             playing = false;
+            Playing = null;
             playerInside = false;
 
             if (removeAfterWatching)
@@ -155,6 +188,9 @@ namespace Eurydice.Gameplay.Interaction
 
         private void OnDisable()
         {
+            Active.Remove(this);
+            playerInside = false;
+            if (Playing == this) Playing = null;
             if (!playing)
             {
                 return;
@@ -178,7 +214,7 @@ namespace Eurydice.Gameplay.Interaction
 
         private void OnGUI()
         {
-            if (!playerInside || playing || string.IsNullOrWhiteSpace(prompt))
+            if (GameOverlay.IsPresent || !playerInside || playing || string.IsNullOrWhiteSpace(prompt))
             {
                 return;
             }

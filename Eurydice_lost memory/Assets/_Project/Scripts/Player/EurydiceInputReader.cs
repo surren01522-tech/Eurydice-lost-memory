@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Eurydice.Gameplay.UI;
 
 namespace Eurydice.Gameplay.Player
 {
@@ -23,7 +24,7 @@ namespace Eurydice.Gameplay.Player
 
         private void OnEnable()
         {
-            SetCursorLocked(true);
+            SetCursorLocked(!GameOverlay.IsPaused);
         }
 
         private void OnDisable()
@@ -35,7 +36,7 @@ namespace Eurydice.Gameplay.Player
         {
             if (hasFocus && isActiveAndEnabled)
             {
-                SetCursorLocked(true);
+                SetCursorLocked(!GameOverlay.IsPaused);
             }
         }
 

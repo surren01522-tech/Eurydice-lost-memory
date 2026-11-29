@@ -1,4 +1,5 @@
 using UnityEngine;
+using Eurydice.Gameplay.UI;
 
 namespace Eurydice.Gameplay.Player
 {
@@ -29,7 +30,7 @@ namespace Eurydice.Gameplay.Player
             AudioClip clip = footstepAudioClips[Random.Range(0, footstepAudioClips.Length)];
             if (clip != null)
             {
-                AudioSource.PlayClipAtPoint(clip, AudioPosition(), footstepAudioVolume);
+                AudioSource.PlayClipAtPoint(clip, AudioPosition(), footstepAudioVolume * GamePreferences.EffectsVolume);
             }
         }
 
@@ -37,7 +38,7 @@ namespace Eurydice.Gameplay.Player
         {
             if (animationEvent.animatorClipInfo.weight > 0.5f && landingAudioClip != null)
             {
-                AudioSource.PlayClipAtPoint(landingAudioClip, AudioPosition(), footstepAudioVolume);
+                AudioSource.PlayClipAtPoint(landingAudioClip, AudioPosition(), footstepAudioVolume * GamePreferences.EffectsVolume);
             }
         }
 

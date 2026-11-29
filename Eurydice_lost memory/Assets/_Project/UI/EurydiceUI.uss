@@ -1,0 +1,59 @@
+#shell, #hud, .veil { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+#shell { color: rgb(248, 242, 223); font-size: 19px; }
+#shell, #shell Label, #shell Button, #shell Toggle { -unity-font-definition: url("Pretendard-Regular.otf"); }
+#shell .hidden { display: none; }
+.veil { align-items: center; justify-content: center; background-color: rgba(9, 21, 35, 0.56); }
+.panel { width: 840px; max-width: 94%; padding: 30px 38px 34px; background-color: rgba(23, 43, 58, 0.98);
+    border-width: 1px; border-color: rgba(185, 204, 202, 0.45); border-radius: 18px; }
+.panel-head, .row-head, .goal-row, .tabs, .key-row, .resolution-row, .apply-row, .quit-buttons, .columns { flex-direction: row; align-items: center; }
+.panel-head { justify-content: space-between; padding-bottom: 17px; margin-bottom: 22px; border-bottom-width: 1px; border-bottom-color: rgba(174, 194, 194, 0.36); }
+.heading, .notice-title { font-size: 34px; color: rgb(253, 245, 219); }
+.chapter-name { font-size: 26px; color: rgb(252, 235, 190); margin-bottom: 12px; }
+.copy, .goal-name, .key, .prompt-text, .toggle .unity-toggle__text, .resolution { color: rgb(243, 241, 226); font-size: 19px; }
+.caption { color: rgb(192, 211, 213); white-space: normal; font-size: 17px; margin-top: 10px; }
+.choice, .back, .tab, .step { margin: 0; padding: 8px 16px; background-image: none; border-width: 1px; border-radius: 7px; border-color: rgba(190, 206, 200, 0.30); background-color: rgb(41, 65, 78); color: rgb(247, 241, 223); font-size: 19px; }
+.choice { min-height: 46px; margin-bottom: 7px; -unity-text-align: middle-left; }
+.primary, .tab.selected { background-color: rgb(224, 198, 143); color: rgb(32, 46, 54); border-color: rgb(244, 222, 174); }
+.quiet, .back, .tab { background-color: rgba(32, 52, 66, 0.65); }
+.choice:hover, .back:hover, .tab:hover, .step:hover { background-color: rgb(66, 90, 99); color: white; }
+.choice:focus, .back:focus, .tab:focus, .step:focus, .toggle:focus, .track:focus { border-color: rgb(244, 207, 132); border-width: 2px; }
+.columns { align-items: stretch; }
+.menu-list { flex-grow: 1; flex-basis: 0; justify-content: center; padding-right: 22px; }
+.chapter-card { flex-grow: 1.25; flex-basis: 0; padding: 19px 24px; background-color: rgb(35, 61, 73); border-radius: 10px; }
+.chapter-mark { height: 40px; margin-bottom: 10px; justify-content: flex-end; }
+.arch { width: 27px; height: 34px; border-width: 2px; border-color: rgb(231, 202, 142); border-top-left-radius: 14px; border-top-right-radius: 14px; border-bottom-width: 0; }
+.arch-light { position: absolute; left: 9px; bottom: 9px; width: 9px; height: 9px; rotate: 45deg; background-color: rgb(248, 214, 143); }
+.goal-row { min-height: 34px; }
+.goal-name, .resolution-row > .copy, .apply-row > .caption { flex-grow: 1; }
+.number { font-size: 20px; color: rgb(249, 218, 154); }
+.glyph { width: 12px; height: 15px; margin-right: 14px; }
+.shard { rotate: 35deg; width: 10px; height: 15px; border-radius: 2px; background-color: rgb(152, 216, 231); }
+.flame { rotate: 30deg; background-color: rgb(247, 187, 109); border-radius: 7px; border-top-left-radius: 1px; }
+.gate { width: 19px; height: 24px; margin: 0 0 8px 0; border-width: 2px; border-color: rgb(243, 210, 143); border-bottom-width: 0; border-top-left-radius: 12px; border-top-right-radius: 12px; }
+.hud-card, .prompt, .notice { position: absolute; background-color: rgba(22, 42, 56, 0.88); border-radius: 10px; }
+.hud-card { right: 36px; top: 32px; width: 254px; padding: 8px 17px; }
+.notice { top: 30%; align-self: center; align-items: center; padding: 16px 30px; }
+.prompt { bottom: 10%; align-self: center; padding: 9px 18px; }
+.tabs { margin-bottom: 18px; }
+.tab { margin-right: 8px; min-width: 94px; }
+.group { min-height: 182px; }
+.setting-row { margin: 4px 0 12px; }
+.row-head { justify-content: space-between; }
+.track { height: 27px; margin: 0; border-width: 2px; border-color: transparent; }
+.track .unity-base-slider__tracker { height: 4px; background-color: rgb(117, 145, 148); }
+.track .unity-base-slider__dragger { background-color: rgb(240, 207, 143); border-radius: 7px; }
+.toggle { align-self: flex-start; margin: 6px 0; min-height: 38px; padding: 3px 6px; border-width: 2px; border-color: transparent; }
+.toggle .unity-toggle__checkmark { margin-right: 12px; }
+.resolution-row { margin-top: 8px; }
+.resolution { width: 172px; -unity-text-align: middle-center; }
+.step { width: 44px; }
+.apply-row { justify-content: space-between; margin-top: 13px; }
+.compact { margin: 0 0 0 12px; }
+.key-row { min-height: 36px; }
+.key { width: 168px; color: rgb(247, 214, 149); }
+.quit-buttons { margin-top: 22px; }
+.quit-buttons .choice { margin-right: 9px; }
+.large .copy, .large .goal-name, .large .number, .large .key, .large .prompt-text, .large .choice, .large .back, .large .tab, .large .toggle .unity-toggle__text, .large .resolution, .large .step { font-size: 23px; }
+.large .caption { font-size: 21px; }
+.large .heading, .large .notice-title { font-size: 40px; }
+.large .chapter-name { font-size: 32px; }

@@ -1,4 +1,5 @@
 using Unity.Cinemachine;
+using Eurydice.Gameplay.UI;
 using UnityEngine;
 
 namespace Eurydice.Gameplay.Player
@@ -91,6 +92,7 @@ namespace Eurydice.Gameplay.Player
 
         private void Update()
         {
+            if (GameOverlay.IsPaused) return;
             CheckGrounded();
             if (_interactionLocked)
             {
@@ -126,7 +128,7 @@ namespace Eurydice.Gameplay.Player
 
         private void LateUpdate()
         {
-            if (!rotateCameraTarget || cameraTarget == null)
+            if (GameOverlay.IsPaused || !rotateCameraTarget || cameraTarget == null)
             {
                 return;
             }
@@ -134,8 +136,9 @@ namespace Eurydice.Gameplay.Player
             Vector2 look = _input.Look;
             if (look.sqrMagnitude > 0.001f)
             {
-                _cameraYaw += look.x * lookSensitivity;
-                _cameraPitch -= look.y * lookSensitivity;
+                float sensitivity = lookSensitivity * GamePreferences.LookMultiplier;
+                _cameraYaw += look.x * sensitivity;
+                _cameraPitch += look.y * sensitivity * (GamePreferences.InvertY ? 1f : -1f);
             }
 
             _cameraPitch = Mathf.Clamp(_cameraPitch, bottomClamp, topClamp);

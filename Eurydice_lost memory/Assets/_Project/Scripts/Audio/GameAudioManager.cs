@@ -1,4 +1,5 @@
 using UnityEngine;
+using Eurydice.Gameplay.UI;
 
 namespace Eurydice.Gameplay.Audio
 {
@@ -14,9 +15,13 @@ namespace Eurydice.Gameplay.Audio
 
         private AudioSource musicSource;
         private AudioSource sfxSource;
+        public float MusicVolume => musicVolume;
+        public float SfxVolume => sfxVolume;
 
         private void Awake()
         {
+            musicVolume = PlayerPrefs.GetFloat(GamePreferences.Music, musicVolume);
+            sfxVolume = PlayerPrefs.GetFloat(GamePreferences.Effects, sfxVolume);
             musicSource = CreateSource("BGM", musicVolume, true);
             sfxSource = CreateSource("SFX", sfxVolume, false);
         }
