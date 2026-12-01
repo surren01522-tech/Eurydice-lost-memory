@@ -14,6 +14,7 @@ namespace Eurydice.Gameplay.Player
         private InputAction _jumpAction;
         private InputAction _sprintAction;
         private InputAction _interactAction;
+        private InputAction _seatTalk, _seatDrink, _seatEat;
 
         public Vector2 Move => _moveAction?.ReadValue<Vector2>() ?? Vector2.zero;
         public Vector2 Look => _lookAction?.ReadValue<Vector2>() ?? Vector2.zero;
@@ -21,6 +22,16 @@ namespace Eurydice.Gameplay.Player
         public bool JumpHeld => _jumpAction?.IsPressed() ?? false;
         public bool SprintHeld => _sprintAction?.IsPressed() ?? false;
         public bool InteractPressedThisFrame => _interactAction?.WasPressedThisFrame() ?? false;
+
+        public int SeatedReactionThisFrame
+        {
+            get
+            {
+                if (_seatTalk?.WasPressedThisFrame() == true) return 1;
+                if (_seatDrink?.WasPressedThisFrame() == true) return 2;
+                return _seatEat?.WasPressedThisFrame() == true ? 3 : 0;
+            }
+        }
 
         private void OnEnable()
         {
@@ -48,6 +59,9 @@ namespace Eurydice.Gameplay.Player
             _jumpAction = FindRequiredAction("Jump");
             _sprintAction = FindRequiredAction("Sprint");
             _interactAction = FindRequiredAction("Interact");
+            _seatTalk = _playerInput.actions?.FindAction("SeatTalk");
+            _seatDrink = _playerInput.actions?.FindAction("SeatDrink");
+            _seatEat = _playerInput.actions?.FindAction("SeatEat");
         }
 
         private InputAction FindRequiredAction(string actionName)

@@ -7,6 +7,7 @@ namespace Eurydice.Gameplay.Player
         Jump,
         Fall,
         Glide,
-        Interact
+        Interact,
+        Seated
     }
 }

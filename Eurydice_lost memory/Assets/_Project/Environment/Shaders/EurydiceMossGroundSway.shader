@@ -108,7 +108,7 @@ Shader "Eurydice/URP Moss Ground Sway"
             {
                 float broad = MossNoise(input.worldPos.xz * _NoiseScale);
                 float fine = MossNoise(input.worldPos.xz * (_NoiseScale * 5.3));
-                half shade = lerp(broad * 0.72h + fine * 0.28h, 1.0h, input.grassMask);
+                half shade = saturate(broad * 0.62h + fine * 0.12h + input.grassMask * 0.21h);
                 half3 albedo = lerp(_MossDark.rgb, _MossLight.rgb, shade);
 
                 InputData lighting = (InputData)0;

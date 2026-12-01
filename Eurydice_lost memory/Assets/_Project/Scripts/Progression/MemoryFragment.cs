@@ -14,6 +14,9 @@ namespace Eurydice.Gameplay.Progression
         [SerializeField] private string collectAnimationState = "MemoryPickup";
 
         private bool _collected;
+        public bool IsCollected => _collected;
+
+        internal void SetProgress(ChapterProgress tracker) => progress = tracker;
 
         private void Reset()
         {

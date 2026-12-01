@@ -2,6 +2,7 @@ Shader "Eurydice/Sunlit Meadow"
 {
     Properties
     {
+        _DaybreakGlaze ("Sky and sunlight glaze", Range(0,1)) = 0
         [MainColor] _BaseColor ("Clover green", Color) = (0.28, 0.56, 0.40, 1)
         _SpecColor ("Sunlit grass", Color) = (0.68, 0.80, 0.42, 1)
         _EmissionColor ("Slate rock", Color) = (0.39, 0.49, 0.56, 1)
@@ -26,6 +27,8 @@ Shader "Eurydice/Sunlit Meadow"
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "DaybreakWash.hlsl"
+            float _DaybreakGlaze;
             #include "Packages/com.unity.render-pipelines.universal/Shaders/SimpleLitInput.hlsl"
 
             struct Attributes { float3 positionOS : POSITION; float3 normalOS : NORMAL; };
@@ -46,10 +49,10 @@ Shader "Eurydice/Sunlit Meadow"
             {
                 half3 n = normalize(i.normalWS);
                 float2 p = i.world.xz;
-                float rolls = sin(p.x * 0.21 + 0.85 * sin(p.y * 0.23)) + sin(p.y * 0.41 + p.x * 0.12);
+                float rolls = sin(p.x * 0.13 + 0.85 * sin(p.y * 0.23)) + sin(p.y * 0.23 + p.x * 0.12);
                 float brush = sin(dot(p, float2(0.72, 1.46)) + 2.2 * sin(p.x * 0.43));
                 half patch = smoothstep(-1.45, 1.65, rolls + brush * 0.20);
-                half3 grass = lerp(_BaseColor.rgb, _SpecColor.rgb, patch * 0.77);
+                half3 grass = lerp(_BaseColor.rgb, _SpecColor.rgb, patch * 0.64);
                 half3 rock = _EmissionColor.rgb * (0.90 + 0.10 * sin(i.world.y * 1.9 + rolls));
                 half3 albedo = lerp(rock, grass, smoothstep(0.43, 0.85, n.y));
                 InputData lighting = (InputData)0;
@@ -71,6 +74,9 @@ Shader "Eurydice/Sunlit Meadow"
                 surface.occlusion = 1;
                 surface.alpha = 1;
                 half3 shaded = UniversalFragmentBlinnPhong(lighting, surface).rgb;
+                Light sun = GetMainLight(lighting.shadowCoord);
+                half lit = saturate(dot(n,sun.direction)*1.6h) * sun.shadowAttenuation * saturate(Luminance(sun.color));
+                shaded = DaybreakWash(shaded, i.world, lit, _DaybreakGlaze);
                 return half4(MixFog(shaded, i.fog), 1);
             }
             ENDHLSL

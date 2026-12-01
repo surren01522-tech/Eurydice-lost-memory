@@ -2597,7 +2597,7 @@ PrefabInstance:
     - target: {fileID: 6982812146204527121, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
       propertyPath: m_Avatar
       value: 
-      objectReference: {fileID: 9000000, guid: a1dbfd09e375b27429c0c05c6c275e65, type: 3}
+      objectReference: {fileID: 9000000, guid: d3fb5446dabe98944a3b8f462d9fdc5a, type: 3}
     - target: {fileID: 6982812146204527121, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
       propertyPath: m_Controller
       value: 

@@ -530,7 +530,7 @@ PrefabInstance:
     - target: {fileID: 6982812146204527121, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
       propertyPath: m_Avatar
       value: 
-      objectReference: {fileID: 9000000, guid: 2e087e80fb17fbf41b7693fa6e52ad88, type: 3}
+      objectReference: {fileID: 9000000, guid: d3fb5446dabe98944a3b8f462d9fdc5a, type: 3}
     - target: {fileID: 7521052643300157248, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
       propertyPath: cameraTransform
       value: 

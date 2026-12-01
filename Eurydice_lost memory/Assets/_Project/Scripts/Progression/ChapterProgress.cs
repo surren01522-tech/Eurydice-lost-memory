@@ -22,6 +22,12 @@ namespace Eurydice.Gameplay.Progression
         public event Action ProgressChanged;
         public event Action ChapterCompleted;
 
+        internal void ConfigureHuntGoals(int stones, int lights)
+        {
+            requiredMemoryFragments = stones;
+            requiredBraziers = lights;
+        }
+
         internal static ChapterProgress ForScene(Scene scene)
         {
             foreach (var tracker in FindObjectsByType<ChapterProgress>(FindObjectsInactive.Include, FindObjectsSortMode.None))

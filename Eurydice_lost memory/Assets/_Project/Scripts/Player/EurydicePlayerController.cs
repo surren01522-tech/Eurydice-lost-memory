@@ -1,4 +1,5 @@
 using Unity.Cinemachine;
+using Eurydice.Gameplay.Interaction;
 using Eurydice.Gameplay.UI;
 using UnityEngine;
 
@@ -69,6 +70,8 @@ namespace Eurydice.Gameplay.Player
         private static readonly int GrassInteractionParamsId = Shader.PropertyToID("_GrassInteractionParams");
 
         public PlayerState State => _state;
+        public GardenChair CurrentChair { get; private set; }
+        public Animator CharacterAnimator => animator;
         public bool IsGrounded { get; private set; }
 
         private void Awake()
@@ -92,7 +95,7 @@ namespace Eurydice.Gameplay.Player
 
         private void Update()
         {
-            if (GameOverlay.IsPaused) return;
+            if (GameOverlay.IsPaused || CurrentChair != null) return;
             CheckGrounded();
             if (_interactionLocked)
             {
@@ -123,6 +126,7 @@ namespace Eurydice.Gameplay.Player
 
         private void OnDisable()
         {
+            if (CurrentChair != null) CurrentChair.Release();
             Shader.SetGlobalVector(GrassInteractionParamsId, Vector4.zero);
         }
 
@@ -145,6 +149,31 @@ namespace Eurydice.Gameplay.Player
             cameraTarget.rotation = Quaternion.Euler(_cameraPitch, _cameraYaw, 0f);
         }
 
+        public bool TakeSeat(GardenChair chair)
+        {
+            if (!chair || CurrentChair || !isActiveAndEnabled || !IsGrounded || _interactionLocked ||
+                !_characterController.enabled || !animator || !animator.isActiveAndEnabled) return false;
+
+            CurrentChair = chair;
+            _currentSpeed = _verticalVelocity = _rotationVelocity = _airTime = 0f;
+            _state = PlayerState.Seated;
+            animator.SetFloat(SpeedId, 0f);
+            animator.SetFloat(MotionSpeedId, 1f);
+            _characterController.enabled = false;
+            UpdateGrassInteraction();
+            return true;
+        }
+
+        public void LeaveSeat(GardenChair chair, Vector3 position)
+        {
+            if (CurrentChair != chair) return;
+            CurrentChair = null;
+            transform.position = position;
+            _characterController.enabled = true;
+            _verticalVelocity = -2f;
+            if (isActiveAndEnabled) ChangeState(PlayerState.Idle, true);
+        }
+
         public void PlayInteraction(float lockDuration)
         {
             PlayInteraction(interactState, lockDuration);
@@ -152,7 +181,7 @@ namespace Eurydice.Gameplay.Player
 
         public void PlayInteraction(string stateName, float lockDuration)
         {
-            if (!isActiveAndEnabled || _interactionLocked)
+            if (!isActiveAndEnabled || _interactionLocked || CurrentChair != null)
             {
                 return;
             }

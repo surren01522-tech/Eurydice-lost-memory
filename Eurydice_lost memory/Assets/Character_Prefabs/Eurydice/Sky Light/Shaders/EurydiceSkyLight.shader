@@ -5,7 +5,10 @@ Shader "Eurydice/Character/Sky Light"
         [MainTexture] _BaseMap ("Character atlas", 2D) = "white" {}
         [MainColor] _BaseColor ("Fabric or atlas tint", Color) = (1,1,1,1)
         _AtlasSaturation ("Atlas saturation", Range(0,1.2)) = 1
-        [NoScaleOffset] _SignatureMap ("Eyes (R) and pendant (G)", 2D) = "black" {}
+        [NoScaleOffset] _SignatureMap ("Eyes (R), pendant (G), legwear (B), boots (A)", 2D) = "black" {}
+        [Toggle] _UseLegwear ("Tint trousers and boots", Float) = 0
+        _TrouserColor ("Trouser color", Color) = (0.36,0.44,0.55,1)
+        _BootColor ("Boot color", Color) = (0.23,0.29,0.35,1)
         _SignatureGlow ("Eye and pendant glow", Range(0,2)) = 0
         _ShadeColor ("Twilight shadow tint", Color) = (0.78,0.83,0.98,1)
         _SunColor ("Sunlit tint", Color) = (1,0.95,0.86,1)
@@ -29,7 +32,8 @@ Shader "Eurydice/Character/Sky Light"
             float4 _BaseMap_ST;
             half4 _BaseColor, _ShadeColor, _SunColor, _RimColor, _StitchColor;
             half _ShadowFill, _BandSoftness, _RimStrength, _RimPower, _StitchGlow, _Cull;
-            half _AtlasSaturation, _SignatureGlow;
+            half _AtlasSaturation, _SignatureGlow, _UseLegwear;
+            half4 _TrouserColor, _BootColor;
         CBUFFER_END
         ENDHLSL
 
@@ -112,6 +116,15 @@ Shader "Eurydice/Character/Sky Light"
                 half3 view = GetWorldSpaceNormalizeViewDir(i.positionWS);
                 half3 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv).rgb * _BaseColor.rgb;
                 albedo = lerp(Luminance(albedo).xxx, albedo, _AtlasSaturation);
+                half4 marks = 0;
+                if (_SignatureGlow > 0.0h || _UseLegwear > 0.5h)
+                    marks = SAMPLE_TEXTURE2D(_SignatureMap, sampler_SignatureMap, i.uv);
+                if (_UseLegwear > 0.5h)
+                {
+                    half3 fabric = lerp(_TrouserColor.rgb, _BootColor.rgb, marks.a);
+                    half detail = lerp(0.68h, 1.12h, saturate(Luminance(albedo)));
+                    albedo = lerp(albedo, fabric * detail * _BaseColor.rgb, marks.b);
+                }
                 #if defined(_MAIN_LIGHT_SHADOWS_SCREEN)
                     float4 shadowCoord = float4(GetNormalizedScreenSpaceUV(i.positionCS), 0, 1);
                 #else
@@ -159,8 +172,7 @@ Shader "Eurydice/Character/Sky Light"
                 color += _RimColor.rgb * (rim * _RimStrength);
                 if (_SignatureGlow > 0.0h)
                 {
-                    half2 mark = SAMPLE_TEXTURE2D(_SignatureMap, sampler_SignatureMap, i.uv).rg;
-                    color += (mark.r * half3(0.55h,0.47h,0.28h) + mark.g * half3(0.05h,0.12h,0.38h)) * _SignatureGlow;
+                    color += (marks.r * half3(0.55h,0.47h,0.28h) + marks.g * half3(0.05h,0.12h,0.38h)) * _SignatureGlow;
                 }
                 if (_StitchGlow > 0.0h)
                     color += _StitchColor.rgb * (_StitchGlow * StitchMask(i.uv));

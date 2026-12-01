@@ -19,6 +19,10 @@ namespace Eurydice.Gameplay.Player
             _characterController = GetComponent<CharacterController>();
         }
 
+        // Crafting Mecanim clips use a separate event name for each foot.
+        private void FootL(AnimationEvent step) => OnFootstep(step);
+        private void FootR(AnimationEvent step) => OnFootstep(step);
+
         // Animation Event receiver used by the existing Starter Assets clips.
         private void OnFootstep(AnimationEvent animationEvent)
         {

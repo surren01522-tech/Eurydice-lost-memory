@@ -3,7 +3,10 @@ Shader "Eurydice/Soft Toon Lit"
     Properties
     {
         [MainTexture] _BaseMap ("Base Map", 2D) = "white" {}
+        _DaybreakGlaze ("Sky and sunlight glaze", Range(0,1)) = 0
         [MainColor] _BaseColor ("Base Color", Color) = (1, 1, 1, 1)
+        _PigmentSaturation ("Paint saturation", Range(0,1.25)) = 1
+        _SkyBounce ("Cool reflected light", Range(0,0.15)) = 0
         _ShadeTint ("Shade Tint", Color) = (0.86, 0.94, 1.05, 1)
         _SunTint ("Sun Tint", Color) = (1.06, 0.98, 0.85, 1)
         _FillLight ("Shadow Fill", Range(0, 1)) = 0.77
@@ -42,9 +45,13 @@ Shader "Eurydice/Soft Toon Lit"
             #pragma multi_compile_local_fragment _ _EMISSION
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "DaybreakWash.hlsl"
+            float _DaybreakGlaze;
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
 
             // Match the UnityPerMaterial layout of the URP Lit passes used below.
+            float _PigmentSaturation;
+            float _SkyBounce;
             float4 _ShadeTint;
             float4 _SunTint;
             float _FillLight;
@@ -118,7 +125,11 @@ Shader "Eurydice/Soft Toon Lit"
                 half3 fill = _FillLight + 0.10h * skyFacing + 0.06h * ambient;
                 half3 tint = lerp(_ShadeTint.rgb, _SunTint.rgb, band);
                 half3 sunlight = key.color * (0.34h * band);
+                half luminance = Luminance(albedo.rgb);
+                albedo.rgb = lerp(luminance.xxx, albedo.rgb, _PigmentSaturation);
                 half3 color = albedo.rgb * tint * (fill + sunlight);
+                color += sqrt(saturate(albedo.rgb)) * half3(0.50h, 0.77h, 1.0h) * (_SkyBounce * (1.0h - band));
+                color = DaybreakWash(color, input.positionWS, band * saturate(Luminance(key.color)), _DaybreakGlaze);
                 #if defined(_ADDITIONAL_LIGHTS)
                     InputData inputData = (InputData)0;
                     inputData.positionWS = input.positionWS;

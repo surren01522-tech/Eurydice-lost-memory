@@ -31,6 +31,7 @@ namespace Eurydice.Gameplay.UI
         private PlayerInput player;
         private PlayerInteractor interactor;
         private ChapterProgress progress;
+        private SoulStoneHunt hunt;
         private AudioSource previewSource;
         private UIDocument document;
         private VisualElement shell, hud, goals, prompt, notice, veil;
@@ -52,12 +53,13 @@ namespace Eurydice.Gameplay.UI
             if (player == null) player = FindFirstObjectByType<PlayerInput>();
             interactor = player != null ? player.GetComponent<PlayerInteractor>() : null;
             progress = ChapterProgress.ForScene(gameObject.scene);
+            hunt = progress.GetComponent<SoulStoneHunt>();
             if (progress != null)
             {
                 progress.ProgressChanged += OnProgress;
                 progress.ChapterCompleted += OnCompleted;
             }
-            stageTitle = StageTitle(gameObject.scene.name);
+            stageTitle = hunt != null ? hunt.Title : StageTitle(gameObject.scene.name);
             introPending = true;
         }
 
@@ -77,6 +79,11 @@ namespace Eurydice.Gameplay.UI
             cardBraziers = root.Q<Label>("card-braziers");
             hudFragments = root.Q<Label>("hud-fragments");
             hudBraziers = root.Q<Label>("hud-braziers");
+            if (hunt != null)
+            {
+                hudFragments.parent.Q<Label>(className: "goal-name").text = "영혼석";
+                cardFragments.parent.Q<Label>(className: "goal-name").text = "영혼석";
+            }
             root.Q<Label>("chapter-name").text = stageTitle;
             settings = new GameSettingsPanel(root, Preview);
             root.Q<Button>("resume").clicked += Back;
@@ -134,10 +141,16 @@ namespace Eurydice.Gameplay.UI
             string text = null;
             if (player != null && player.inputIsActive)
             {
+                var closest = interactor != null ? interactor.FindClosestInteractable() : null;
+                if (closest is GardenChair chair && interactor.Player != null && interactor.Player.CurrentChair == chair)
+                    text = chair.SeatedPrompt;
                 var sequence = OneShotCutsceneTrigger.Nearest(player);
-                if (sequence != null) text = sequence.HudPrompt;
-                if (string.IsNullOrEmpty(text) && interactor != null && interactor.FindClosestInteractable() is Brazier brazier)
-                    text = brazier.IsLit ? "E   불 끄기" : "E   불 밝히기";
+                if (string.IsNullOrEmpty(text) && sequence != null) text = sequence.HudPrompt;
+                if (string.IsNullOrEmpty(text))
+                {
+                    if (closest is GardenChair) text = "E   의자에 앉기";
+                    else if (closest is Brazier brazier) text = brazier.IsLit ? "E   불 끄기" : "E   불 밝히기";
+                }
                 if (string.IsNullOrEmpty(text))
                 {
                     var portal = PortalTravel.Nearby(player.transform, 2.5f);
@@ -149,6 +162,8 @@ namespace Eurydice.Gameplay.UI
                     }
                 }
             }
+            if (hunt != null && player != null && player.inputIsActive && string.IsNullOrEmpty(text) && !progress.IsComplete)
+                text = hunt.NearestArea(player.transform.position)?.Hint() ?? "등불이 있는 곳을 찾아보세요";
             prompt.EnableInClassList("hidden", string.IsNullOrEmpty(text));
             if (promptText.text != text) promptText.text = text ?? string.Empty;
         }
@@ -181,7 +196,9 @@ namespace Eurydice.Gameplay.UI
             hudFragments.parent.EnableInClassList("hidden", progress.IsLightingTally);
             cardFragments.parent.EnableInClassList("hidden", progress.IsLightingTally);
             hudBraziers.text = cardBraziers.text = $"{progress.LitBraziers} / {progress.RequiredBraziers}";
-            if (progress.IsLightingTally)
+            if (hunt != null)
+                cardCaption.text = progress.IsComplete ? "영혼석을 모두 찾았습니다." : "등불과 촛불을 밝히고 주변의 영혼석을 찾아보세요.";
+            else if (progress.IsLightingTally)
                 cardCaption.text = progress.LitBraziers == progress.RequiredBraziers ? "이곳의 불빛을 모두 밝혔습니다." : "주변의 등불과 촛불을 밝혀 보세요.";
             else
                 cardCaption.text = progress.IsComplete ? "새로운 길이 열렸습니다." : "기억 조각을 모으고 불을 밝혀 보세요.";
@@ -191,7 +208,7 @@ namespace Eurydice.Gameplay.UI
         {
             introPending = false;
             RefreshProgress();
-            ShowNotice("새로운 길이 열렸습니다", 3.5f);
+            ShowNotice(hunt != null ? "영혼석을 모두 찾았습니다" : "새로운 길이 열렸습니다", 3.5f);
         }
 
         private void ShowNotice(string text, float seconds)

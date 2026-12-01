@@ -60,7 +60,8 @@
                     <ui:VisualElement class="key-row"><ui:Label text="Shift" class="key" picking-mode="Ignore" /><ui:Label text="달리기" class="copy" picking-mode="Ignore" /></ui:VisualElement>
                     <ui:VisualElement class="key-row"><ui:Label text="Space" class="key" picking-mode="Ignore" /><ui:Label text="점프 · 공중에서 길게 눌러 활공" class="copy" picking-mode="Ignore" /></ui:VisualElement>
                     <ui:VisualElement class="key-row"><ui:Label text="마우스 · 휠" class="key" picking-mode="Ignore" /><ui:Label text="시점 회전 · 확대와 축소" class="copy" picking-mode="Ignore" /></ui:VisualElement>
-                    <ui:VisualElement class="key-row"><ui:Label text="E" class="key" picking-mode="Ignore" /><ui:Label text="등불과 촛불 켜기 · 끄기" class="copy" picking-mode="Ignore" /></ui:VisualElement>
+                    <ui:VisualElement class="key-row"><ui:Label text="E" class="key" picking-mode="Ignore" /><ui:Label text="등불 켜기 · 끄기 / 의자에 앉기 · 일어서기" class="copy" picking-mode="Ignore" /></ui:VisualElement>
+                    <ui:VisualElement class="key-row"><ui:Label text="1 · 2 · 3" class="key" picking-mode="Ignore" /><ui:Label text="앉아서 이야기하기 · 차 마시기 · 열매 먹기" class="copy" picking-mode="Ignore" /></ui:VisualElement>
                     <ui:VisualElement class="key-row"><ui:Label text="F2" class="key" picking-mode="Ignore" /><ui:Label text="기억 연출 보기" class="copy" picking-mode="Ignore" /></ui:VisualElement>
                     <ui:VisualElement class="key-row"><ui:Label text="Esc" class="key" picking-mode="Ignore" /><ui:Label text="일시정지 · 뒤로" class="copy" picking-mode="Ignore" /></ui:VisualElement>
                 </ui:VisualElement>

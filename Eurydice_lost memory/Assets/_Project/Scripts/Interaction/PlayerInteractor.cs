@@ -16,6 +16,8 @@ namespace Eurydice.Gameplay.Interaction
         private EurydiceInputReader _input;
         private EurydicePlayerController _controller;
 
+        public EurydicePlayerController Player => _controller;
+
         private void Awake()
         {
             _input = GetComponent<EurydiceInputReader>();
@@ -24,7 +26,14 @@ namespace Eurydice.Gameplay.Interaction
 
         private void Update()
         {
-            if (GameOverlay.IsPaused || !_input.InteractPressedThisFrame)
+            if (GameOverlay.IsPaused) return;
+            if (_controller != null && _controller.CurrentChair != null)
+            {
+                if (_input.InteractPressedThisFrame) _controller.CurrentChair.RequestStand();
+                else if (_input.SeatedReactionThisFrame != 0) _controller.CurrentChair.React(_input.SeatedReactionThisFrame);
+                return;
+            }
+            if (!_input.InteractPressedThisFrame)
             {
                 return;
             }
@@ -35,15 +44,17 @@ namespace Eurydice.Gameplay.Interaction
                 return;
             }
 
-            closest.Interact();
-            float duration = closest.InteractionAnimationDuration > 0f
-                ? closest.InteractionAnimationDuration
-                : interactionAnimationDuration;
-            _controller?.PlayInteraction(closest.InteractionAnimationState, duration);
+            closest.Interact(this);
+        }
+
+        public void PlayInteraction(string state, float duration)
+        {
+            _controller?.PlayInteraction(state, duration > 0f ? duration : interactionAnimationDuration);
         }
 
         public IInteractable FindClosestInteractable()
         {
+            if (_controller != null && _controller.CurrentChair != null) return _controller.CurrentChair;
             int count = Physics.OverlapSphereNonAlloc(transform.position, radius, _hits, interactionLayers, QueryTriggerInteraction.Collide);
             IInteractable closest = null;
             float closestDistance = float.PositiveInfinity;

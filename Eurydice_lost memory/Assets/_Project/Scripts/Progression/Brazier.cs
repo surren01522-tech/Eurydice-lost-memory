@@ -17,6 +17,7 @@ namespace Eurydice.Gameplay.Progression
 
         public bool IsLit { get; private set; }
         private bool countedForProgress;
+        public bool HasBeenLit => countedForProgress;
 
         public bool CanInteract => !IsLit || allowExtinguish;
         public string InteractionAnimationState => interactionAnimationState;
@@ -32,6 +33,13 @@ namespace Eurydice.Gameplay.Progression
         private void OnDestroy()
         {
             if (progress != null) progress.UnregisterLight(countedForProgress);
+        }
+
+        void IInteractable.Interact(PlayerInteractor actor)
+        {
+            if (!CanInteract) return;
+            Interact();
+            actor.PlayInteraction(InteractionAnimationState, InteractionAnimationDuration);
         }
 
         public void Interact()
