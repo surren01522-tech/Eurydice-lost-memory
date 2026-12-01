@@ -24,7 +24,9 @@ namespace Eurydice.Art
         private EurydicePlayerController movement;
         private Vector3 previousPosition;
         private float previousYaw;
-        private float lift, swing, phase, armOpening;
+        // The shoulder responds first. Each lower fold follows the one above it.
+        private readonly Vector3[] foldAngles = new Vector3[3];
+        private float phase, armOpening;
         private CapeBodyContact contact;
 
         private void Awake()
@@ -44,7 +46,8 @@ namespace Eurydice.Art
         {
             previousPosition = traveller.position;
             previousYaw = traveller.eulerAngles.y;
-            lift = swing = armOpening = 0f;
+            System.Array.Clear(foldAngles, 0, foldAngles.Length);
+            armOpening = 0f;
             clothMotion?.ResetMotion();
         }
 
@@ -62,41 +65,50 @@ namespace Eurydice.Art
             {
                 step = Vector3.zero;
                 turn = 0f;
+                System.Array.Clear(foldAngles, 0, foldAngles.Length);
                 clothMotion?.ResetMotion();
             }
             Vector3 velocity = traveller.InverseTransformDirection(step / dt);
             float speed = new Vector2(velocity.x, velocity.z).magnitude;
-            float targetLift = Mathf.Clamp01(speed / 5.3f) * 15f + Mathf.Clamp(-velocity.y, -3f, 4f);
-            if (movement && movement.State == PlayerState.Glide) targetLift = 27f;
+            float targetLift = Mathf.Clamp01(speed / 5.3f) * 8.5f + Mathf.Clamp(-velocity.y * .55f, -2f, 2.5f);
+            if (movement && movement.State == PlayerState.Glide) targetLift = 19f;
             bool seated = movement && movement.State == PlayerState.Seated;
-            if (seated) targetLift = Mathf.Max(targetLift, 15f);
-            float response = 1f - Mathf.Exp(-6f * dt);
-            lift = Mathf.Lerp(lift, targetLift * movementLift, response);
-            float targetSwing = Mathf.Clamp(turn / dt * .038f - velocity.x * 1.3f, -11f, 11f);
-            swing = Mathf.Lerp(swing, targetSwing * turnSway, response);
-            phase = Mathf.Repeat(phase + dt * (2.5f + Mathf.Min(speed, 6f) * .53f), Mathf.PI * 20f);
+            if (seated) targetLift = 0f;
+            float lean = Mathf.Asin(Mathf.Clamp(Vector3.Dot(transform.forward, Vector3.down), 0f, 1f)) * Mathf.Rad2Deg;
+            float hang = Mathf.Min(lean, 32f) * (seated ? .65f : .38f);
+            float targetSwing = Mathf.Clamp(turn / dt * .038f - velocity.x, -12f, 12f);
+            Vector3 angles = new Vector3(targetLift * movementLift - hang, 0f, targetSwing * turnSway);
+            for (int row = 0; row < foldAngles.Length; row++)
+            {
+                float follow = 1f - Mathf.Exp(-(10f - row * 2f) * dt);
+                foldAngles[row] = Vector3.Lerp(foldAngles[row], angles, follow);
+                angles = foldAngles[row];
+            }
+            phase = Mathf.Repeat(phase + dt * (1.6f + Mathf.Min(speed, 6f) * .31f), Mathf.PI * 20f);
             bool airborne = movement && (movement.State == PlayerState.Jump || movement.State == PlayerState.Glide || movement.State == PlayerState.Fall);
             if (clothMotion)
             {
-                float gust = Mathf.Sin(phase * 1.3f) + .55f * Mathf.Sin(phase * 2.1f + .7f);
-                Vector3 localWind = new Vector3(breeze * (2.6f * Mathf.Sin(phase * .7f) + gust),
-                    breeze * (1.4f + 1.8f * gust), -breeze * (3.5f + 4.4f * gust) - Mathf.Min(speed, 7f) * movementLift);
-                Vector3 wind = traveller.TransformDirection(localWind) - Physics.gravity * .73f;
-                float exposure = seated ? .34f : Mathf.Lerp(.36f, 1f, Mathf.Clamp01(speed / 4.5f));
-                if (airborne) exposure = Mathf.Max(exposure, .78f);
+                float gust = Mathf.Sin(phase * .9f) + .38f * Mathf.Sin(phase * 1.7f + .7f);
+                Vector3 localWind = new Vector3(breeze * (1.9f * Mathf.Sin(phase * .7f) + gust),
+                    breeze * (.6f + .8f * gust), -breeze * (2.2f + 2f * gust) - Mathf.Min(speed, 7f) * .65f * movementLift);
+                Vector3 wind = traveller.TransformDirection(localWind) - Physics.gravity * .59f;
+                float exposure = seated ? .32f : Mathf.Lerp(.32f, .85f, Mathf.Clamp01(speed / 4.5f));
+                if (airborne) exposure = Mathf.Max(exposure, .74f);
                 clothMotion.Step(wind, clothFlutter * exposure, seated, dt);
             }
             for (int i = 0; i < clothBones.Length; i++)
             {
                 int row = i % 3;
                 float side = i / 3 - 1f;
-                float wave = Mathf.Sin(phase - row * .83f + side * .53f);
-                float pitch = lift * (.54f - row * .085f) + breeze * wave * (.9f + row * .88f);
-                float roll = swing * (.46f - row * .075f) + breeze * Mathf.Sin(phase * .8f - row * .7f) * row * .46f;
+                float wave = Mathf.Sin(phase - row * .9f + side * .7f);
+                float pitch = foldAngles[row].x * (.46f - row * .07f) + breeze * wave * (.28f + row * .64f);
+                float roll = foldAngles[row].z * (.34f + row * .05f) + breeze * Mathf.Sin(phase * .8f - row * .7f) * row * .35f;
                 clothBones[i].localRotation = rest[i] * Quaternion.Euler(pitch, 0f, roll);
             }
-            bool clearArms = airborne || seated;
-            armOpening = Mathf.MoveTowards(armOpening, clearArms ? 1f : 0f, dt * (clearArms ? 12f : 5f));
+            float opening = airborne || seated ? 1f : 0f;
+            armOpening = Mathf.MoveTowards(armOpening, opening, dt * (opening > armOpening ? 12f : 5f));
+            float hemFreedom = airborne ? 1f : Mathf.Lerp(.15f, .78f, Mathf.Clamp01(speed / 5.3f));
+            contact?.SetDrape(movement ? movement.CurrentChair : null, hemFreedom, dt);
             contact?.Update(dt, bodyClearance, armOpening, clothMotion);
         }
 

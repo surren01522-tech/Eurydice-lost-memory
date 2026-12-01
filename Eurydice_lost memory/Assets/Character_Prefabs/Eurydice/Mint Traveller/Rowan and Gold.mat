@@ -38,7 +38,7 @@ Material:
     - _Cull: 0
     - _RimPower: 3.6
     - _RimStrength: 0.22
-    - _ShadowFill: 0.81
+    - _ShadowFill: 0.72
     - _SignatureGlow: 0
     - _StitchGlow: 0
     m_Colors:

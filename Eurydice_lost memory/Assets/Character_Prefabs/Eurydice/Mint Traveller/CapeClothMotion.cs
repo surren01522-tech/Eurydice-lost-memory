@@ -48,13 +48,16 @@ namespace Eurydice.Art
             }
 
             strength = Mathf.MoveTowards(strength, flutter, (flutter > strength ? 4.5f : 1.6f) * dt);
-            float response = 1f - Mathf.Exp(-17f * dt);
+            float response = 1f - Mathf.Exp(-9f * dt);
             // Cloth particles include the transform scale. The visible mesh expects unscaled offsets.
             Vector3 scale = transform.lossyScale;
             Vector3 inverseScale = new Vector3(InverseScale(scale.x), InverseScale(scale.y), InverseScale(scale.z));
             for (int i = 0; i < offsets.Length; ++i)
             {
                 Vector3 target = Vector3.Scale(particles[particlesInGridOrder[i]], inverseScale) - neutral[i];
+                // Preserve the hanging silhouette while letting the hem travel sideways and behind.
+                target.y *= .43f;
+                target.z *= .69f;
                 Vector3 travel = Vector3.Lerp(offsets[i], target, response);
                 if (seated)
                 {
@@ -68,19 +71,37 @@ namespace Eurydice.Art
 
         private static float InverseScale(float scale) => Mathf.Abs(scale) > .0001f ? 1f / scale : 0f;
 
-        // The simulation grid and the visible mesh use the same shoulder-to-hem coordinates.
-        internal Vector3 Offset(Vector2 uv)
+        internal struct SurfacePoint
         {
-            if (strength <= 0f || uv.y >= .58f) return Vector3.zero;
+            public int index;
+            public float across, down, freedom;
+        }
+
+        // The neckline and shoulder caps stay attached while the space between them can billow.
+        internal SurfacePoint BindPoint(Vector2 uv)
+        {
+            float side = uv.x * 2f - 1f;
+            float anchor = .135f + .195f * side * side;
+            float length = Mathf.Clamp01(1f - uv.y);
+            if (length <= anchor || gridSize.x < 2 || gridSize.y < 2) return default;
             float x = Mathf.Clamp01(uv.x) * (gridSize.x - 1);
-            float y = Mathf.Clamp01(1f - uv.y) * (gridSize.y - 1);
+            float y = length * (gridSize.y - 1);
             int col = Mathf.Min((int)x, gridSize.x - 2);
             int row = Mathf.Min((int)y, gridSize.y - 2);
-            int i = row * gridSize.x + col;
-            Vector3 a = Vector3.Lerp(offsets[i], offsets[i+1], x-col);
-            Vector3 b = Vector3.Lerp(offsets[i+gridSize.x], offsets[i+gridSize.x+1], x-col);
-            float pin = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.58f, .30f, uv.y));
-            return Vector3.Lerp(a, b, y-row) * (strength * pin);
+            return new SurfacePoint {
+                index = row * gridSize.x + col, across = x-col, down = y-row,
+                freedom = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(anchor, anchor + .18f, length))
+            };
+        }
+
+        internal Vector3 DisplacementAt(SurfacePoint point)
+        {
+            if (point.freedom <= 0f || strength <= 0f) return Vector3.zero;
+            int i = point.index;
+            int j = i + gridSize.x;
+            Vector3 a = Vector3.LerpUnclamped(offsets[i], offsets[i+1], point.across);
+            Vector3 b = Vector3.LerpUnclamped(offsets[j], offsets[j+1], point.across);
+            return Vector3.LerpUnclamped(a, b, point.down) * (strength * point.freedom);
         }
     }
 }
