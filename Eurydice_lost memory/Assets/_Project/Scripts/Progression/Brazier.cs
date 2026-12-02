@@ -57,7 +57,7 @@ namespace Eurydice.Gameplay.Progression
             if (!countedForProgress && progress != null)
             {
                 countedForProgress = true;
-                progress.LightBrazier();
+                progress.LightBrazier(this);
             }
             onLit?.Invoke();
         }

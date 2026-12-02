@@ -178,8 +178,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Eurydice.Gameplay.Progression.PortalTravel
   destinationScene: Assets/Scenes/Ch2Level.unity
-  destinationLabel: "2\uCC55\uD130"
-  destinationArrival: FromLobby
+  campaignDestination: 2
+  destinationLabel: "2\uCC55\uD130 \xB7 \uC7BF\uBE5B \uD3D0\uD5C8"
+  destinationArrival: 
   fadeSeconds: 0.25
 --- !u!1 &7358479965996005658
 GameObject:
@@ -349,33 +350,53 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6848915298140454110, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      propertyPath: opacity
+      value: 0.98
+      objectReference: {fileID: 0}
+    - target: {fileID: 6848915298140454110, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
       propertyPath: emission
-      value: 1.2
+      value: 0.94
+      objectReference: {fileID: 0}
+    - target: {fileID: 6848915298140454110, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      propertyPath: edgeWidth
+      value: 0.066
+      objectReference: {fileID: 0}
+    - target: {fileID: 6848915298140454110, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      propertyPath: flowSpeed
+      value: 0.23
+      objectReference: {fileID: 0}
+    - target: {fileID: 6848915298140454110, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      propertyPath: distortion
+      value: 0.007
       objectReference: {fileID: 0}
     - target: {fileID: 6848915298140454110, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
       propertyPath: edgeColor.b
-      value: 0.6901961
+      value: 0.63
       objectReference: {fileID: 0}
     - target: {fileID: 6848915298140454110, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
       propertyPath: edgeColor.g
-      value: 0.654902
+      value: 0.57
       objectReference: {fileID: 0}
     - target: {fileID: 6848915298140454110, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
       propertyPath: edgeColor.r
-      value: 0.85882354
+      value: 0.92
       objectReference: {fileID: 0}
     - target: {fileID: 6848915298140454110, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
       propertyPath: tintColor.b
-      value: 0.6745098
+      value: 0.98
       objectReference: {fileID: 0}
     - target: {fileID: 6848915298140454110, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
       propertyPath: tintColor.g
-      value: 0.41960785
+      value: 0.99
       objectReference: {fileID: 0}
     - target: {fileID: 6848915298140454110, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
       propertyPath: tintColor.r
-      value: 0.5803922
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6848915298140454110, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      propertyPath: portalTexture
+      value: 
+      objectReference: {fileID: 2800000, guid: 419a48d29017c2147a6b1b2f2e2253fd, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

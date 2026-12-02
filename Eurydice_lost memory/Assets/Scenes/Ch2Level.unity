@@ -15,18 +15,18 @@ RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
   m_Fog: 1
-  m_FogColor: {r: 0.2015842, g: 0.20562322, b: 0.2830189, a: 1}
-  m_FogMode: 3
-  m_FogDensity: 0.03
+  m_FogColor: {r: 0.28235, g: 0.21961, b: 0.27843, a: 1}
+  m_FogMode: 2
+  m_FogDensity: 0.014
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
-  m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
-  m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
+  m_AmbientSkyColor: {r: 0.29912, g: 0.24265, b: 0.29559, a: 1}
+  m_AmbientEquatorColor: {r: 0.25088, g: 0.20069, b: 0.24775, a: 1}
+  m_AmbientGroundColor: {r: 0.11824, g: 0.10247, b: 0.14976, a: 1}
   m_AmbientIntensity: 1
-  m_AmbientMode: 0
+  m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 376449e9e22ca834fb66c98331410328, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -35,7 +35,7 @@ RenderSettings:
   m_DefaultReflectionMode: 0
   m_DefaultReflectionResolution: 128
   m_ReflectionBounces: 1
-  m_ReflectionIntensity: 1
+  m_ReflectionIntensity: 0.32
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
   m_UseRadianceAmbientProbe: 0
@@ -142,15 +142,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -158,15 +158,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -219,6 +219,14 @@ PrefabInstance:
     - target: {fileID: 8985222877703976385, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -654,15 +662,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -670,15 +678,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -731,6 +739,14 @@ PrefabInstance:
     - target: {fileID: 8985222877703976385, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -834,15 +850,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -850,15 +866,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -912,6 +928,14 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -935,15 +959,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -951,15 +975,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -1012,6 +1036,14 @@ PrefabInstance:
     - target: {fileID: 8985222877703976385, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1113,7 +1145,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 553509090763768596, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 160903308}
+    - targetCorrespondingSourceObject: {fileID: 553509090763768596, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 160903307}
   m_SourcePrefab: {fileID: 100100000, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
 --- !u!4 &194319281 stripped
 Transform:
@@ -1222,15 +1260,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -1238,15 +1276,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -1299,6 +1337,14 @@ PrefabInstance:
     - target: {fileID: 8985222877703976385, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2121,15 +2167,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -2137,15 +2183,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -2198,6 +2244,14 @@ PrefabInstance:
     - target: {fileID: 8985222877703976385, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2979,15 +3033,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -2995,15 +3049,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -3056,6 +3110,14 @@ PrefabInstance:
     - target: {fileID: 8985222877703976385, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3346,15 +3408,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -3362,15 +3424,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -3423,6 +3485,14 @@ PrefabInstance:
     - target: {fileID: 8985222877703976385, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4194,15 +4264,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -4210,15 +4280,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -4271,6 +4341,14 @@ PrefabInstance:
     - target: {fileID: 8985222877703976385, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4439,15 +4517,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -4455,15 +4533,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -4516,6 +4594,14 @@ PrefabInstance:
     - target: {fileID: 8985222877703976385, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4730,15 +4816,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -4746,15 +4832,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -4807,6 +4893,14 @@ PrefabInstance:
     - target: {fileID: 8985222877703976385, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5550,6 +5644,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -25053584768784384, guid: f6d148d888ffbf54b9afe9936dfaec1f, type: 3}
+      propertyPath: m_RenderPostProcessing
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5586,7 +5684,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f5cc7a7911aba34ca4422cedab4ee9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Eurydice.Gameplay.Environment.FlowerFieldRenderer
-  material: {fileID: 2100000, guid: 555a197a279a6f4429e098f97be84f87, type: 2}
+  material: {fileID: 2100000, guid: dbad9016bc7aecf4db7cb423748bcfcb, type: 2}
   fieldSize: {x: 87.6, y: 75.3}
   flowerCount: 4000
   seed: 1337
@@ -5615,7 +5713,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 555a197a279a6f4429e098f97be84f87, type: 2}
+  - {fileID: 2100000, guid: dbad9016bc7aecf4db7cb423748bcfcb, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5861,15 +5959,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -5877,15 +5975,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -5938,6 +6036,14 @@ PrefabInstance:
     - target: {fileID: 8985222877703976385, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6765,15 +6871,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -6781,15 +6887,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -6842,6 +6948,14 @@ PrefabInstance:
     - target: {fileID: 8985222877703976385, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6928,15 +7042,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -6944,15 +7058,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -7006,6 +7120,14 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7044,15 +7166,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -7060,15 +7182,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -7122,6 +7244,14 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7152,7 +7282,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1437085925}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 12
   m_Type: 1
   m_Color: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}
@@ -7282,15 +7412,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -7298,15 +7428,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -7359,6 +7489,14 @@ PrefabInstance:
     - target: {fileID: 8985222877703976385, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7571,15 +7709,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -7587,15 +7725,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -7648,6 +7786,14 @@ PrefabInstance:
     - target: {fileID: 8985222877703976385, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7734,15 +7880,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -7750,15 +7896,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -7811,6 +7957,14 @@ PrefabInstance:
     - target: {fileID: 8985222877703976385, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7966,8 +8120,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1002, guid: 823bdfb45ef446d48413e00ca459932b, type: 3}
       propertyPath: skyboxNumber
-      value: 3
+      value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1002, guid: 823bdfb45ef446d48413e00ca459932b, type: 3}
+      propertyPath: skyboxMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: 376449e9e22ca834fb66c98331410328, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8216,15 +8374,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -8232,15 +8390,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -8293,6 +8451,14 @@ PrefabInstance:
     - target: {fileID: 8985222877703976385, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8690,15 +8856,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -8706,15 +8872,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -8767,6 +8933,14 @@ PrefabInstance:
     - target: {fileID: 8985222877703976385, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8930,15 +9104,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -8946,15 +9120,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -9007,6 +9181,14 @@ PrefabInstance:
     - target: {fileID: 8985222877703976385, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9098,15 +9280,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -9114,15 +9296,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -9175,6 +9357,14 @@ PrefabInstance:
     - target: {fileID: 8985222877703976385, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9264,15 +9454,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -9280,15 +9470,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -9341,6 +9531,14 @@ PrefabInstance:
     - target: {fileID: 8985222877703976385, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9494,15 +9692,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -9510,15 +9708,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -9571,6 +9769,14 @@ PrefabInstance:
     - target: {fileID: 8985222877703976385, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9811,15 +10017,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -9827,15 +10033,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -9888,6 +10094,14 @@ PrefabInstance:
     - target: {fileID: 8985222877703976385, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10235,15 +10449,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -10251,15 +10465,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -10312,6 +10526,14 @@ PrefabInstance:
     - target: {fileID: 8985222877703976385, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10403,15 +10625,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -10419,15 +10641,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -10481,6 +10703,14 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10504,15 +10734,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -10520,15 +10750,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -10581,6 +10811,14 @@ PrefabInstance:
     - target: {fileID: 8985222877703976385, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10675,15 +10913,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -10691,15 +10929,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -10752,6 +10990,14 @@ PrefabInstance:
     - target: {fileID: 8985222877703976385, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11034,15 +11280,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.b
-      value: 0.254717
+      value: 0.21961
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.g
-      value: 0.15961553
+      value: 0.17647
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossDark.r
-      value: 0.06848522
+      value: 0.16078
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladeHeight
@@ -11050,15 +11296,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.b
-      value: 0.4783244
+      value: 0.40784
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.g
-      value: 0.5660378
+      value: 0.44706
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: mossLight.r
-      value: 0.27500895
+      value: 0.46667
       objectReference: {fileID: 0}
     - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
       propertyPath: bladesPerSquareMeter
@@ -11112,11 +11358,963 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8049348249883364252, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 59c6c4416fa850048a49ee8c30594d1c, type: 2}
+    - target: {fileID: 5227720008398294016, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+      propertyPath: lightInfluence
+      value: 0.75
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0f0e0ba99d34f1f4ea26c8f475326298, type: 3}
+--- !u!1001 &790021310104
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 24d1af92b4c32ea4681d24b3e081bbb0, type: 3}
+--- !u!1 &160903306 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 553509090763768596, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
+  m_PrefabInstance: {fileID: 160903305}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &160903307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 160903306}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 683340bdd7b546118af708578198e820, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eurydice.Gameplay.Progression.PortalTravel
+  destinationScene: Assets/Scenes/LobbyLevel.unity
+  campaignDestination: 0
+  destinationLabel: "\uB85C\uBE44\uB85C \uB3CC\uC544\uAC00\uAE30"
+  destinationArrival: FromChapter02
+  fadeSeconds: 0.25
+--- !u!65 &160903308
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 160903306}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.89, y: 0.97, z: 1.4}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!1001 &204068458
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2044023098}
+    m_Modifications:
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -4.5044937
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.061000004
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 3.143362
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1248349747920851153, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_Name
+      value: Soul Stone
+      objectReference: {fileID: 0}
+    - target: {fileID: 1248349747920851153, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+--- !u!4 &204068459 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+  m_PrefabInstance: {fileID: 204068458}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &216764635
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 727305589}
+    m_Modifications:
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.8836253
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.06100048
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.5749898
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1248349747920851153, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_Name
+      value: Soul Stone
+      objectReference: {fileID: 0}
+    - target: {fileID: 1248349747920851153, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+--- !u!4 &216764636 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+  m_PrefabInstance: {fileID: 216764635}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &356352530
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 727305589}
+    m_Modifications:
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.8836253
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.060999528
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.5749893
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1248349747920851153, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_Name
+      value: Soul Stone
+      objectReference: {fileID: 0}
+    - target: {fileID: 1248349747920851153, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+--- !u!4 &356352531 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+  m_PrefabInstance: {fileID: 356352530}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &703095191
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 703095192}
+  - component: {fileID: 703095193}
+  m_Layer: 0
+  m_Name: Search area 3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &703095192
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 703095191}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -13.999998, y: 4.415676, z: 48.35}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 729171746}
+  - {fileID: 1679148876}
+  m_Father: {fileID: 1312001453}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &703095193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 703095191}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c03b591b8ddee094f909742b5c9761a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eurydice.Gameplay.Progression.SoulStoneSearchArea
+  areaName: "\uB9C8\uB978 \uB098\uBB34"
+  lantern: {fileID: 790021310107}
+  linkedCandles:
+  - {fileID: 790021310106}
+  hintRadius: 12.124789
+--- !u!1 &727305588
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 727305589}
+  - component: {fileID: 727305590}
+  m_Layer: 0
+  m_Name: Search area 1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &727305589
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 727305588}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1, y: 0.013999524, z: 8.55}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 216764636}
+  - {fileID: 356352531}
+  m_Father: {fileID: 1312001453}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &727305590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 727305588}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c03b591b8ddee094f909742b5c9761a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eurydice.Gameplay.Progression.SoulStoneSearchArea
+  areaName: "\uBB34\uB108\uC9C4 \uBB38"
+  lantern: {fileID: 790021310111}
+  linkedCandles:
+  - {fileID: 790021310110}
+  hintRadius: 10
+--- !u!1001 &729171745
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 703095192}
+    m_Modifications:
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.5361204
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.6354854
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3.7635727
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1248349747920851153, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_Name
+      value: Soul Stone
+      objectReference: {fileID: 0}
+    - target: {fileID: 1248349747920851153, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+--- !u!4 &729171746 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+  m_PrefabInstance: {fileID: 729171745}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1312001450
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1312001453}
+  - component: {fileID: 1312001452}
+  - component: {fileID: 1312001451}
+  m_Layer: 0
+  m_Name: Chapter Soul Stones
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1312001451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1312001450}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77b79baf6e3705c489c204a38a5f72a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eurydice.Gameplay.Progression.SoulStoneHunt
+  title: "2\uCC55\uD130 \xB7 \uC7BF\uBE5B \uD3D0\uD5C8"
+--- !u!114 &1312001452
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1312001450}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a3c4046eb476564ca8edfba9bb46996, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eurydice.Gameplay.Progression.ChapterProgress
+  requiredMemoryFragments: 0
+  requiredBraziers: 0
+  onChapterCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+  campaignChapter: 2
+--- !u!4 &1312001453
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1312001450}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 727305589}
+  - {fileID: 2044023098}
+  - {fileID: 703095192}
+  - {fileID: 1354515585}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1354515584
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1354515585}
+  - component: {fileID: 1354515586}
+  m_Layer: 0
+  m_Name: Search area 4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1354515585
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1354515584}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -18.5, y: 6.137931, z: 70.55}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1715911839}
+  - {fileID: 1381934282}
+  m_Father: {fileID: 1312001453}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1354515586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1354515584}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c03b591b8ddee094f909742b5c9761a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eurydice.Gameplay.Progression.SoulStoneSearchArea
+  areaName: "\uC7BF\uBE5B \uC81C\uB2E8"
+  lantern: {fileID: 790021310112}
+  linkedCandles:
+  - {fileID: 790021310105}
+  hintRadius: 10
+--- !u!1001 &1381934281
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1354515585}
+    m_Modifications:
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.3453712
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.06901646
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 2.5712967
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1248349747920851153, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_Name
+      value: Soul Stone
+      objectReference: {fileID: 0}
+    - target: {fileID: 1248349747920851153, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+--- !u!4 &1381934282 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+  m_PrefabInstance: {fileID: 1381934281}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1608005949
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2044023098}
+    m_Modifications:
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4.5044928
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.061000004
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3.143362
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1248349747920851153, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_Name
+      value: Soul Stone
+      objectReference: {fileID: 0}
+    - target: {fileID: 1248349747920851153, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+--- !u!4 &1608005950 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+  m_PrefabInstance: {fileID: 1608005949}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1679148875
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 703095192}
+    m_Modifications:
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.5361214
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.408269
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 3.7635765
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1248349747920851153, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_Name
+      value: Soul Stone
+      objectReference: {fileID: 0}
+    - target: {fileID: 1248349747920851153, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+--- !u!4 &1679148876 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+  m_PrefabInstance: {fileID: 1679148875}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1715911838
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1354515585}
+    m_Modifications:
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.3453712
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.052983284
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.5712967
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1248349747920851153, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_Name
+      value: Soul Stone
+      objectReference: {fileID: 0}
+    - target: {fileID: 1248349747920851153, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+--- !u!4 &1715911839 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 271506440746480181, guid: a1d7072fb3285c64aa6ed3f1b0afd59a, type: 3}
+  m_PrefabInstance: {fileID: 1715911838}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2044023097
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2044023098}
+  - component: {fileID: 2044023099}
+  m_Layer: 0
+  m_Name: Search area 2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2044023098
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2044023097}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.5, y: 0.013999047, z: 27.05}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1608005950}
+  - {fileID: 204068459}
+  m_Father: {fileID: 1312001453}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2044023099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2044023097}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c03b591b8ddee094f909742b5c9761a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eurydice.Gameplay.Progression.SoulStoneSearchArea
+  areaName: "\uB04A\uC5B4\uC9C4 \uB2E4\uB9AC"
+  lantern: {fileID: 790021310109}
+  linkedCandles:
+  - {fileID: 790021310108}
+  hintRadius: 12.273207
+--- !u!114 &790021310105 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4364263299416380705, guid: 24d1af92b4c32ea4681d24b3e081bbb0, type: 3}
+  m_PrefabInstance: {fileID: 790021310104}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1915fae3395b2f94db686d5e2cfd344c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eurydice.Gameplay.Progression.Brazier
+--- !u!114 &790021310106 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8828956736815165627, guid: 24d1af92b4c32ea4681d24b3e081bbb0, type: 3}
+  m_PrefabInstance: {fileID: 790021310104}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1915fae3395b2f94db686d5e2cfd344c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eurydice.Gameplay.Progression.Brazier
+--- !u!114 &790021310107 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7725693342050198129, guid: 24d1af92b4c32ea4681d24b3e081bbb0, type: 3}
+  m_PrefabInstance: {fileID: 790021310104}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1915fae3395b2f94db686d5e2cfd344c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eurydice.Gameplay.Progression.Brazier
+--- !u!114 &790021310108 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8743228217149539192, guid: 24d1af92b4c32ea4681d24b3e081bbb0, type: 3}
+  m_PrefabInstance: {fileID: 790021310104}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1915fae3395b2f94db686d5e2cfd344c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eurydice.Gameplay.Progression.Brazier
+--- !u!114 &790021310109 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5085412666596018290, guid: 24d1af92b4c32ea4681d24b3e081bbb0, type: 3}
+  m_PrefabInstance: {fileID: 790021310104}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1915fae3395b2f94db686d5e2cfd344c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eurydice.Gameplay.Progression.Brazier
+--- !u!114 &790021310110 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 454819351235865724, guid: 24d1af92b4c32ea4681d24b3e081bbb0, type: 3}
+  m_PrefabInstance: {fileID: 790021310104}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1915fae3395b2f94db686d5e2cfd344c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eurydice.Gameplay.Progression.Brazier
+--- !u!114 &790021310111 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5207644335224909117, guid: 24d1af92b4c32ea4681d24b3e081bbb0, type: 3}
+  m_PrefabInstance: {fileID: 790021310104}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1915fae3395b2f94db686d5e2cfd344c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eurydice.Gameplay.Progression.Brazier
+--- !u!114 &790021310112 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7199669990959349919, guid: 24d1af92b4c32ea4681d24b3e081bbb0, type: 3}
+  m_PrefabInstance: {fileID: 790021310104}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1915fae3395b2f94db686d5e2cfd344c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eurydice.Gameplay.Progression.Brazier
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -11134,3 +12332,5 @@ SceneRoots:
   - {fileID: 513904028}
   - {fileID: 307631546}
   - {fileID: 160903305}
+  - {fileID: 790021310104}
+  - {fileID: 1312001453}

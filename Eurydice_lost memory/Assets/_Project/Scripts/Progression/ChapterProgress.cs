@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
@@ -12,6 +13,11 @@ namespace Eurydice.Gameplay.Progression
         [SerializeField, Min(0)] private int requiredBraziers;
         [SerializeField] private UnityEvent onChapterCompleted;
 
+        [Tooltip("이 챕터를 완료하면 로비에서 다음 포탈이 열립니다. 독립 씬은 0입니다.")]
+        [SerializeField, Range(0, ChapterSequence.ChapterCount)] private int campaignChapter;
+        private HashSet<Brazier> huntLights;
+
+        public int CampaignChapter => campaignChapter;
         public int CollectedMemoryFragments { get; private set; }
         public int RequiredMemoryFragments => requiredMemoryFragments;
         public int RequiredBraziers => requiredBraziers;
@@ -21,6 +27,17 @@ namespace Eurydice.Gameplay.Progression
 
         public event Action ProgressChanged;
         public event Action ChapterCompleted;
+
+        internal void IncludeHuntLight(Brazier light)
+        {
+            huntLights ??= new HashSet<Brazier>();
+            huntLights.Add(light);
+        }
+
+        internal void LightBrazier(Brazier source)
+        {
+            if (huntLights == null || huntLights.Contains(source)) LightBrazier();
+        }
 
         internal void ConfigureHuntGoals(int stones, int lights)
         {
@@ -78,6 +95,7 @@ namespace Eurydice.Gameplay.Progression
             }
 
             IsComplete = true;
+            if (campaignChapter > 0) ChapterSequence.Complete(campaignChapter);
             ChapterCompleted?.Invoke();
             onChapterCompleted?.Invoke();
         }

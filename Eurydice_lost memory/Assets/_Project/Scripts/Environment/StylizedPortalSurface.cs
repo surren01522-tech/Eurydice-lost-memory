@@ -1,4 +1,5 @@
 using UnityEngine;
+using Eurydice.Gameplay.Progression;
 
 namespace Eurydice.Gameplay.Environment
 {
@@ -42,6 +43,9 @@ namespace Eurydice.Gameplay.Environment
             _material.SetTextureOffset("_PortalTexture", textureOffset);
             _material.SetColor("_TintColor", tintColor);
             _material.SetColor("_EdgeColor", edgeColor);
+            var entrance = GetComponentInParent<PortalTravel>();
+            _material.SetFloat("_ChapterView", entrance != null && entrance.IsChapterEntrance ? 1f : 0f);
+            _material.SetFloat("_Locked", entrance != null && !entrance.CanEnter ? 1f : 0f);
             _material.SetFloat("_Opacity", opacity);
             _material.SetFloat("_Emission", emission);
             _material.SetFloat("_Distortion", distortion);

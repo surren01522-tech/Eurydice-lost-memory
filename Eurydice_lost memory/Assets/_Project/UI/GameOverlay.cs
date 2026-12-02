@@ -158,12 +158,13 @@ namespace Eurydice.Gameplay.UI
                     {
                         string title = string.IsNullOrWhiteSpace(portal.DestinationLabel)
                             ? StageTitle(Path.GetFileNameWithoutExtension(portal.DestinationScene)) : portal.DestinationLabel;
-                        text = $"포탈  ·  {title}";
+                        text = portal.CanEnter ? $"포탈  ·  {title}" : $"{title}  ·  잠김  ·  {portal.LockedHint}";
                     }
                 }
             }
             if (hunt != null && player != null && player.inputIsActive && string.IsNullOrEmpty(text) && !progress.IsComplete)
-                text = hunt.NearestArea(player.transform.position)?.Hint() ?? "등불이 있는 곳을 찾아보세요";
+                text = hunt.NearestArea(player.transform.position)?.Hint()
+                    ?? (progress.CampaignChapter > 0 ? "촛불이 있는 곳을 찾아보세요" : "등불이 있는 곳을 찾아보세요");
             prompt.EnableInClassList("hidden", string.IsNullOrEmpty(text));
             if (promptText.text != text) promptText.text = text ?? string.Empty;
         }
@@ -181,7 +182,8 @@ namespace Eurydice.Gameplay.UI
             RefreshProgress();
         }
 
-        private bool HasVisibleGoals => progress != null && (!progress.IsLightingTally || progress.RequiredBraziers > 0);
+        private bool IsCampaignLobby => gameObject.scene.path == ChapterSequence.LobbyPath;
+        private bool HasVisibleGoals => !IsCampaignLobby && progress != null && (!progress.IsLightingTally || progress.RequiredBraziers > 0);
 
         private void RefreshProgress()
         {
@@ -189,14 +191,18 @@ namespace Eurydice.Gameplay.UI
             shell.Q("card-goals").EnableInClassList("hidden", !HasVisibleGoals);
             if (!HasVisibleGoals)
             {
-                cardCaption.text = string.Empty;
+                cardCaption.text = IsCampaignLobby
+                    ? $"챕터 완료 {ChapterSequence.Completed} / {ChapterSequence.ChapterCount}  ·  빛나는 포탈로 들어가세요."
+                    : string.Empty;
                 return;
             }
             hudFragments.text = cardFragments.text = $"{progress.CollectedMemoryFragments} / {progress.RequiredMemoryFragments}";
             hudFragments.parent.EnableInClassList("hidden", progress.IsLightingTally);
             cardFragments.parent.EnableInClassList("hidden", progress.IsLightingTally);
             hudBraziers.text = cardBraziers.text = $"{progress.LitBraziers} / {progress.RequiredBraziers}";
-            if (hunt != null)
+            if (progress.CampaignChapter > 0)
+                cardCaption.text = progress.IsComplete ? "포탈로 로비에 돌아가세요." : "구역마다 촛불 두 개를 밝히고 근처의 영혼석을 찾아보세요.";
+            else if (hunt != null)
                 cardCaption.text = progress.IsComplete ? "영혼석을 모두 찾았습니다." : "등불과 촛불을 밝히고 주변의 영혼석을 찾아보세요.";
             else if (progress.IsLightingTally)
                 cardCaption.text = progress.LitBraziers == progress.RequiredBraziers ? "이곳의 불빛을 모두 밝혔습니다." : "주변의 등불과 촛불을 밝혀 보세요.";
@@ -208,7 +214,12 @@ namespace Eurydice.Gameplay.UI
         {
             introPending = false;
             RefreshProgress();
-            ShowNotice(hunt != null ? "영혼석을 모두 찾았습니다" : "새로운 길이 열렸습니다", 3.5f);
+            string message = hunt != null ? "영혼석을 모두 찾았습니다" : "새로운 길이 열렸습니다";
+            if (progress.CampaignChapter > 0 && ChapterSequence.Completed >= progress.CampaignChapter)
+                message = progress.CampaignChapter == ChapterSequence.ChapterCount
+                    ? "마지막 기억을 찾았습니다  ·  포탈로 로비에 돌아가세요"
+                    : $"{progress.CampaignChapter}챕터 완료  ·  로비에서 {progress.CampaignChapter + 1}챕터로 갈 수 있어요";
+            ShowNotice(message, 4.5f);
         }
 
         private void ShowNotice(string text, float seconds)

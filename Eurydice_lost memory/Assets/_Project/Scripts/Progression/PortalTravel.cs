@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Eurydice.Gameplay.Environment;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -12,6 +13,8 @@ namespace Eurydice.Gameplay.Progression
     public sealed class PortalTravel : MonoBehaviour
     {
         [SerializeField] private string destinationScene;
+        [Tooltip("로비에서 연결되는 챕터 번호. 일반 이동 및 귀환 포탈은 0입니다.")]
+        [SerializeField, Range(0, ChapterSequence.ChapterCount)] private int campaignDestination;
         [SerializeField] private string destinationLabel;
         [SerializeField] private string destinationArrival;
         [SerializeField, Min(0f)] private float fadeSeconds = 0.25f;
@@ -23,14 +26,24 @@ namespace Eurydice.Gameplay.Progression
 
         public string DestinationLabel => destinationLabel;
         public string DestinationScene => destinationScene;
+        public bool IsChapterEntrance => campaignDestination > 0;
+        public bool CanEnter => !IsChapterEntrance || ChapterSequence.CanEnter(campaignDestination);
+        public string LockedHint => $"{campaignDestination - 1}챕터를 완료하면 열립니다";
 
         private void OnEnable()
         {
             entrance = GetComponent<BoxCollider>();
             Active.Add(this);
+            if (campaignDestination > 0) ChapterSequence.Changed += RefreshSurface;
         }
 
-        private void OnDisable() => Active.Remove(this);
+        private void OnDisable()
+        {
+            Active.Remove(this);
+            ChapterSequence.Changed -= RefreshSurface;
+        }
+
+        private void RefreshSurface() => GetComponentInChildren<StylizedPortalSurface>()?.Apply();
 
         public static PortalTravel Nearby(Transform player, float range)
         {
@@ -52,7 +65,7 @@ namespace Eurydice.Gameplay.Progression
         private void OnTriggerEnter(Collider other)
         {
             var player = other.GetComponentInParent<PlayerInput>();
-            if (player == null || transitionInProgress || !player.inputIsActive)
+            if (player == null || transitionInProgress || !player.inputIsActive || !CanEnter)
                 return;
 
             if (!Application.CanStreamedLevelBeLoaded(destinationScene))
@@ -124,6 +137,7 @@ namespace Eurydice.Gameplay.Progression
 
         private static void PlacePlayer(PlayerInput player, Scene scene, string arrivalId)
         {
+            if (string.IsNullOrEmpty(arrivalId)) return;
             foreach (var point in FindObjectsByType<PortalArrival>(FindObjectsSortMode.None))
             {
                 if (point.gameObject.scene != scene || point.ArrivalId != arrivalId)
