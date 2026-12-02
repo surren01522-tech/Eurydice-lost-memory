@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Template name="menu" src="EurydiceUI.uxml" />
+    <Style src="EurydiceUI.uss" />
+    <ui:VisualElement name="title-layout" class="front-door" picking-mode="Ignore" style="flex-grow: 1; background-image: url('Title Landscape.jpg'); background-position: center; background-size: cover;">
+        <ui:Instance template="menu" style="flex-grow: 1;">
+            <ui:AttributeOverrides element-name="heading" text="Eurydice" />
+            <ui:AttributeOverrides element-name="resume" text="여정 시작" />
+        </ui:Instance>
+    </ui:VisualElement>
+</ui:UXML>

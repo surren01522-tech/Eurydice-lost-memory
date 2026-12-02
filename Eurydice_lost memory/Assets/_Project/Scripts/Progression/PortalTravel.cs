@@ -23,6 +23,7 @@ namespace Eurydice.Gameplay.Progression
         public static bool IsTransitioning => transitionInProgress;
         private static readonly List<PortalTravel> Active = new();
         private BoxCollider entrance;
+        private float nextLockedCue;
 
         public string DestinationLabel => destinationLabel;
         public string DestinationScene => destinationScene;
@@ -65,15 +66,26 @@ namespace Eurydice.Gameplay.Progression
         private void OnTriggerEnter(Collider other)
         {
             var player = other.GetComponentInParent<PlayerInput>();
-            if (player == null || transitionInProgress || !player.inputIsActive || !CanEnter)
+            if (player == null || transitionInProgress || !player.inputIsActive)
                 return;
 
+            var presentation = CampaignPresentation.For(gameObject.scene);
+            if (!CanEnter)
+            {
+                if (Time.unscaledTime >= nextLockedCue)
+                {
+                    presentation?.LockedPortal(player.transform.position);
+                    nextLockedCue = Time.unscaledTime + 1.2f;
+                }
+                return;
+            }
             if (!Application.CanStreamedLevelBeLoaded(destinationScene))
             {
                 Debug.LogError($"Portal scene is missing from the build scene list: {destinationScene}", this);
                 return;
             }
 
+            presentation?.Depart(player.transform.position, fadeSeconds);
             TravelAsync(player, destinationScene, destinationArrival, fadeSeconds);
         }
 
@@ -117,6 +129,7 @@ namespace Eurydice.Gameplay.Progression
                 {
                     player.DeactivateInput();
                     PlacePlayer(player, scene, arrivalId);
+                    CampaignPresentation.For(scene)?.Arrive(player.transform.position);
                 }
 
                 await FadeAsync(group, 1f, 0f, seconds);

@@ -53,6 +53,7 @@ namespace Eurydice.Gameplay.Progression
             {
                 greeted = true;
                 awakening.Play(true);
+                CampaignPresentation.For(gameObject.scene)?.RevealStone(crystal.position);
             }
         }
 
@@ -67,6 +68,7 @@ namespace Eurydice.Gameplay.Progression
 
         public void PlayPickupEffect()
         {
+            CampaignPresentation.For(gameObject.scene)?.GatherStone(crystal.position);
             if (!pickupEffect) return;
             var burst = Instantiate(pickupEffect, crystal.position, Quaternion.identity);
             if (burst.gameObject.scene != gameObject.scene)

@@ -54,6 +54,8 @@ namespace Eurydice.Gameplay.Progression
             if (!IsLit)
                 return;
 
+            CampaignPresentation.For(gameObject.scene)?.LightWick(litVisual != null
+                ? litVisual.transform.position : transform.position + Vector3.up * .7f);
             if (!countedForProgress && progress != null)
             {
                 countedForProgress = true;

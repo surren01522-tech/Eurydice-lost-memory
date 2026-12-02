@@ -14055,6 +14055,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Eurydice.Gameplay.Progression.PortalArrival
   arrivalId: FromChapter01
+--- !u!1001 &79627023477
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2067702946420191004, guid: edaa2d73e5a7ff242940d442e71badf6, type: 3}
+      propertyPath: chapterIndex
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: edaa2d73e5a7ff242940d442e71badf6, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -14119,3 +14136,4 @@ SceneRoots:
   - {fileID: 31108896}
   - {fileID: 790021310102}
   - {fileID: 1730806752}
+  - {fileID: 79627023477}

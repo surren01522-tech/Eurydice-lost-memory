@@ -14,15 +14,18 @@
         </ui:VisualElement>
         <ui:VisualElement name="veil" class="veil hidden">
             <ui:VisualElement class="panel">
+                <ui:Label name="title-series" text="LOST MEMORY" picking-mode="Ignore" />
                 <ui:VisualElement class="panel-head"><ui:Label name="heading" text="잠시 멈춤" class="heading" picking-mode="Ignore" /><ui:Button name="back" text="Esc   돌아가기" class="back" /></ui:VisualElement>
                 <ui:VisualElement name="pause" class="page columns">
                     <ui:VisualElement class="menu-list">
                         <ui:Button name="resume" text="계속하기" class="choice primary" />
+                        <ui:Button name="open-journal" text="기억의 여정" class="choice hidden" />
                         <ui:Button name="open-settings" text="게임 설정" class="choice" />
                         <ui:Button name="open-controls" text="조작법" class="choice" />
                         <ui:Button name="open-quit" text="게임 종료" class="choice quiet" />
                     </ui:VisualElement>
                     <ui:VisualElement class="chapter-card">
+                        <ui:VisualElement name="current-view" class="landscape hidden" picking-mode="Ignore" />
                         <ui:VisualElement class="chapter-mark" picking-mode="Ignore"><ui:VisualElement class="arch" /><ui:VisualElement class="arch-light" /></ui:VisualElement>
                         <ui:Label name="chapter-name" text="" class="chapter-name" picking-mode="Ignore" />
                         <ui:VisualElement name="card-goals">
@@ -32,6 +35,7 @@
                         <ui:Label name="card-caption" text="" class="caption" picking-mode="Ignore" />
                     </ui:VisualElement>
                 </ui:VisualElement>
+                <ui:VisualElement name="journal" class="page journal hidden" />
                 <ui:VisualElement name="settings" class="page hidden">
                     <ui:VisualElement class="tabs"><ui:Button name="tab-audio" text="사운드" class="tab" />
                         <ui:Button name="tab-camera" text="카메라" class="tab" />
@@ -67,7 +71,7 @@
                 </ui:VisualElement>
                 <ui:VisualElement name="quit" class="page hidden">
                     <ui:Label text="게임을 종료할까요?" class="chapter-name" picking-mode="Ignore" />
-                    <ui:Label text="이번 탐색의 수집 진행은 저장되지 않습니다." class="caption" picking-mode="Ignore" />
+                    <ui:Label name="quit-caption" text="이번 탐색의 수집 진행은 저장되지 않습니다." class="caption" picking-mode="Ignore" />
                     <ui:VisualElement class="quit-buttons"><ui:Button name="stay" text="계속 플레이" class="choice primary" /><ui:Button name="confirm-quit" text="게임 종료" class="choice" /></ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>

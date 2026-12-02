@@ -57,3 +57,34 @@
 .large .caption { font-size: 21px; }
 .large .heading, .large .notice-title { font-size: 40px; }
 .large .chapter-name { font-size: 32px; }
+
+.landscape { height: 108px; flex-shrink: 0; margin: -9px -14px 10px; border-radius: 6px; background-size: cover; background-position: center; }
+.journal { flex-direction: row; align-items: stretch; }
+.journal-card { flex-grow: 1; flex-basis: 0; margin: 0 4px; padding: 7px 7px 12px; border-radius: 8px; background-color: rgb(31, 53, 68); }
+.journal-view { height: 174px; margin-bottom: 12px; border-radius: 4px; background-size: cover; background-position: center; }
+.journal-number { color: rgb(178, 205, 215); font-size: 13px; letter-spacing: 1px; }
+.journal-name { color: rgb(252, 237, 203); font-size: 20px; white-space: normal; flex-grow: 1; margin-bottom: 10px; }
+.journal-status { color: rgb(251, 213, 148); font-size: 16px; }
+.sealed .journal-view { -unity-background-image-tint-color: rgb(143, 159, 178); }
+.sealed .journal-status { color: rgb(177, 189, 202); }
+.large .journal-name { font-size: 24px; }
+.large .journal-status { font-size: 20px; }
+
+#title-series { display: none; font-size: 18px; letter-spacing: 6px; color: rgb(243, 206, 144); }
+.front-door #title-series { display: flex; margin: 0 0 0 3px; padding: 0; }
+.front-door .veil { align-items: flex-start; padding-left: 7%; background-color: rgba(9, 18, 33, .32); }
+.front-door .panel { width: 445px; max-width: 88%; padding: 28px 32px 22px; border-width: 0; border-left-width: 2px; border-color: rgba(239, 202, 130, .80); border-radius: 2px; background-color: rgba(15, 29, 45, .88); }
+.front-door .panel-head { border-bottom-width: 0; padding-bottom: 0; margin: 0 0 16px; }
+.front-door .heading { font-size: 68px; margin: 0; padding: 0; letter-spacing: 1px; }
+.front-door .columns { flex-direction: column; }
+.front-door .menu-list { flex-grow: 0; flex-basis: auto; padding-right: 0; }
+.front-door .choice { min-height: 42px; border-width: 0; border-radius: 3px; margin-bottom: 5px; background-color: rgba(48, 69, 82, .76); }
+.front-door .primary { background-color: rgb(230, 201, 145); color: rgb(30, 42, 48); }
+.front-door .choice:hover, .front-door .choice:focus { border-width: 1px; border-color: rgb(247, 213, 154); }
+.front-door .chapter-card { flex-grow: 0; flex-basis: auto; margin-top: 6px; padding: 0; background-color: rgba(0,0,0,0); }
+.front-door .landscape, .front-door .chapter-name { display: none; }
+.front-door .caption { font-size: 16px; color: rgb(187, 204, 210); }
+.front-door.large .caption { font-size: 20px; }
+
+#title-layout #veil, #title-layout #open-journal { display: flex; }
+#title-layout #hud, #title-layout #card-goals, #title-layout.front-door #back, #title-layout .chapter-mark { display: none; }

@@ -15,6 +15,9 @@ namespace Eurydice.Gameplay.Audio
 
         private AudioSource musicSource;
         private AudioSource sfxSource;
+        private readonly AudioSource[] worldVoices = new AudioSource[8];
+        private int nextVoice;
+        private float musicGain = 1f, targetGain = 1f, fadeRate;
         public float MusicVolume => musicVolume;
         public float SfxVolume => sfxVolume;
 
@@ -32,7 +35,9 @@ namespace Eurydice.Gameplay.Audio
                 PlayBgm(startingBgm);
         }
 
-        public void PlayBgm(AudioClip clip)
+        public void PlayBgm(AudioClip clip) => PlayBgm(clip, 0f);
+
+        public void PlayBgm(AudioClip clip, float fadeInSeconds)
         {
             if (clip == null || musicSource == null)
                 return;
@@ -40,8 +45,27 @@ namespace Eurydice.Gameplay.Audio
             if (musicSource.clip == clip && musicSource.isPlaying)
                 return;
 
+            musicGain = fadeInSeconds > 0f ? 0f : 1f;
+            targetGain = 1f;
+            fadeRate = fadeInSeconds > 0f ? 1f / fadeInSeconds : 0f;
+            musicSource.volume = musicVolume * musicGain;
             musicSource.clip = clip;
             musicSource.Play();
+        }
+
+        public void FadeOutMusic(float seconds)
+        {
+            targetGain = 0f;
+            fadeRate = seconds > 0f ? musicGain / seconds : 0f;
+            if (seconds <= 0f) StopBgm();
+        }
+
+        private void Update()
+        {
+            if (musicSource == null || musicGain == targetGain) return;
+            musicGain = Mathf.MoveTowards(musicGain, targetGain, Time.unscaledDeltaTime * fadeRate);
+            musicSource.volume = musicVolume * musicGain;
+            if (musicGain == 0f && targetGain == 0f) StopBgm();
         }
 
         public void StopBgm()
@@ -59,11 +83,40 @@ namespace Eurydice.Gameplay.Audio
                 sfxSource.PlayOneShot(clip);
         }
 
+        public void PlayAt(AudioClip clip, Vector3 position)
+        {
+            if (clip == null) return;
+            int slot = nextVoice;
+            for (int i = 0; i < worldVoices.Length; i++)
+            {
+                int candidate = (nextVoice + i) % worldVoices.Length;
+                if (worldVoices[candidate] == null || !worldVoices[candidate].isPlaying)
+                {
+                    slot = candidate;
+                    break;
+                }
+            }
+            var voice = worldVoices[slot];
+            if (voice == null)
+            {
+                voice = worldVoices[slot] = CreateSource("World Sound " + (slot + 1), sfxVolume, false);
+                voice.spatialBlend = .75f;
+                voice.minDistance = 4f;
+                voice.maxDistance = 24f;
+                voice.rolloffMode = AudioRolloffMode.Linear;
+                voice.dopplerLevel = 0f;
+            }
+            nextVoice = (slot + 1) % worldVoices.Length;
+            voice.transform.position = position;
+            voice.clip = clip;
+            voice.Play();
+        }
+
         public void SetMusicVolume(float volume)
         {
             musicVolume = Mathf.Clamp01(volume);
             if (musicSource != null)
-                musicSource.volume = musicVolume;
+                musicSource.volume = musicVolume * musicGain;
         }
 
         public void SetSfxVolume(float volume)
@@ -71,6 +124,8 @@ namespace Eurydice.Gameplay.Audio
             sfxVolume = Mathf.Clamp01(volume);
             if (sfxSource != null)
                 sfxSource.volume = sfxVolume;
+            foreach (var voice in worldVoices)
+                if (voice != null) voice.volume = sfxVolume;
         }
 
         private AudioSource CreateSource(string objectName, float volume, bool loop)

@@ -4,6 +4,7 @@ using Eurydice.Gameplay.Interaction;
 using Eurydice.Gameplay.Progression;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using Cursor = UnityEngine.Cursor;
 
@@ -22,9 +23,13 @@ namespace Eurydice.Gameplay.UI
 
         [SerializeField] private Stage[] stages = Array.Empty<Stage>();
         [SerializeField] private AudioClip previewClip;
-        private enum Page { Play, Pause, Settings, Controls, Quit }
+        private enum Page { Play, Pause, Settings, Controls, Journal, Quit }
 
         private static GameOverlay current;
+        [SerializeField] private bool titleScreen;
+        private bool loadingLobby;
+        private CampaignPresentation campaign;
+
         public static bool IsPresent => current != null;
         public static bool IsPaused => IsPresent && current.page != Page.Play;
 
@@ -49,6 +54,13 @@ namespace Eurydice.Gameplay.UI
         {
             current = this;
             document = GetComponent<UIDocument>();
+            if (titleScreen)
+            {
+                page = Page.Pause;
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+                return;
+            }
             player = GetComponentInParent<PlayerInput>();
             if (player == null) player = FindFirstObjectByType<PlayerInput>();
             interactor = player != null ? player.GetComponent<PlayerInteractor>() : null;
@@ -65,6 +77,19 @@ namespace Eurydice.Gameplay.UI
 
         private void Bind(VisualElement root)
         {
+            campaign = CampaignPresentation.For(gameObject.scene);
+            if (campaign != null)
+            {
+                stageTitle = campaign.Title(campaign.CurrentChapter);
+                root.Q<Label>("quit-caption").text = "완료한 챕터는 저장됩니다. 탐색 중인 챕터는 다음에 처음부터 시작합니다.";
+                root.Q("current-view").style.backgroundImage = new StyleBackground(campaign.View(campaign.CurrentChapter));
+                root.Q("current-view").RemoveFromClassList("hidden");
+                root.Q(className: "chapter-mark").AddToClassList("hidden");
+                root.Q<Button>("open-journal").RemoveFromClassList("hidden");
+                root.Q<Button>("open-journal").clicked += () => ShowPage(Page.Journal);
+                root.Query<Button>().ForEach(button => button.clicked += campaign.MenuTouch);
+                BuildJournal(root.Q("journal"));
+            }
             shell = root;
             hud = root.Q("hud");
             goals = root.Q("goals");
@@ -86,7 +111,8 @@ namespace Eurydice.Gameplay.UI
             }
             root.Q<Label>("chapter-name").text = stageTitle;
             settings = new GameSettingsPanel(root, Preview);
-            root.Q<Button>("resume").clicked += Back;
+            if (titleScreen) root.Q<Button>("resume").clicked += StartJourney;
+            else root.Q<Button>("resume").clicked += Back;
             root.Q<Button>("back").clicked += Back;
             root.Q<Button>("open-settings").clicked += () => ShowPage(Page.Settings);
             root.Q<Button>("open-controls").clicked += () => ShowPage(Page.Controls);
@@ -95,6 +121,41 @@ namespace Eurydice.Gameplay.UI
             root.Q<Button>("confirm-quit").clicked += Quit;
             RefreshProgress();
             ShowPage(page);
+        }
+
+        private void BuildJournal(VisualElement row)
+        {
+            row.Clear();
+            for (int chapter = 1; chapter <= ChapterSequence.ChapterCount; chapter++)
+            {
+                var card = new VisualElement();
+                card.AddToClassList("journal-card");
+                var view = new VisualElement();
+                view.AddToClassList("journal-view");
+                view.style.backgroundImage = new StyleBackground(campaign.View(chapter));
+                card.Add(view);
+                var number = new Label($"CHAPTER  {chapter:00}");
+                number.AddToClassList("journal-number");
+                card.Add(number);
+                var name = new Label(campaign.Title(chapter));
+                name.AddToClassList("journal-name");
+                card.Add(name);
+                var status = new Label { name = $"chapter-status-{chapter}" };
+                status.AddToClassList("journal-status");
+                card.Add(status);
+                row.Add(card);
+            }
+        }
+
+        private void RefreshJournal()
+        {
+            for (int chapter = 1; chapter <= ChapterSequence.ChapterCount; chapter++)
+            {
+                var label = shell.Q<Label>($"chapter-status-{chapter}");
+                bool available = ChapterSequence.CanEnter(chapter);
+                label.text = chapter <= ChapterSequence.Completed ? "기억 회복" : available ? "탐색 가능" : "잠김";
+                label.parent.EnableInClassList("sealed", !available);
+            }
         }
 
         private void Update()
@@ -107,10 +168,11 @@ namespace Eurydice.Gameplay.UI
                 if (root != shell) Bind(root);
             }
 
+            if (loadingLobby) return;
             bool cinematic = OneShotCutsceneTrigger.Playing != null || PortalTravel.IsTransitioning;
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
             {
-                if (page != Page.Play) Back();
+                if (page != Page.Play) { if (!titleScreen || page != Page.Pause) Back(); }
                 else if (!cinematic) Pause();
             }
             hud.EnableInClassList("hidden", page != Page.Play || cinematic);
@@ -191,9 +253,10 @@ namespace Eurydice.Gameplay.UI
             shell.Q("card-goals").EnableInClassList("hidden", !HasVisibleGoals);
             if (!HasVisibleGoals)
             {
-                cardCaption.text = IsCampaignLobby
-                    ? $"챕터 완료 {ChapterSequence.Completed} / {ChapterSequence.ChapterCount}  ·  빛나는 포탈로 들어가세요."
-                    : string.Empty;
+                if (!titleScreen && !IsCampaignLobby) cardCaption.text = string.Empty;
+                else if (ChapterSequence.Completed == ChapterSequence.ChapterCount)
+                    cardCaption.text = "모든 기억을 되찾았습니다. 포탈을 지나 다시 둘러보세요.";
+                else cardCaption.text = $"챕터 완료 {ChapterSequence.Completed} / {ChapterSequence.ChapterCount}  ·  빛나는 포탈로 들어가세요.";
                 return;
             }
             hudFragments.text = cardFragments.text = $"{progress.CollectedMemoryFragments} / {progress.RequiredMemoryFragments}";
@@ -232,6 +295,7 @@ namespace Eurydice.Gameplay.UI
 
         private void Pause()
         {
+            campaign?.TurnPage();
             previousScale = Time.timeScale;
             previousLock = Cursor.lockState;
             previousCursor = Cursor.visible;
@@ -254,10 +318,31 @@ namespace Eurydice.Gameplay.UI
             PlayerPrefs.Save();
         }
 
+        private void StartJourney()
+        {
+            if (loadingLobby) return;
+            try
+            {
+                PlayerPrefs.Save();
+                if (SceneManager.LoadSceneAsync(ChapterSequence.LobbyPath, LoadSceneMode.Single) == null)
+                    throw new InvalidOperationException("Lobby scene load did not start.");
+            }
+            catch (Exception error)
+            {
+                cardCaption.text = "로비를 열 수 없습니다. 다시 시도해 주세요.";
+                Debug.LogException(error, this);
+                return;
+            }
+            loadingLobby = true;
+            shell.Q<Button>("resume").text = "로비로 이동 중…";
+            veil.SetEnabled(false);
+        }
+
         private void Back()
         {
             if (page == Page.Pause)
             {
+                if (titleScreen) return;
                 Resume();
                 ShowPage(Page.Play);
             }
@@ -267,17 +352,23 @@ namespace Eurydice.Gameplay.UI
         private void ShowPage(Page next)
         {
             page = next;
+            if (titleScreen) document.rootVisualElement.Q("title-layout")?.EnableInClassList("front-door", next == Page.Pause);
             veil.EnableInClassList("hidden", next == Page.Play);
             hud.EnableInClassList("hidden", next != Page.Play);
             shell.Q("pause").EnableInClassList("hidden", next != Page.Pause);
             shell.Q("settings").EnableInClassList("hidden", next != Page.Settings);
             shell.Q("controls").EnableInClassList("hidden", next != Page.Controls);
+            shell.Q("journal").EnableInClassList("hidden", next != Page.Journal);
+            shell.Q("back").EnableInClassList("hidden", titleScreen && next == Page.Pause);
+            shell.Q<Button>("resume").text = titleScreen
+                ? (ChapterSequence.Completed > 0 ? "여정 이어가기" : "여정 시작") : "계속하기";
             shell.Q("quit").EnableInClassList("hidden", next != Page.Quit);
             if (next == Page.Play) return;
             string focus = "back";
             switch (next)
             {
-                case Page.Pause: heading.text = "잠시 멈춤"; focus = "resume"; break;
+                case Page.Journal: heading.text = "기억의 여정"; RefreshJournal(); break;
+                case Page.Pause: heading.text = titleScreen ? "Eurydice" : "잠시 멈춤"; focus = "resume"; break;
                 case Page.Settings: heading.text = "게임 설정"; settings.Open(); focus = "tab-audio"; break;
                 case Page.Controls: heading.text = "조작법"; break;
                 case Page.Quit: heading.text = "게임 종료"; focus = "stay"; break;
@@ -287,6 +378,7 @@ namespace Eurydice.Gameplay.UI
 
         private void Preview(float volume)
         {
+            if (campaign != null) { campaign.MenuTouch(); return; }
             if (previewClip == null) return;
             if (previewSource == null)
             {
@@ -302,7 +394,8 @@ namespace Eurydice.Gameplay.UI
 
         private void Quit()
         {
-            Resume();
+            if (titleScreen) PlayerPrefs.Save();
+            else Resume();
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
 #else
@@ -317,7 +410,7 @@ namespace Eurydice.Gameplay.UI
                 progress.ProgressChanged -= OnProgress;
                 progress.ChapterCompleted -= OnCompleted;
             }
-            if (page != Page.Play) Resume();
+            if (!titleScreen && page != Page.Play) Resume();
             if (current == this) current = null;
         }
     }

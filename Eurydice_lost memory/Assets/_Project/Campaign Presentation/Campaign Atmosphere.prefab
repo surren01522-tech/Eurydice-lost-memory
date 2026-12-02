@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2566396631049995926
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7469112874230590577}
+  - component: {fileID: 5295639562003517840}
+  - component: {fileID: 2067702946420191004}
+  m_Layer: 0
+  m_Name: Campaign Atmosphere
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7469112874230590577
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2566396631049995926}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5295639562003517840
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2566396631049995926}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ada01b678434a59836fff7d656011f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eurydice.Gameplay.Audio.GameAudioManager
+  startingBgm: {fileID: 0}
+  musicVolume: 0.5
+  sfxVolume: 0.8
+--- !u!114 &2067702946420191004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2566396631049995926}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40075dd32984c4e49aa05076c83af275, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eurydice.Gameplay.CampaignPresentation
+  chapterIndex: 0
+  chapters:
+  - title: "\uBCC4\uBE5B\uC758 \uBB38\uD131"
+    view: {fileID: 2800000, guid: bdfe5824ff78dfd4ebbced637f33b1a8, type: 3}
+    music: {fileID: 8300000, guid: cada5edf7e865344cb22a08262859752, type: 3}
+  - title: "\uAE30\uC5B5\uC758 \uBC24 \uC815\uC6D0"
+    view: {fileID: 2800000, guid: 490b03030250c8940aa5b3b62e29e712, type: 3}
+    music: {fileID: 8300000, guid: befe5a1bde0320e428e5fc7dcd0edade, type: 3}
+  - title: "\uC7BF\uBE5B \uD3D0\uD5C8"
+    view: {fileID: 2800000, guid: 419a48d29017c2147a6b1b2f2e2253fd, type: 3}
+    music: {fileID: 8300000, guid: e3da32724978fbc42b4e1836e44ea952, type: 3}
+  - title: "\uBA54\uC544\uB9AC \uD611\uACE1"
+    view: {fileID: 2800000, guid: ce9f5bd37af78d444ab800201efd0c66, type: 3}
+    music: {fileID: 8300000, guid: ffa0c95678f1dbf4d9fd9d799d8e5ba5, type: 3}
+  - title: "\uAC70\uBB38\uACE0\uC790\uB9AC\uB85C \uAC00\uB294 \uAE38"
+    view: {fileID: 2800000, guid: cf0aa8f66d06f3a4ca876cc1aacda66e, type: 3}
+    music: {fileID: 8300000, guid: e3b606e0102547945b9a41994f62a81f, type: 3}
+  menuTouch: {fileID: 8300000, guid: d101bafd86dfdec4a82885a0124b6c70, type: 3}
+  pageTurn: {fileID: 8300000, guid: b20cf10a79380c444b1411b16fff1c83, type: 3}
+  ignite: {fileID: 8300000, guid: d0d1a1f8f74101946a9eb571f1da02fc, type: 3}
+  reveal: {fileID: 8300000, guid: 757a5f733ac5c97488384bfd6769eaef, type: 3}
+  collect: {fileID: 8300000, guid: 3920c430a7f605c4a822021ae7bdfa7f, type: 3}
+  crossing: {fileID: 8300000, guid: f3b11400089629e41ab7af8b7748935d, type: 3}
+  locked: {fileID: 8300000, guid: 6edcec191fb24ba4c9439058684a3ce3, type: 3}
+  complete: {fileID: 8300000, guid: 25f76d79de1e1724ab80c342a790d144, type: 3}
+  wickSparks: {fileID: 4012281398174552019, guid: a20ad47fd534e6542a3b561527676f4b, type: 3}
+  threshold: {fileID: 3275556868038727750, guid: fc01ed40abca307479fb83caa0b8a3c5, type: 3}
+  constellation: {fileID: 6381347676305391547, guid: 58e7c70398a4f0f4abb5d6cded9568b5, type: 3}
