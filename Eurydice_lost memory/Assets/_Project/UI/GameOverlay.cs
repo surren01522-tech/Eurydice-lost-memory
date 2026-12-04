@@ -111,7 +111,14 @@ namespace Eurydice.Gameplay.UI
             }
             root.Q<Label>("chapter-name").text = stageTitle;
             settings = new GameSettingsPanel(root, Preview);
-            if (titleScreen) root.Q<Button>("resume").clicked += StartJourney;
+            if (titleScreen || IsCampaignLobby)
+            {
+                root.Q("layout-selector").RemoveFromClassList("hidden");
+                root.Q<Button>("small-layout").clicked += () => SelectLayout(false);
+                root.Q<Button>("large-layout").clicked += () => SelectLayout(true);
+                ShowLayoutChoice(titleScreen ? CampaignLayout.PreferredLarge : gameObject.scene.path == CampaignLayout.LobbyPath(true));
+            }
+            if (titleScreen) root.Q<Button>("resume").clicked += () => LoadLobby(CampaignLayout.PreferredLarge);
             else root.Q<Button>("resume").clicked += Back;
             root.Q<Button>("back").clicked += Back;
             root.Q<Button>("open-settings").clicked += () => ShowPage(Page.Settings);
@@ -244,7 +251,7 @@ namespace Eurydice.Gameplay.UI
             RefreshProgress();
         }
 
-        private bool IsCampaignLobby => gameObject.scene.path == ChapterSequence.LobbyPath;
+        private bool IsCampaignLobby => CampaignLayout.IsLobby(gameObject.scene.path);
         private bool HasVisibleGoals => !IsCampaignLobby && progress != null && (!progress.IsLightingTally || progress.RequiredBraziers > 0);
 
         private void RefreshProgress()
@@ -318,13 +325,30 @@ namespace Eurydice.Gameplay.UI
             PlayerPrefs.Save();
         }
 
-        private void StartJourney()
+        private void ShowLayoutChoice(bool large)
+        {
+            shell.Q<Button>("small-layout").EnableInClassList("selected", !large);
+            shell.Q<Button>("large-layout").EnableInClassList("selected", large);
+        }
+
+        private void SelectLayout(bool large)
+        {
+            if (loadingLobby) return;
+            if (!titleScreen && gameObject.scene.path != CampaignLayout.LobbyPath(large))
+            {
+                LoadLobby(large);
+                return;
+            }
+            CampaignLayout.PreferredLarge = large;
+            ShowLayoutChoice(large);
+        }
+
+        private void LoadLobby(bool large)
         {
             if (loadingLobby) return;
             try
             {
-                PlayerPrefs.Save();
-                if (SceneManager.LoadSceneAsync(ChapterSequence.LobbyPath, LoadSceneMode.Single) == null)
+                if (SceneManager.LoadSceneAsync(CampaignLayout.LobbyPath(large), LoadSceneMode.Single) == null)
                     throw new InvalidOperationException("Lobby scene load did not start.");
             }
             catch (Exception error)
@@ -334,6 +358,8 @@ namespace Eurydice.Gameplay.UI
                 return;
             }
             loadingLobby = true;
+            CampaignLayout.PreferredLarge = large;
+            ShowLayoutChoice(large);
             shell.Q<Button>("resume").text = "로비로 이동 중…";
             veil.SetEnabled(false);
         }

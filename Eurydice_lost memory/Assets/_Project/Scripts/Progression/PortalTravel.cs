@@ -79,14 +79,15 @@ namespace Eurydice.Gameplay.Progression
                 }
                 return;
             }
-            if (!Application.CanStreamedLevelBeLoaded(destinationScene))
+            string scenePath = CampaignLayout.PortalDestination(gameObject.scene.path, destinationScene);
+            if (!Application.CanStreamedLevelBeLoaded(scenePath))
             {
-                Debug.LogError($"Portal scene is missing from the build scene list: {destinationScene}", this);
+                Debug.LogError($"Portal scene is missing from the build scene list: {scenePath}", this);
                 return;
             }
 
             presentation?.Depart(player.transform.position, fadeSeconds);
-            TravelAsync(player, destinationScene, destinationArrival, fadeSeconds);
+            TravelAsync(player, scenePath, destinationArrival, fadeSeconds);
         }
 
         private static async void TravelAsync(PlayerInput player, string scenePath, string arrivalId, float seconds)

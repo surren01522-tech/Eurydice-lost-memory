@@ -18,6 +18,13 @@
                 <ui:VisualElement class="panel-head"><ui:Label name="heading" text="잠시 멈춤" class="heading" picking-mode="Ignore" /><ui:Button name="back" text="Esc   돌아가기" class="back" /></ui:VisualElement>
                 <ui:VisualElement name="pause" class="page columns">
                     <ui:VisualElement class="menu-list">
+                        <ui:VisualElement name="layout-selector" class="hidden">
+                            <ui:Label text="스테이지 크기" class="copy" picking-mode="Ignore" />
+                            <ui:VisualElement class="layout-options">
+                                <ui:Button name="small-layout" text="작은 버전" class="tab" />
+                                <ui:Button name="large-layout" text="큰 버전 · 면적 4배" class="tab" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
                         <ui:Button name="resume" text="계속하기" class="choice primary" />
                         <ui:Button name="open-journal" text="기억의 여정" class="choice hidden" />
                         <ui:Button name="open-settings" text="게임 설정" class="choice" />

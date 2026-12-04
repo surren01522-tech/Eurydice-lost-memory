@@ -36,6 +36,8 @@
 .prompt { bottom: 10%; align-self: center; padding: 9px 18px; }
 .tabs { margin-bottom: 18px; }
 .tab { margin-right: 8px; min-width: 94px; }
+.layout-options { flex-direction: row; flex-wrap: wrap; margin: 6px 0 10px; }
+.layout-options .tab { padding: 6px 10px; margin-bottom: 3px; }
 .group { min-height: 182px; }
 .setting-row { margin: 4px 0 12px; }
 .row-head { justify-content: space-between; }
