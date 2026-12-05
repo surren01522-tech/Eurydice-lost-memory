@@ -1282,14 +1282,14 @@ MonoBehaviour:
   cameraTransform: {fileID: 0}
   cameraTarget: {fileID: 8338988566280778637}
   animator: {fileID: 6982812146204527121}
-  walkSpeed: 2
-  runSpeed: 5.335
+  walkSpeed: 3
+  runSpeed: 8.0025
   acceleration: 16
   rotationSmoothTime: 0.01
   jumpHeight: 1.4
   gravity: -20
   glideGravity: -3.5
-  glideForwardSpeed: 4.5
+  glideForwardSpeed: 6.75
   glideStartDelay: 0.15
   terminalVelocity: -35
   groundLayers:

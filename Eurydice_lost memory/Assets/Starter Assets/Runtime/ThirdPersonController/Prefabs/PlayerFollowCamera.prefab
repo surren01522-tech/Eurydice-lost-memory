@@ -33,8 +33,8 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   minDistance: 2
-  maxDistance: 7
-  distancePerNotch: 0.45
+  maxDistance: 32
+  distancePerNotch: 1.5
   smoothTime: 0.12
 --- !u!4 &2070925441746177912
 Transform:
@@ -75,7 +75,7 @@ MonoBehaviour:
     LookAtTarget: {fileID: 0}
     CustomLookAtTarget: 0
   Lens:
-    FieldOfView: 40
+    FieldOfView: 52
     OrthographicSize: 10
     NearClipPlane: 0.2
     FarClipPlane: 500
@@ -108,9 +108,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineThirdPersonFollow
   Damping: {x: 0.1, y: 0.25, z: 0.3}
   ShoulderOffset: {x: 1, y: 0, z: 0}
-  VerticalArmLength: 0
+  VerticalArmLength: 2.0
   CameraSide: 0.6
-  CameraDistance: 4
+  CameraDistance: 15
   AvoidObstacles:
     Enabled: 1
     CollisionFilter:
