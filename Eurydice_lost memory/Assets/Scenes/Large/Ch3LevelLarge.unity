@@ -17,12 +17,12 @@ RenderSettings:
   m_Fog: 1
   m_FogColor: {r: 0.15686, g: 0.31373, b: 0.35686, a: 1}
   m_FogMode: 2
-  m_FogDensity: 0.012
+  m_FogDensity: 0.009
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.18618, g: 0.32735, b: 0.36618, a: 1}
-  m_AmbientEquatorColor: {r: 0.15049, g: 0.27598, b: 0.31049, a: 1}
-  m_AmbientGroundColor: {r: 0.06043, g: 0.14714, b: 0.18918, a: 1}
+  m_AmbientSkyColor: {r: 0.22900, g: 0.40264, b: 0.45040, a: 1}
+  m_AmbientEquatorColor: {r: 0.16554, g: 0.30358, b: 0.34154, a: 1}
+  m_AmbientGroundColor: {r: 0.06285, g: 0.15303, b: 0.19675, a: 1}
   m_AmbientIntensity: 1
   m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
@@ -97137,6 +97137,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 6271833622273117292, guid: 6178e1113556d024fab1638694dcf529, type: 3}
+      propertyPath: m_Intensity
+      value: 0.72
+      objectReference: {fileID: 0}
+    - target: {fileID: 6271833622273117292, guid: 6178e1113556d024fab1638694dcf529, type: 3}
+      propertyPath: m_Shadows.m_Strength
+      value: 0.46
+      objectReference: {fileID: 0}
     - target: {fileID: 8415722398016531230, guid: 6178e1113556d024fab1638694dcf529, type: 3}
       propertyPath: m_LocalPosition.x
       value: -38.8

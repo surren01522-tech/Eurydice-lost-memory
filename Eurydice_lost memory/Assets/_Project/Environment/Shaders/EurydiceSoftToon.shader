@@ -58,6 +58,7 @@ Shader "Eurydice/Soft Toon Lit"
             float _RimStrength;
             float _BandCenter;
             float _BandSoftness;
+            float _EurydiceStageSurfaceLight;
 
             struct Attributes
             {
@@ -118,11 +119,13 @@ Shader "Eurydice/Soft Toon Lit"
                 #endif
                 half3 normalWS = NormalizeNormalPerPixel(input.normalWS);
                 half facing = dot(normalWS, key.direction);
-                half band = smoothstep(_BandCenter - _BandSoftness, _BandCenter + _BandSoftness, facing);
+                half softness = lerp(_BandSoftness, max(_BandSoftness, 0.43h), _EurydiceStageSurfaceLight);
+                half band = smoothstep(_BandCenter - softness, _BandCenter + softness, facing);
                 band *= key.shadowAttenuation * key.distanceAttenuation;
                 half3 ambient = saturate(SampleSH(normalWS));
                 half skyFacing = saturate(normalWS.y * 0.5h + 0.5h);
                 half3 fill = _FillLight + 0.10h * skyFacing + 0.06h * ambient;
+                fill *= lerp(1.0h, lerp(0.71h, 1.06h, band), _EurydiceStageSurfaceLight);
                 half3 tint = lerp(_ShadeTint.rgb, _SunTint.rgb, band);
                 half3 sunlight = key.color * (0.34h * band);
                 half luminance = Luminance(albedo.rgb);
@@ -147,6 +150,7 @@ Shader "Eurydice/Soft Toon Lit"
                 half3 viewDir = GetWorldSpaceNormalizeViewDir(input.positionWS);
                 half edge = 1.0h - saturate(dot(normalWS, viewDir));
                 half rim = edge * edge * edge * skyFacing * _RimStrength;
+                rim += _EurydiceStageSurfaceLight * pow(edge, 3.6h) * skyFacing * (0.025h + 0.12h * band);
                 color += rim * lerp(half3(0.70h, 0.83h, 1.0h), albedo.rgb, 0.35h);
                 #if defined(_EMISSION)
                     color += SAMPLE_TEXTURE2D(_EmissionMap, sampler_EmissionMap, input.uv).rgb * _EmissionColor.rgb;

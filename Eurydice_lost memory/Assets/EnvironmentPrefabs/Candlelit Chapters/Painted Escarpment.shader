@@ -17,6 +17,7 @@ Shader "Eurydice/Candlelit Chapters/Layered Stone"
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            float _EurydiceStageSurfaceLight;
             CBUFFER_START(UnityPerMaterial)
             half4 _BaseColor;
             CBUFFER_END
@@ -57,7 +58,12 @@ Shader "Eurydice/Candlelit Chapters/Layered Stone"
                         illumination+=local.color*saturate(local.distanceAttenuation)*saturate(dot(n,local.direction));
                     LIGHT_LOOP_END
                 #endif
-                return half4(MixFog(albedo*illumination,i.fog),1);
+                half3 view = GetWorldSpaceNormalizeViewDir(i.world);
+                half edgeLight = pow(1.0h - saturate(dot(n,view)), 3.6h);
+                half3 skyFill = half3(.16h,.21h,.30h) * (.50h + .50h * saturate(n.y));
+                half3 surface = albedo * illumination;
+                surface += _EurydiceStageSurfaceLight * (albedo * skyFill + edgeLight * (.025h + .09h * band * sun.shadowAttenuation) * half3(.77h,.86h,1));
+                return half4(MixFog(surface,i.fog),1);
             }
             ENDHLSL
         }
