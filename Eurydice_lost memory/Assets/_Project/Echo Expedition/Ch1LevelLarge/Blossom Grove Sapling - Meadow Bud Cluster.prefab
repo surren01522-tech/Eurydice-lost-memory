@@ -1,0 +1,333 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2460012475324695736
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1343066478549267103}
+  m_Layer: 0
+  m_Name: Blossom Grove Sapling - Meadow Bud Cluster
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1343066478549267103
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2460012475324695736}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6872366933116732584}
+  - {fileID: 4024176384507319919}
+  - {fileID: 8907855727522618384}
+  - {fileID: 156975221835205145}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &4083299272596272517
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1343066478549267103}
+    m_Modifications:
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.72999996
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.72999996
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.72999996
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.6377012
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.2010842
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.49999997
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.86602545
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7134447689280873235, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_Name
+      value: Meadow Bud Cluster
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+--- !u!4 &8907855727522618384 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+  m_PrefabInstance: {fileID: 4083299272596272517}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4690627357136561036
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1343066478549267103}
+    m_Modifications:
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.80999994
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.80999994
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.80999994
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.37116945
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.6077106
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.35836795
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.93358046
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7134447689280873235, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_Name
+      value: Meadow Bud Cluster
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+--- !u!4 &156975221835205145 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+  m_PrefabInstance: {fileID: 4690627357136561036}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7857615583186449310
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1343066478549267103}
+    m_Modifications:
+    - target: {fileID: 3626619178665293622, guid: 4c2dcc932c635a841b014bdb04027a4e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.81
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626619178665293622, guid: 4c2dcc932c635a841b014bdb04027a4e, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.81
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626619178665293622, guid: 4c2dcc932c635a841b014bdb04027a4e, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.81
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626619178665293622, guid: 4c2dcc932c635a841b014bdb04027a4e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626619178665293622, guid: 4c2dcc932c635a841b014bdb04027a4e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626619178665293622, guid: 4c2dcc932c635a841b014bdb04027a4e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626619178665293622, guid: 4c2dcc932c635a841b014bdb04027a4e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9890159
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626619178665293622, guid: 4c2dcc932c635a841b014bdb04027a4e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626619178665293622, guid: 4c2dcc932c635a841b014bdb04027a4e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.1478094
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626619178665293622, guid: 4c2dcc932c635a841b014bdb04027a4e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626619178665293622, guid: 4c2dcc932c635a841b014bdb04027a4e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626619178665293622, guid: 4c2dcc932c635a841b014bdb04027a4e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626619178665293622, guid: 4c2dcc932c635a841b014bdb04027a4e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4850437474734601561, guid: 4c2dcc932c635a841b014bdb04027a4e, type: 3}
+      propertyPath: m_Name
+      value: Blossom Grove Sapling
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4c2dcc932c635a841b014bdb04027a4e, type: 3}
+--- !u!4 &6872366933116732584 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3626619178665293622, guid: 4c2dcc932c635a841b014bdb04027a4e, type: 3}
+  m_PrefabInstance: {fileID: 7857615583186449310}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8425526278501646330
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1343066478549267103}
+    m_Modifications:
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.7490842
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.4701608
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.98768836
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.15643448
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7134447689280873235, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+      propertyPath: m_Name
+      value: Meadow Bud Cluster
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+--- !u!4 &4024176384507319919 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4842993145444313493, guid: 86268fc807b956b4c8dde4296fda269c, type: 3}
+  m_PrefabInstance: {fileID: 8425526278501646330}
+  m_PrefabAsset: {fileID: 0}

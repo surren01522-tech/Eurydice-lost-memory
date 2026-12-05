@@ -37,6 +37,8 @@ namespace Eurydice.Gameplay.UI
         private PlayerInteractor interactor;
         private ChapterProgress progress;
         private SoulStoneHunt hunt;
+        private EchoWindCircuit echoCircuit;
+        private Label echoHint;
         private AudioSource previewSource;
         private UIDocument document;
         private VisualElement shell, hud, goals, prompt, notice, veil;
@@ -92,6 +94,16 @@ namespace Eurydice.Gameplay.UI
             }
             shell = root;
             hud = root.Q("hud");
+            echoCircuit = FindFirstObjectByType<EchoWindCircuit>();
+            if (echoCircuit != null)
+            {
+                echoHint = new Label { pickingMode = PickingMode.Ignore };
+                echoHint.AddToClassList("prompt");
+                echoHint.style.position = Position.Absolute;
+                echoHint.style.alignSelf = Align.Center;
+                echoHint.style.bottom = Length.Percent(3f);
+                hud.Add(echoHint);
+            }
             goals = root.Q("goals");
             prompt = root.Q("prompt");
             notice = root.Q("notice");
@@ -161,6 +173,11 @@ namespace Eurydice.Gameplay.UI
                 var label = shell.Q<Label>($"chapter-status-{chapter}");
                 bool available = ChapterSequence.CanEnter(chapter);
                 label.text = chapter <= ChapterSequence.Completed ? "기억 회복" : available ? "탐색 가능" : "잠김";
+                if (chapter == 3 && EchoWindCircuit.FirstClearSeconds > 0)
+                {
+                    int seconds = EchoWindCircuit.FirstClearSeconds;
+                    label.text += $"  ·  큰 협곡 첫 완주 {seconds / 60}:{seconds % 60:00}";
+                }
                 label.parent.EnableInClassList("sealed", !available);
             }
         }
@@ -202,6 +219,11 @@ namespace Eurydice.Gameplay.UI
             {
                 nextPromptCheck = now + 0.12f;
                 RefreshPrompt();
+                if (echoCircuit != null && echoHint != null)
+                {
+                    echoHint.text = echoCircuit.Guidance();
+                    echoHint.EnableInClassList("hidden", string.IsNullOrEmpty(echoHint.text));
+                }
             }
         }
 

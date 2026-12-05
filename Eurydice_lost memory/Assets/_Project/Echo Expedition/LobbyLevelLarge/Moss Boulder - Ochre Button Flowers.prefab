@@ -1,0 +1,333 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &9204746553152826512
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2007204307579672161}
+  m_Layer: 0
+  m_Name: Moss Boulder - Ochre Button Flowers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2007204307579672161
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9204746553152826512}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6791593036574238285}
+  - {fileID: 556059646529314893}
+  - {fileID: 446969707391298990}
+  - {fileID: 1570657737115789391}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &4950855602050659742
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2007204307579672161}
+    m_Modifications:
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.4568634
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.7746281
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5877853
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.809017
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8532466284385891195, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_Name
+      value: Ochre Button Flowers
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+--- !u!4 &556059646529314893 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+  m_PrefabInstance: {fileID: 4950855602050659742}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4985635599728736381
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2007204307579672161}
+    m_Modifications:
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.72999996
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.72999996
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.72999996
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.2261889
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.1040655
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.25881907
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.9659259
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8532466284385891195, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_Name
+      value: Ochre Button Flowers
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+--- !u!4 &446969707391298990 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+  m_PrefabInstance: {fileID: 4985635599728736381}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6255329866065198492
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2007204307579672161}
+    m_Modifications:
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.80999994
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.80999994
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.80999994
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.6181005
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.5298535
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.9135455
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.40673658
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8532466284385891195, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+      propertyPath: m_Name
+      value: Ochre Button Flowers
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+--- !u!4 &1570657737115789391 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4828841476697118163, guid: 0ff756a7cde0cc746808a3a084a4ffe8, type: 3}
+  m_PrefabInstance: {fileID: 6255329866065198492}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8010666176871912964
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2007204307579672161}
+    m_Modifications:
+    - target: {fileID: 3560957042231996489, guid: b1d8e9a8b49e87f45aee0371dfb7fa30, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.81
+      objectReference: {fileID: 0}
+    - target: {fileID: 3560957042231996489, guid: b1d8e9a8b49e87f45aee0371dfb7fa30, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.81
+      objectReference: {fileID: 0}
+    - target: {fileID: 3560957042231996489, guid: b1d8e9a8b49e87f45aee0371dfb7fa30, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.81
+      objectReference: {fileID: 0}
+    - target: {fileID: 3560957042231996489, guid: b1d8e9a8b49e87f45aee0371dfb7fa30, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3560957042231996489, guid: b1d8e9a8b49e87f45aee0371dfb7fa30, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3560957042231996489, guid: b1d8e9a8b49e87f45aee0371dfb7fa30, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3560957042231996489, guid: b1d8e9a8b49e87f45aee0371dfb7fa30, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.95105654
+      objectReference: {fileID: 0}
+    - target: {fileID: 3560957042231996489, guid: b1d8e9a8b49e87f45aee0371dfb7fa30, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3560957042231996489, guid: b1d8e9a8b49e87f45aee0371dfb7fa30, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.309017
+      objectReference: {fileID: 0}
+    - target: {fileID: 3560957042231996489, guid: b1d8e9a8b49e87f45aee0371dfb7fa30, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3560957042231996489, guid: b1d8e9a8b49e87f45aee0371dfb7fa30, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3560957042231996489, guid: b1d8e9a8b49e87f45aee0371dfb7fa30, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3560957042231996489, guid: b1d8e9a8b49e87f45aee0371dfb7fa30, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6364661495708839721, guid: b1d8e9a8b49e87f45aee0371dfb7fa30, type: 3}
+      propertyPath: m_Name
+      value: Moss Boulder
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b1d8e9a8b49e87f45aee0371dfb7fa30, type: 3}
+--- !u!4 &6791593036574238285 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3560957042231996489, guid: b1d8e9a8b49e87f45aee0371dfb7fa30, type: 3}
+  m_PrefabInstance: {fileID: 8010666176871912964}
+  m_PrefabAsset: {fileID: 0}

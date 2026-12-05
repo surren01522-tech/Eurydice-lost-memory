@@ -1,0 +1,258 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1282356427018546771
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2351263616147903121}
+  m_Layer: 0
+  m_Name: Star Socket Stone - Ground Ivy Runner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2351263616147903121
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1282356427018546771}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6971878908745841341}
+  - {fileID: 2108176148113787641}
+  - {fileID: 4651245178615267310}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &3868409097217585779
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2351263616147903121}
+    m_Modifications:
+    - target: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.39917114
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.6009879
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.8910065
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.4539905
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8529574738214503583, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_Name
+      value: Ground Ivy Runner
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+--- !u!4 &2108176148113787641 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+  m_PrefabInstance: {fileID: 3868409097217585779}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6635546479995337327
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2351263616147903121}
+    m_Modifications:
+    - target: {fileID: 100997393002971186, guid: 8b21fc270ef10784a894ba2d5aea3603, type: 3}
+      propertyPath: m_Name
+      value: Star Socket Stone
+      objectReference: {fileID: 0}
+    - target: {fileID: 4384013101178175698, guid: 8b21fc270ef10784a894ba2d5aea3603, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.77000004
+      objectReference: {fileID: 0}
+    - target: {fileID: 4384013101178175698, guid: 8b21fc270ef10784a894ba2d5aea3603, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.77000004
+      objectReference: {fileID: 0}
+    - target: {fileID: 4384013101178175698, guid: 8b21fc270ef10784a894ba2d5aea3603, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.77000004
+      objectReference: {fileID: 0}
+    - target: {fileID: 4384013101178175698, guid: 8b21fc270ef10784a894ba2d5aea3603, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4384013101178175698, guid: 8b21fc270ef10784a894ba2d5aea3603, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4384013101178175698, guid: 8b21fc270ef10784a894ba2d5aea3603, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4384013101178175698, guid: 8b21fc270ef10784a894ba2d5aea3603, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.90258527
+      objectReference: {fileID: 0}
+    - target: {fileID: 4384013101178175698, guid: 8b21fc270ef10784a894ba2d5aea3603, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4384013101178175698, guid: 8b21fc270ef10784a894ba2d5aea3603, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.4305111
+      objectReference: {fileID: 0}
+    - target: {fileID: 4384013101178175698, guid: 8b21fc270ef10784a894ba2d5aea3603, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4384013101178175698, guid: 8b21fc270ef10784a894ba2d5aea3603, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4384013101178175698, guid: 8b21fc270ef10784a894ba2d5aea3603, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4384013101178175698, guid: 8b21fc270ef10784a894ba2d5aea3603, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8b21fc270ef10784a894ba2d5aea3603, type: 3}
+--- !u!4 &6971878908745841341 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4384013101178175698, guid: 8b21fc270ef10784a894ba2d5aea3603, type: 3}
+  m_PrefabInstance: {fileID: 6635546479995337327}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7521693372332984164
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2351263616147903121}
+    m_Modifications:
+    - target: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.72999996
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.72999996
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.72999996
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.3679118
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.92266846
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.20791166
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.9781476
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8529574738214503583, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+      propertyPath: m_Name
+      value: Ground Ivy Runner
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+--- !u!4 &4651245178615267310 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2949548370203326602, guid: b384b5ae24b88ce4f8b83abd2f73f43d, type: 3}
+  m_PrefabInstance: {fileID: 7521693372332984164}
+  m_PrefabAsset: {fileID: 0}

@@ -21,10 +21,14 @@ namespace Eurydice.Gameplay.Player
         [SerializeField, Range(0.01f, 0.5f)] private float rotationSmoothTime = 0.12f;
 
         [Header("Air")]
-        [SerializeField, Min(0f)] private float jumpHeight = 1.4f;
+        [SerializeField, Min(0f)] private float jumpHeight = 1.8f;
         [SerializeField] private float gravity = -20f;
         [SerializeField] private float glideGravity = -3.5f;
-        [SerializeField, Min(0f)] private float glideForwardSpeed = 4.5f;
+        [SerializeField, Min(0.1f)] private float glideSinkSpeed = 1.8f;
+        [SerializeField, Min(1f)] private float glideRecovery = 18f;
+        [SerializeField, Min(1f)] private float glideTurnSpeed = 110f;
+        private Vector3 glideHeading;
+        [SerializeField, Min(0f)] private float glideForwardSpeed = 7.4f;
         [SerializeField, Min(0f)] private float glideStartDelay = 0.15f;
         [SerializeField] private float terminalVelocity = -35f;
 
@@ -58,6 +62,7 @@ namespace Eurydice.Gameplay.Player
         private EurydiceInputReader _input;
         private float _currentSpeed;
         private float _verticalVelocity;
+        public Eurydice.Gameplay.Progression.EchoWindCircuit EchoCurrent { private get; set; }
         private float _rotationVelocity;
         private float _airTime;
         private float _cameraYaw;
@@ -280,8 +285,15 @@ namespace Eurydice.Gameplay.Player
             }
 
             bool canGlide = !IsGrounded && _verticalVelocity <= 0f && _airTime >= glideStartDelay && _input.JumpHeld;
-            float activeGravity = canGlide ? glideGravity : gravity;
-            _verticalVelocity = Mathf.Max(_verticalVelocity + activeGravity * Time.deltaTime, terminalVelocity);
+            if (canGlide)
+            {
+                float rate = _verticalVelocity < -glideSinkSpeed ? glideRecovery : Mathf.Abs(glideGravity);
+                _verticalVelocity = Mathf.MoveTowards(_verticalVelocity, -glideSinkSpeed, rate * Time.deltaTime);
+            }
+            else
+            {
+                _verticalVelocity = Mathf.Max(_verticalVelocity + gravity * Time.deltaTime, terminalVelocity);
+            }
         }
 
         private void UpdateMovementState(Vector3 moveDirection)
@@ -317,8 +329,11 @@ namespace Eurydice.Gameplay.Player
                 targetSpeed = Mathf.Max(targetSpeed, glideForwardSpeed);
                 if (moveDirection.sqrMagnitude < 0.001f)
                 {
-                    moveDirection = transform.forward;
+                    moveDirection = glideHeading;
                 }
+                glideHeading = Vector3.RotateTowards(glideHeading, moveDirection.normalized,
+                    glideTurnSpeed * Mathf.Deg2Rad * Time.deltaTime, 0f).normalized;
+                moveDirection = glideHeading;
             }
 
             _currentSpeed = Mathf.MoveTowards(_currentSpeed, targetSpeed, acceleration * Time.deltaTime);
@@ -328,6 +343,8 @@ namespace Eurydice.Gameplay.Player
                 animator.SetFloat(MotionSpeedId, targetSpeed > 0f ? 1f : 0f);
             }
             Vector3 velocity = moveDirection * _currentSpeed + Vector3.up * _verticalVelocity;
+            if (_state == PlayerState.Glide && EchoCurrent != null)
+                velocity = EchoCurrent.CurrentVelocity(transform.position, velocity);
             _characterController.Move(velocity * Time.deltaTime);
         }
 
@@ -338,6 +355,7 @@ namespace Eurydice.Gameplay.Player
                 return;
             }
 
+            if (nextState == PlayerState.Glide) glideHeading = transform.forward;
             _state = nextState;
             if (animator == null)
             {

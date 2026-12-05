@@ -1,0 +1,183 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2981701267510717316
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5755917108895961729}
+  m_Layer: 0
+  m_Name: Fallen Meadow Log - Pink Bell Flowers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5755917108895961729
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2981701267510717316}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1542304872396675609}
+  - {fileID: 6272824643903135637}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &6218424483065954330
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5755917108895961729}
+    m_Modifications:
+    - target: {fileID: 90569906924593039, guid: 7457e10385dcfda4b805577075104117, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 90569906924593039, guid: 7457e10385dcfda4b805577075104117, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 90569906924593039, guid: 7457e10385dcfda4b805577075104117, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 90569906924593039, guid: 7457e10385dcfda4b805577075104117, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.74908435
+      objectReference: {fileID: 0}
+    - target: {fileID: 90569906924593039, guid: 7457e10385dcfda4b805577075104117, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 90569906924593039, guid: 7457e10385dcfda4b805577075104117, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.4701607
+      objectReference: {fileID: 0}
+    - target: {fileID: 90569906924593039, guid: 7457e10385dcfda4b805577075104117, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.15643449
+      objectReference: {fileID: 0}
+    - target: {fileID: 90569906924593039, guid: 7457e10385dcfda4b805577075104117, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 90569906924593039, guid: 7457e10385dcfda4b805577075104117, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.98768836
+      objectReference: {fileID: 0}
+    - target: {fileID: 90569906924593039, guid: 7457e10385dcfda4b805577075104117, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 90569906924593039, guid: 7457e10385dcfda4b805577075104117, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 90569906924593039, guid: 7457e10385dcfda4b805577075104117, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 90569906924593039, guid: 7457e10385dcfda4b805577075104117, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7009672756076356633, guid: 7457e10385dcfda4b805577075104117, type: 3}
+      propertyPath: m_Name
+      value: Pink Bell Flowers
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7457e10385dcfda4b805577075104117, type: 3}
+--- !u!4 &6272824643903135637 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 90569906924593039, guid: 7457e10385dcfda4b805577075104117, type: 3}
+  m_PrefabInstance: {fileID: 6218424483065954330}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7284271645773944464
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5755917108895961729}
+    m_Modifications:
+    - target: {fileID: 3100360742878597901, guid: 0481d2979ed53b44a810a76d6334d941, type: 3}
+      propertyPath: m_Name
+      value: Fallen Meadow Log
+      objectReference: {fileID: 0}
+    - target: {fileID: 8102451182305315977, guid: 0481d2979ed53b44a810a76d6334d941, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.73
+      objectReference: {fileID: 0}
+    - target: {fileID: 8102451182305315977, guid: 0481d2979ed53b44a810a76d6334d941, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.73
+      objectReference: {fileID: 0}
+    - target: {fileID: 8102451182305315977, guid: 0481d2979ed53b44a810a76d6334d941, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.73
+      objectReference: {fileID: 0}
+    - target: {fileID: 8102451182305315977, guid: 0481d2979ed53b44a810a76d6334d941, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8102451182305315977, guid: 0481d2979ed53b44a810a76d6334d941, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8102451182305315977, guid: 0481d2979ed53b44a810a76d6334d941, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8102451182305315977, guid: 0481d2979ed53b44a810a76d6334d941, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9832549
+      objectReference: {fileID: 0}
+    - target: {fileID: 8102451182305315977, guid: 0481d2979ed53b44a810a76d6334d941, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8102451182305315977, guid: 0481d2979ed53b44a810a76d6334d941, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.18223552
+      objectReference: {fileID: 0}
+    - target: {fileID: 8102451182305315977, guid: 0481d2979ed53b44a810a76d6334d941, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8102451182305315977, guid: 0481d2979ed53b44a810a76d6334d941, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8102451182305315977, guid: 0481d2979ed53b44a810a76d6334d941, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8102451182305315977, guid: 0481d2979ed53b44a810a76d6334d941, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0481d2979ed53b44a810a76d6334d941, type: 3}
+--- !u!4 &1542304872396675609 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8102451182305315977, guid: 0481d2979ed53b44a810a76d6334d941, type: 3}
+  m_PrefabInstance: {fileID: 7284271645773944464}
+  m_PrefabAsset: {fileID: 0}

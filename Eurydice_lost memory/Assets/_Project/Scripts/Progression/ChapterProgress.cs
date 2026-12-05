@@ -16,6 +16,10 @@ namespace Eurydice.Gameplay.Progression
         [Tooltip("이 챕터를 완료하면 로비에서 다음 포탈이 열립니다. 독립 씬은 0입니다.")]
         [SerializeField, Range(0, ChapterSequence.ChapterCount)] private int campaignChapter;
         private HashSet<Brazier> huntLights;
+        private EchoWindCircuit echoCircuit;
+
+        internal void RequireEchoCircuit(EchoWindCircuit circuit) => echoCircuit = circuit;
+        internal void EchoProgressChanged() => EvaluateProgress();
 
         public int CampaignChapter => campaignChapter;
         public int CollectedMemoryFragments { get; private set; }
@@ -89,7 +93,7 @@ namespace Eurydice.Gameplay.Progression
         private void EvaluateProgress()
         {
             ProgressChanged?.Invoke();
-            if (IsLightingTally || IsComplete || CollectedMemoryFragments < requiredMemoryFragments || LitBraziers < requiredBraziers)
+            if (IsLightingTally || IsComplete || (echoCircuit != null && !echoCircuit.Finished) || CollectedMemoryFragments < requiredMemoryFragments || LitBraziers < requiredBraziers)
             {
                 return;
             }

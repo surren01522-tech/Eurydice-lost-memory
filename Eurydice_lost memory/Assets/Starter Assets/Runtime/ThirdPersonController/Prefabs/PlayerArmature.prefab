@@ -1286,10 +1286,13 @@ MonoBehaviour:
   runSpeed: 8.0025
   acceleration: 16
   rotationSmoothTime: 0.01
-  jumpHeight: 1.4
+  jumpHeight: 1.8
   gravity: -20
   glideGravity: -3.5
-  glideForwardSpeed: 6.75
+  glideSinkSpeed: 1.8
+  glideRecovery: 18
+  glideTurnSpeed: 110
+  glideForwardSpeed: 7.4
   glideStartDelay: 0.15
   terminalVelocity: -35
   groundLayers:
