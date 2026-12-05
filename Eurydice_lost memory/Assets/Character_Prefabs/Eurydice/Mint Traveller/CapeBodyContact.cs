@@ -82,7 +82,7 @@ namespace Eurydice.Art
             }
         }
 
-        public void Update(float dt, float clearance, float armOpening, CapeClothMotion motion)
+        public void Update(float dt, float clearance, float armOpening, float glideSpread, CapeClothMotion motion)
         {
             if (motion && motion != boundCloth)
             {
@@ -110,9 +110,15 @@ namespace Eurydice.Art
                 BoneWeight w = weights[i];
                 Matrix4x4 transform = BlendSkin(w);
                 Vector3 flutter = motion ? motion.DisplacementAt(surfacePoints[i]) : Vector3.zero;
+                // Open the lower panels from the shoulder line, leaving the collar attached.
+                float hem = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.1f, .93f, 1f - uv[i].y));
+                float across = Mathf.Clamp(rest[i].x / .29f, -1f, 1f);
+                float wing = hem * glideSpread;
+                Vector3 sail = new Vector3(across * .53f, .04f + .23f * across * across,
+                    -.25f - .20f * (1f - across * across)) * wing;
                 if (!body)
                 {
-                    result[i] = flutter.sqrMagnitude > 0f ? rest[i] + transform.inverse.MultiplyVector(flutter) : rest[i];
+                    result[i] = rest[i] + transform.inverse.MultiplyVector(flutter + sail);
                     continue;
                 }
                 Vector3 pos = transform.MultiplyPoint3x4(rest[i]) + flutter;
@@ -125,6 +131,7 @@ namespace Eurydice.Art
                 drape.z -= sleeve * .19f;
                 float gap = clearance + armOpening * .014f * Mathf.Lerp(1f, side * side, seatedWeight);
                 drape = HangAgainstBack(drape, uv[i], flutter, gap);
+                drape += sail;
                 Vector3 correction = Project(drape, uv[i].y, gap) - pos;
                 // Enter contact immediately. Release the previous correction smoothly.
                 if (Vector3.Dot(lastOffset[i], correction) >= 0f && lastOffset[i].sqrMagnitude > correction.sqrMagnitude)

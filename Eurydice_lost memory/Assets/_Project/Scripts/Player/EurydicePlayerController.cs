@@ -21,10 +21,10 @@ namespace Eurydice.Gameplay.Player
         [SerializeField, Range(0.01f, 0.5f)] private float rotationSmoothTime = 0.12f;
 
         [Header("Air")]
-        [SerializeField, Min(0f)] private float jumpHeight = 1.8f;
+        [SerializeField, Min(0f)] private float jumpHeight = 1.0f;
         [SerializeField] private float gravity = -20f;
         [SerializeField] private float glideGravity = -3.5f;
-        [SerializeField, Min(0.1f)] private float glideSinkSpeed = 1.8f;
+        [SerializeField, Min(0.1f)] private float glideSinkSpeed = 1.25f;
         [SerializeField, Min(1f)] private float glideRecovery = 18f;
         [SerializeField, Min(1f)] private float glideTurnSpeed = 110f;
         private Vector3 glideHeading;
@@ -287,8 +287,18 @@ namespace Eurydice.Gameplay.Player
             bool canGlide = !IsGrounded && _verticalVelocity <= 0f && _airTime >= glideStartDelay && _input.JumpHeld;
             if (canGlide)
             {
-                float rate = _verticalVelocity < -glideSinkSpeed ? glideRecovery : Mathf.Abs(glideGravity);
-                _verticalVelocity = Mathf.MoveTowards(_verticalVelocity, -glideSinkSpeed, rate * Time.deltaTime);
+                // Ease into the slower descent only when the ground falls away under the cape.
+                const float probeRadius = 0.12f;
+                const float probeOffset = 0.2f;
+                const float fullGlideHeight = 4f;
+                Vector3 origin = transform.position + Vector3.up * (probeOffset + probeRadius);
+                float clearance = Physics.SphereCast(origin, probeRadius, Vector3.down, out RaycastHit ground,
+                    fullGlideHeight + probeOffset, groundLayers, QueryTriggerInteraction.Ignore)
+                    ? ground.distance - probeOffset : fullGlideHeight;
+                float blend = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(2f, fullGlideHeight, clearance));
+                float sinkSpeed = Mathf.Lerp(glideSinkSpeed, glideSinkSpeed * 0.48f, blend);
+                float rate = _verticalVelocity < -sinkSpeed ? glideRecovery : Mathf.Abs(glideGravity);
+                _verticalVelocity = Mathf.MoveTowards(_verticalVelocity, -sinkSpeed, rate * Time.deltaTime);
             }
             else
             {
@@ -343,6 +353,8 @@ namespace Eurydice.Gameplay.Player
                 animator.SetFloat(MotionSpeedId, targetSpeed > 0f ? 1f : 0f);
             }
             Vector3 velocity = moveDirection * _currentSpeed + Vector3.up * _verticalVelocity;
+            if (_state == PlayerState.Glide)
+                velocity.y = DistrictUpdraft.Lift(this, velocity.y);
             if (_state == PlayerState.Glide && EchoCurrent != null)
                 velocity = EchoCurrent.CurrentVelocity(transform.position, velocity);
             _characterController.Move(velocity * Time.deltaTime);

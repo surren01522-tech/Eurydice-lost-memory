@@ -6,7 +6,7 @@ namespace Eurydice.Gameplay.Progression
 {
     public static class ChapterSequence
     {
-        public const string LobbyPath = "Assets/Scenes/LobbyLevel.unity";
+        public const string LobbyPath = "Assets/Scenes/Large/LobbyLevelLarge.unity";
         public const int ChapterCount = 4;
         private const string SaveKey = "Eurydice.Campaign.CompletedChapters";
 

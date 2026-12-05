@@ -1286,10 +1286,10 @@ MonoBehaviour:
   runSpeed: 8.0025
   acceleration: 16
   rotationSmoothTime: 0.01
-  jumpHeight: 1.8
+  jumpHeight: 1
   gravity: -20
   glideGravity: -3.5
-  glideSinkSpeed: 1.8
+  glideSinkSpeed: 1.25
   glideRecovery: 18
   glideTurnSpeed: 110
   glideForwardSpeed: 7.4

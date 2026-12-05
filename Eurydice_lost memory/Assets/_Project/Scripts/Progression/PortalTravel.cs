@@ -79,7 +79,7 @@ namespace Eurydice.Gameplay.Progression
                 }
                 return;
             }
-            string scenePath = CampaignLayout.PortalDestination(gameObject.scene.path, destinationScene);
+            string scenePath = CampaignLayout.PortalDestination(destinationScene);
             if (!Application.CanStreamedLevelBeLoaded(scenePath))
             {
                 Debug.LogError($"Portal scene is missing from the build scene list: {scenePath}", this);

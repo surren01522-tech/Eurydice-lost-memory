@@ -26,7 +26,7 @@ namespace Eurydice.Art
         private float previousYaw;
         // The shoulder responds first. Each lower fold follows the one above it.
         private readonly Vector3[] foldAngles = new Vector3[3];
-        private float phase, armOpening;
+        private float phase, armOpening, glideSpread;
         private CapeBodyContact contact;
 
         private void Awake()
@@ -48,6 +48,7 @@ namespace Eurydice.Art
             previousYaw = traveller.eulerAngles.y;
             System.Array.Clear(foldAngles, 0, foldAngles.Length);
             armOpening = 0f;
+            glideSpread = 0f;
             clothMotion?.ResetMotion();
         }
 
@@ -71,7 +72,9 @@ namespace Eurydice.Art
             Vector3 velocity = traveller.InverseTransformDirection(step / dt);
             float speed = new Vector2(velocity.x, velocity.z).magnitude;
             float targetLift = Mathf.Clamp01(speed / 5.3f) * 8.5f + Mathf.Clamp(-velocity.y * .55f, -2f, 2.5f);
-            if (movement && movement.State == PlayerState.Glide) targetLift = 19f;
+            bool gliding = movement && movement.State == PlayerState.Glide;
+            glideSpread = Mathf.MoveTowards(glideSpread, gliding ? 1f : 0f, dt * (gliding ? 3.7f : 4.8f));
+            if (gliding) targetLift = 19f;
             bool seated = movement && movement.State == PlayerState.Seated;
             if (seated) targetLift = 0f;
             float lean = Mathf.Asin(Mathf.Clamp(Vector3.Dot(transform.forward, Vector3.down), 0f, 1f)) * Mathf.Rad2Deg;
@@ -109,7 +112,7 @@ namespace Eurydice.Art
             armOpening = Mathf.MoveTowards(armOpening, opening, dt * (opening > armOpening ? 12f : 5f));
             float hemFreedom = airborne ? 1f : Mathf.Lerp(.15f, .78f, Mathf.Clamp01(speed / 5.3f));
             contact?.SetDrape(movement ? movement.CurrentChair : null, hemFreedom, dt);
-            contact?.Update(dt, bodyClearance, armOpening, clothMotion);
+            contact?.Update(dt, bodyClearance, armOpening, glideSpread, clothMotion);
         }
 
         private void OnDisable()

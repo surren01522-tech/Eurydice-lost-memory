@@ -36,8 +36,6 @@
 .prompt { bottom: 10%; align-self: center; padding: 9px 18px; }
 .tabs { margin-bottom: 18px; }
 .tab { margin-right: 8px; min-width: 94px; }
-.layout-options { flex-direction: row; flex-wrap: wrap; margin: 6px 0 10px; }
-.layout-options .tab { padding: 6px 10px; margin-bottom: 3px; }
 .group { min-height: 182px; }
 .setting-row { margin: 4px 0 12px; }
 .row-head { justify-content: space-between; }
@@ -77,7 +75,7 @@
 .front-door .veil { align-items: flex-start; padding-left: 7%; background-color: rgba(9, 18, 33, .32); }
 .front-door .panel { width: 445px; max-width: 88%; padding: 28px 32px 22px; border-width: 0; border-left-width: 2px; border-color: rgba(239, 202, 130, .80); border-radius: 2px; background-color: rgba(15, 29, 45, .88); }
 .front-door .panel-head { border-bottom-width: 0; padding-bottom: 0; margin: 0 0 16px; }
-.front-door .heading { font-size: 68px; margin: 0; padding: 0; letter-spacing: 1px; }
+.front-door .heading { font-size: 49px; margin: 0; padding: 0; letter-spacing: 1px; }
 .front-door .columns { flex-direction: column; }
 .front-door .menu-list { flex-grow: 0; flex-basis: auto; padding-right: 0; }
 .front-door .choice { min-height: 42px; border-width: 0; border-radius: 3px; margin-bottom: 5px; background-color: rgba(48, 69, 82, .76); }

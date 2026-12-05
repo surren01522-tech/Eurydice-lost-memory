@@ -105,7 +105,7 @@ SkinnedMeshRenderer:
   m_RootBone: {fileID: 2683580762135454684}
   m_AABB:
     m_Center: {x: 0, y: -0.31, z: -0.25}
-    m_Extent: {x: 0.575, y: 0.56, z: 0.6}
+    m_Extent: {x: 1.3, y: 0.79, z: 0.99}
   m_DirtyAABB: 0
 --- !u!114 &1062653749943363324
 MonoBehaviour:

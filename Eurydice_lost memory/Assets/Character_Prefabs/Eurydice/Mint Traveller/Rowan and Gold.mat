@@ -40,7 +40,7 @@ Material:
     - _RimStrength: 0.22
     - _ShadowFill: 0.72
     - _SignatureGlow: 0
-    - _StitchGlow: 0
+    - _StitchGlow: 0.48
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _RimColor: {r: 1, g: 0.88, b: 0.68, a: 1}

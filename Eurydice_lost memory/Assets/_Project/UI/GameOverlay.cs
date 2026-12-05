@@ -123,14 +123,7 @@ namespace Eurydice.Gameplay.UI
             }
             root.Q<Label>("chapter-name").text = stageTitle;
             settings = new GameSettingsPanel(root, Preview);
-            if (titleScreen || IsCampaignLobby)
-            {
-                root.Q("layout-selector").RemoveFromClassList("hidden");
-                root.Q<Button>("small-layout").clicked += () => SelectLayout(false);
-                root.Q<Button>("large-layout").clicked += () => SelectLayout(true);
-                ShowLayoutChoice(titleScreen ? CampaignLayout.PreferredLarge : gameObject.scene.path == CampaignLayout.LobbyPath(true));
-            }
-            if (titleScreen) root.Q<Button>("resume").clicked += () => LoadLobby(CampaignLayout.PreferredLarge);
+            if (titleScreen) root.Q<Button>("resume").clicked += LoadLobby;
             else root.Q<Button>("resume").clicked += Back;
             root.Q<Button>("back").clicked += Back;
             root.Q<Button>("open-settings").clicked += () => ShowPage(Page.Settings);
@@ -282,7 +275,8 @@ namespace Eurydice.Gameplay.UI
             shell.Q("card-goals").EnableInClassList("hidden", !HasVisibleGoals);
             if (!HasVisibleGoals)
             {
-                if (!titleScreen && !IsCampaignLobby) cardCaption.text = string.Empty;
+                if (titleScreen) cardCaption.text = $"챕터 완료 {ChapterSequence.Completed} / {ChapterSequence.ChapterCount}";
+                else if (!IsCampaignLobby) cardCaption.text = string.Empty;
                 else if (ChapterSequence.Completed == ChapterSequence.ChapterCount)
                     cardCaption.text = "모든 기억을 되찾았습니다. 포탈을 지나 다시 둘러보세요.";
                 else cardCaption.text = $"챕터 완료 {ChapterSequence.Completed} / {ChapterSequence.ChapterCount}  ·  빛나는 포탈로 들어가세요.";
@@ -347,30 +341,12 @@ namespace Eurydice.Gameplay.UI
             PlayerPrefs.Save();
         }
 
-        private void ShowLayoutChoice(bool large)
-        {
-            shell.Q<Button>("small-layout").EnableInClassList("selected", !large);
-            shell.Q<Button>("large-layout").EnableInClassList("selected", large);
-        }
-
-        private void SelectLayout(bool large)
-        {
-            if (loadingLobby) return;
-            if (!titleScreen && gameObject.scene.path != CampaignLayout.LobbyPath(large))
-            {
-                LoadLobby(large);
-                return;
-            }
-            CampaignLayout.PreferredLarge = large;
-            ShowLayoutChoice(large);
-        }
-
-        private void LoadLobby(bool large)
+        private void LoadLobby()
         {
             if (loadingLobby) return;
             try
             {
-                if (SceneManager.LoadSceneAsync(CampaignLayout.LobbyPath(large), LoadSceneMode.Single) == null)
+                if (SceneManager.LoadSceneAsync(ChapterSequence.LobbyPath, LoadSceneMode.Single) == null)
                     throw new InvalidOperationException("Lobby scene load did not start.");
             }
             catch (Exception error)
@@ -380,8 +356,6 @@ namespace Eurydice.Gameplay.UI
                 return;
             }
             loadingLobby = true;
-            CampaignLayout.PreferredLarge = large;
-            ShowLayoutChoice(large);
             shell.Q<Button>("resume").text = "로비로 이동 중…";
             veil.SetEnabled(false);
         }
@@ -416,7 +390,7 @@ namespace Eurydice.Gameplay.UI
             switch (next)
             {
                 case Page.Journal: heading.text = "기억의 여정"; RefreshJournal(); break;
-                case Page.Pause: heading.text = titleScreen ? "Eurydice" : "잠시 멈춤"; focus = "resume"; break;
+                case Page.Pause: heading.text = titleScreen ? "바람의 잔향" : "잠시 멈춤"; focus = "resume"; break;
                 case Page.Settings: heading.text = "게임 설정"; settings.Open(); focus = "tab-audio"; break;
                 case Page.Controls: heading.text = "조작법"; break;
                 case Page.Quit: heading.text = "게임 종료"; focus = "stay"; break;

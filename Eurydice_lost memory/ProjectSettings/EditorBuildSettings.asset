@@ -8,7 +8,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Title.unity
     guid: 9b95e2e1ad933764bacd3d123e54529b
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/LobbyLevel.unity
     guid: d0d1cf73c75c9114dac0eb307e0c28d2
   - enabled: 1
@@ -20,16 +20,16 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/GameplayTest.unity
     guid: 653bb6ba95c362048b97aface11aa314
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Ch1Level.unity
     guid: b5f50ef8835923147970bb2bf8b1e638
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Ch2Level.unity
     guid: 8aeaf32f9c5429a44ad7c7f15bf461c9
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Ch3Level.unity
     guid: dc2d57c5add4a8547a59d0576fff894e
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Ch4Level.unity
     guid: dd2bcf8a808557048bff668f1289ef9d
   - enabled: 1
