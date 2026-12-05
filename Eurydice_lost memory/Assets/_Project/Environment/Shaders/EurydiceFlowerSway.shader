@@ -43,6 +43,7 @@ Shader "Eurydice/URP Flower Sway"
                 half fogFactor : TEXCOORD0;
                 float2 uv : TEXCOORD1;
                 half flowerMask : TEXCOORD2;
+                float2 groundXZ : TEXCOORD3;
             };
 
             CBUFFER_START(UnityPerMaterial)
@@ -52,6 +53,7 @@ Shader "Eurydice/URP Flower Sway"
                 float _WindScale;
                 float _GustStrength;
             CBUFFER_END
+            #include "StagePaving.hlsl"
             TEXTURE2D(_FlowerTexture);
             SAMPLER(sampler_FlowerTexture);
             float4 _GrassInteractorPosition;
@@ -75,6 +77,7 @@ Shader "Eurydice/URP Flower Sway"
                 float pushAmount = (_GrassInteractionParams.y + ripple * _GrassInteractionParams.z) * interaction;
                 world.xz += pushDirection * pushAmount * tipMask;
 
+                output.groundXZ = world.xz;
                 output.positionCS = TransformWorldToHClip(world);
                 half lightPulse = 0.78h + 0.22h * saturate(sin(phase * 0.25h) * 0.5h + 0.5h);
                 output.color = input.color.rgb * _BaseColor.rgb * lightPulse;
@@ -86,6 +89,7 @@ Shader "Eurydice/URP Flower Sway"
 
             half4 frag(Varyings input) : SV_Target
             {
+                ClipVegetationOnPaving(input.groundXZ);
                 half4 flower = SAMPLE_TEXTURE2D(_FlowerTexture, sampler_FlowerTexture, input.uv);
                 clip(lerp(1.0h, flower.a, input.flowerMask) - 0.35h);
                 half3 textured = input.color * lerp(1.0h.xxx, flower.rgb, input.flowerMask);
@@ -95,3 +99,4 @@ Shader "Eurydice/URP Flower Sway"
         }
     }
 }
+

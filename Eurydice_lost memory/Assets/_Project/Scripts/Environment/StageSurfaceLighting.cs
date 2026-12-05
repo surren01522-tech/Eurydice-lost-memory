@@ -9,6 +9,10 @@ namespace Eurydice.Gameplay.Environment
         [SerializeField, Range(0f, 1f)] private float strength = 0.8f;
         private static readonly int SurfaceLight = Shader.PropertyToID("_EurydiceStageSurfaceLight");
         private static StageSurfaceLighting owner;
+        [SerializeField] private Texture2D pavingMask;
+        [SerializeField] private Vector4 pavingWorldToUV;
+        private static readonly int PavingMask = Shader.PropertyToID("_EurydicePavingMask");
+        private static readonly int PavingUV = Shader.PropertyToID("_EurydicePavingUV");
 
         private void OnEnable()
         {
@@ -37,6 +41,8 @@ namespace Eurydice.Gameplay.Environment
             {
                 owner = this;
                 Shader.SetGlobalFloat(SurfaceLight, strength);
+                Shader.SetGlobalTexture(PavingMask, pavingMask);
+                Shader.SetGlobalVector(PavingUV, pavingMask ? pavingWorldToUV : Vector4.zero);
             }
             else Release();
         }
@@ -45,7 +51,10 @@ namespace Eurydice.Gameplay.Environment
         {
             if (owner != this) return;
             Shader.SetGlobalFloat(SurfaceLight, 0f);
+            Shader.SetGlobalVector(PavingUV, Vector4.zero);
+            Shader.SetGlobalTexture(PavingMask, null);
             owner = null;
         }
     }
 }
+

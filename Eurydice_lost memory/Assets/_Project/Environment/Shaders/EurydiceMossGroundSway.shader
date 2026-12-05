@@ -104,8 +104,11 @@ Shader "Eurydice/URP Moss Ground Sway"
                 return output;
             }
 
+            #include "StagePaving.hlsl"
+
             half4 frag(Varyings input) : SV_Target
             {
+                ClipVegetationOnPaving(input.worldPos.xz);
                 float broad = MossNoise(input.worldPos.xz * _NoiseScale);
                 float fine = MossNoise(input.worldPos.xz * (_NoiseScale * 5.3));
                 half shade = saturate(broad * 0.62h + fine * 0.12h + input.grassMask * 0.21h);
@@ -140,3 +143,5 @@ Shader "Eurydice/URP Moss Ground Sway"
         }
     }
 }
+
+
