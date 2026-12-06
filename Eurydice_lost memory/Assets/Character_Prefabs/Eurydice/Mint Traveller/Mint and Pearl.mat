@@ -40,7 +40,7 @@ Material:
     - _RimStrength: 0.25
     - _ShadowFill: 0.81
     - _UseLegwear: 1
-    - _SignatureGlow: 0.72
+    - _SignatureGlow: 1.25
     - _StitchGlow: 0
     m_Colors:
     - _TrouserColor: {r: 0.36, g: 0.44, b: 0.55, a: 1}

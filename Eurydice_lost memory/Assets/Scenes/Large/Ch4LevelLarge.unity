@@ -5512,6 +5512,8 @@ MonoBehaviour:
   linkedCandles:
   - {fileID: 790021310110}
   hintRadius: 21.412228
+  discoveryEffect: {fileID: 6296542621179888811, guid: 967d300773180034ba2d5af63609a90d, type: 3}
+  landingStone: 0
 --- !u!1 &290988567 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 553509090763768596, guid: b74d32ea149c4944b89e0175d2001b5b, type: 3}
@@ -5606,6 +5608,8 @@ MonoBehaviour:
   linkedCandles:
   - {fileID: 790021310112}
   hintRadius: 21.59325
+  discoveryEffect: {fileID: 6296542621179888811, guid: 967d300773180034ba2d5af63609a90d, type: 3}
+  landingStone: 0
 --- !u!1001 &306088134
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5855,6 +5859,8 @@ MonoBehaviour:
   linkedCandles:
   - {fileID: 790021310107}
   hintRadius: 20
+  discoveryEffect: {fileID: 6296542621179888811, guid: 967d300773180034ba2d5af63609a90d, type: 3}
+  landingStone: 1
 --- !u!1001 &1670409668
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6038,6 +6044,8 @@ MonoBehaviour:
   linkedCandles:
   - {fileID: 790021310108}
   hintRadius: 21.41227
+  discoveryEffect: {fileID: 6296542621179888811, guid: 967d300773180034ba2d5af63609a90d, type: 3}
+  landingStone: 0
 --- !u!1001 &1846504609
 PrefabInstance:
   m_ObjectHideFlags: 0

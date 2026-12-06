@@ -88,3 +88,6 @@
 
 #title-layout #veil, #title-layout #open-journal { display: flex; }
 #title-layout #hud, #title-layout #card-goals, #title-layout.front-door #back, #title-layout .chapter-mark { display: none; }
+
+#title-layout { background-image: url("Candle Garden.png"); background-size: cover; background-position: center; }
+#title-layout.front-door .veil { background-color: rgba(10, 14, 27, 0.08); }

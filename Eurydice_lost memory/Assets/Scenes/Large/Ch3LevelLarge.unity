@@ -97460,6 +97460,8 @@ MonoBehaviour:
   linkedCandles:
   - {fileID: 790021310107}
   hintRadius: 25.598054
+  discoveryEffect: {fileID: 7271905772547803929, guid: 575b7f4ffdc016542bab42623fd16204, type: 3}
+  landingStone: 0
 --- !u!1001 &881874803
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -97643,6 +97645,8 @@ MonoBehaviour:
   linkedCandles:
   - {fileID: 790021310106}
   hintRadius: 20.352742
+  discoveryEffect: {fileID: 7271905772547803929, guid: 575b7f4ffdc016542bab42623fd16204, type: 3}
+  landingStone: 0
 --- !u!1001 &1545196688
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -97960,6 +97964,8 @@ MonoBehaviour:
   linkedCandles:
   - {fileID: 790021310111}
   hintRadius: 20
+  discoveryEffect: {fileID: 7271905772547803929, guid: 575b7f4ffdc016542bab42623fd16204, type: 3}
+  landingStone: 0
 --- !u!1001 &1880951703
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98077,6 +98083,8 @@ MonoBehaviour:
   linkedCandles:
   - {fileID: 790021310109}
   hintRadius: 21.53334
+  discoveryEffect: {fileID: 7271905772547803929, guid: 575b7f4ffdc016542bab42623fd16204, type: 3}
+  landingStone: 1
 --- !u!114 &790021310106 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5234906058109652324, guid: 6178e1113556d024fab1638694dcf529, type: 3}

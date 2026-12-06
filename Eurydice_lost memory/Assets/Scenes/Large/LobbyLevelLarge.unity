@@ -14547,6 +14547,10 @@ PrefabInstance:
       propertyPath: chapterIndex
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2067702946420191004, guid: edaa2d73e5a7ff242940d442e71badf6, type: 3}
+      propertyPath: thresholdMark
+      value: 
+      objectReference: {fileID: 6296542621179888811, guid: 967d300773180034ba2d5af63609a90d, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

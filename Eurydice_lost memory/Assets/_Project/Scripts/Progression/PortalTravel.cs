@@ -27,6 +27,7 @@ namespace Eurydice.Gameplay.Progression
 
         public string DestinationLabel => destinationLabel;
         public string DestinationScene => destinationScene;
+        public int ChapterDestination => campaignDestination;
         public bool IsChapterEntrance => campaignDestination > 0;
         public bool CanEnter => !IsChapterEntrance || ChapterSequence.CanEnter(campaignDestination);
         public string LockedHint => $"{campaignDestination - 1}챕터를 완료하면 열립니다";

@@ -275,7 +275,7 @@ namespace Eurydice.Gameplay.UI
             shell.Q("card-goals").EnableInClassList("hidden", !HasVisibleGoals);
             if (!HasVisibleGoals)
             {
-                if (titleScreen) cardCaption.text = $"챕터 완료 {ChapterSequence.Completed} / {ChapterSequence.ChapterCount}";
+                if (titleScreen) cardCaption.text = ChapterSequence.Completed == 0 ? "촛불을 밝히고, 잃어버린 영혼석을 찾아서." : $"되찾은 기억  {ChapterSequence.Completed} / {ChapterSequence.ChapterCount}";
                 else if (!IsCampaignLobby) cardCaption.text = string.Empty;
                 else if (ChapterSequence.Completed == ChapterSequence.ChapterCount)
                     cardCaption.text = "모든 기억을 되찾았습니다. 포탈을 지나 다시 둘러보세요.";

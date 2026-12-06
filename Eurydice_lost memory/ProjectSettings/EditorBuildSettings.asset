@@ -11,13 +11,13 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/LobbyLevel.unity
     guid: d0d1cf73c75c9114dac0eb307e0c28d2
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
+  - enabled: 0
     path: Assets/_Project/Scenes/LobbyPortalTest.unity
     guid: 116d330eb8be4728af0b8c14432fe0ad
-  - enabled: 1
+  - enabled: 0
     path: Assets/_Project/Scenes/GameplayTest.unity
     guid: 653bb6ba95c362048b97aface11aa314
   - enabled: 0

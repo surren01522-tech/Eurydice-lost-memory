@@ -184,7 +184,7 @@ Shader "Eurydice/Character/Sky Light"
                 color += _RimColor.rgb * (rim * _RimStrength);
                 if (_SignatureGlow > 0.0h)
                 {
-                    color += (marks.r * half3(0.55h,0.47h,0.28h) + marks.g * half3(0.05h,0.12h,0.38h)) * _SignatureGlow;
+                    color += (marks.r * half3(5.2h,2.7h,0.85h) + marks.g * half3(1.60h,0.91h,0.33h)) * _SignatureGlow;
                 }
                 if (_StitchGlow > 0.0h)
                     color += _StitchColor.rgb * (_StitchGlow * StitchMask(i.uv));

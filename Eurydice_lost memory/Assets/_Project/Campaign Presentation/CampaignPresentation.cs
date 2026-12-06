@@ -28,6 +28,8 @@ namespace Eurydice.Gameplay
         [SerializeField] private ParticleSystem wickSparks, threshold, constellation;
 
         private static readonly Dictionary<Scene, CampaignPresentation> Active = new();
+        [SerializeField] private ParticleSystem thresholdMark;
+        private ParticleSystem entranceMark;
         private UnderworldLights lightFigures;
         private GameAudioManager audioManager;
         private ChapterProgress progress;
@@ -71,6 +73,16 @@ namespace Eurydice.Gameplay
         {
             audioManager.PlayAt(ignite, position);
             Burst(wickSparks, position);
+            if (thresholdMark && !entranceMark)
+            {
+                foreach (var portal in FindObjectsByType<PortalTravel>(FindObjectsSortMode.None))
+                {
+                    if (portal.gameObject.scene != gameObject.scene || portal.ChapterDestination != 1) continue;
+                    entranceMark = Instantiate(thresholdMark, portal.transform.position + Vector3.up, Quaternion.identity, transform);
+                    Instantiate(thresholdMark, position + Vector3.up * .45f, Quaternion.identity, transform);
+                    break;
+                }
+            }
             if (lightFigures) lightFigures.Respond(position, true, false);
         }
 
