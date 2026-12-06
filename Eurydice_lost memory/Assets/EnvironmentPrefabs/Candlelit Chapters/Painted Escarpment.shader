@@ -11,13 +11,13 @@ Shader "Eurydice/Candlelit Chapters/Layered Stone"
             HLSLPROGRAM
             #pragma vertex Vert
             #pragma fragment Frag
-            #pragma multi_compile_fog
+            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Fog.hlsl"
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
             #pragma multi_compile_fragment _ _SHADOWS_SOFT
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
-            float _EurydiceStageSurfaceLight;
+            #include "Assets/_Project/Environment/Shaders/MoonlitLowMist.hlsl"
             CBUFFER_START(UnityPerMaterial)
             half4 _BaseColor;
             CBUFFER_END
@@ -48,6 +48,7 @@ Shader "Eurydice/Candlelit Chapters/Layered Stone"
                 Light sun=GetMainLight(TransformWorldToShadowCoord(i.world));
                 half band=smoothstep(-.14,.58,dot(n,sun.direction));
                 half3 illumination=.11+max(0,SampleSH(n))*.5+sun.color*(.17+.72*band)*lerp(.46,1,sun.shadowAttenuation)+i.lights;
+                if (_EurydiceLowMist.w > 0) illumination = MoonIrradiance(n, sun) + i.lights;
                 #if defined(_ADDITIONAL_LIGHTS)
                     InputData inputData=(InputData)0;
                     inputData.positionWS=i.world;
@@ -62,8 +63,8 @@ Shader "Eurydice/Candlelit Chapters/Layered Stone"
                 half edgeLight = pow(1.0h - saturate(dot(n,view)), 3.6h);
                 half3 skyFill = half3(.16h,.21h,.30h) * (.50h + .50h * saturate(n.y));
                 half3 surface = albedo * illumination;
-                surface += _EurydiceStageSurfaceLight * (albedo * skyFill + edgeLight * (.025h + .09h * band * sun.shadowAttenuation) * half3(.77h,.86h,1));
-                return half4(MixFog(surface,i.fog),1);
+                surface += _EurydiceStageSurfaceLight * (albedo * skyFill * (_EurydiceLowMist.w > 0 ? 0 : 1) + edgeLight * (.025h + .09h * band * sun.shadowAttenuation) * half3(.77h,.86h,1));
+                return half4(MixFog(MoonlitLowMist(surface, i.world),i.fog),1);
             }
             ENDHLSL
         }

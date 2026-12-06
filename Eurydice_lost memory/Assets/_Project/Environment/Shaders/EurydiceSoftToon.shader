@@ -9,6 +9,7 @@ Shader "Eurydice/Soft Toon Lit"
         _SkyBounce ("Cool reflected light", Range(0,0.15)) = 0
         _ShadeTint ("Shade Tint", Color) = (0.86, 0.94, 1.05, 1)
         _SunTint ("Sun Tint", Color) = (1.06, 0.98, 0.85, 1)
+        _ThinTransmission ("Petal transmission", Range(0,1)) = 0
         _FillLight ("Shadow Fill", Range(0, 1)) = 0.77
         _BandCenter ("Light Band Center", Range(-0.2, 0.95)) = 0.18
         _BandSoftness ("Light Band Softness", Range(0.02, 0.45)) = 0.17
@@ -37,7 +38,7 @@ Shader "Eurydice/Soft Toon Lit"
             #pragma fragment Frag
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
-            #pragma multi_compile_fog
+            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Fog.hlsl"
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #pragma multi_compile_instancing
@@ -45,6 +46,7 @@ Shader "Eurydice/Soft Toon Lit"
             #pragma multi_compile_local_fragment _ _EMISSION
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "Assets/_Project/Environment/Shaders/MoonlitLowMist.hlsl"
             #include "DaybreakWash.hlsl"
             float _DaybreakGlaze;
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
@@ -54,11 +56,11 @@ Shader "Eurydice/Soft Toon Lit"
             float _SkyBounce;
             float4 _ShadeTint;
             float4 _SunTint;
+            float _ThinTransmission;
             float _FillLight;
             float _RimStrength;
             float _BandCenter;
             float _BandSoftness;
-            float _EurydiceStageSurfaceLight;
 
             struct Attributes
             {
@@ -133,6 +135,13 @@ Shader "Eurydice/Soft Toon Lit"
                 half3 color = albedo.rgb * tint * (fill + sunlight);
                 color += sqrt(saturate(albedo.rgb)) * half3(0.50h, 0.77h, 1.0h) * (_SkyBounce * (1.0h - band));
                 color = DaybreakWash(color, input.positionWS, band * saturate(Luminance(key.color)), _DaybreakGlaze);
+                if (_EurydiceLowMist.w > 0)
+                {
+                    color = albedo.rgb * MoonIrradiance(normalWS, key);
+                    half petal = saturate((albedo.r - albedo.g) * 5);
+                    color += ThinMoonLight(albedo.rgb, normalWS, GetWorldSpaceNormalizeViewDir(input.positionWS),
+                        key.direction, key.color * key.shadowAttenuation, _ThinTransmission * petal);
+                }
                 #if defined(_ADDITIONAL_LIGHTS)
                     InputData inputData = (InputData)0;
                     inputData.positionWS = input.positionWS;
@@ -155,7 +164,7 @@ Shader "Eurydice/Soft Toon Lit"
                 #if defined(_EMISSION)
                     color += SAMPLE_TEXTURE2D(_EmissionMap, sampler_EmissionMap, input.uv).rgb * _EmissionColor.rgb;
                 #endif
-                return half4(MixFog(color, input.fogFactor), 1);
+                return half4(MixFog(MoonlitLowMist(color, input.positionWS), input.fogFactor), 1);
             }
             ENDHLSL
         }

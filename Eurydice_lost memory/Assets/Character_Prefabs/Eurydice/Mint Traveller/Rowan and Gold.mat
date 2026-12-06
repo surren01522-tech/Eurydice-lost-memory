@@ -33,6 +33,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _ThinTransmission: 0.94
     - _AtlasSaturation: 1.06
     - _BandSoftness: 0.43
     - _Cull: 0

@@ -12,6 +12,7 @@ Shader "Eurydice/Character/Sky Light"
         _SignatureGlow ("Eye and pendant glow", Range(0,2)) = 0
         _ShadeColor ("Twilight shadow tint", Color) = (0.78,0.83,0.98,1)
         _SunColor ("Sunlit tint", Color) = (1,0.95,0.86,1)
+        _ThinTransmission ("Thin material transmission", Range(0,1)) = 0
         _ShadowFill ("Shadow fill", Range(0.1,1)) = 0.68
         _BandSoftness ("Light transition", Range(0.04,0.65)) = 0.32
         [HDR] _RimColor ("Edge light color", Color) = (1,0.88,0.68,1)
@@ -31,6 +32,7 @@ Shader "Eurydice/Character/Sky Light"
         CBUFFER_START(UnityPerMaterial)
             float4 _BaseMap_ST;
             half4 _BaseColor, _ShadeColor, _SunColor, _RimColor, _StitchColor;
+            half _ThinTransmission;
             half _ShadowFill, _BandSoftness, _RimStrength, _RimPower, _StitchGlow, _Cull;
             half _AtlasSaturation, _SignatureGlow, _UseLegwear;
             half4 _TrouserColor, _BootColor;
@@ -45,7 +47,7 @@ Shader "Eurydice/Character/Sky Light"
             #pragma target 3.5
             #pragma vertex CharacterVertex
             #pragma fragment CharacterFragment
-            #pragma multi_compile_fog
+            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Fog.hlsl"
             #pragma multi_compile_instancing
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
@@ -53,6 +55,7 @@ Shader "Eurydice/Character/Sky Light"
             #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "Assets/_Project/Environment/Shaders/MoonlitLowMist.hlsl"
             TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
             TEXTURE2D(_SignatureMap); SAMPLER(sampler_SignatureMap);
 
@@ -141,6 +144,12 @@ Shader "Eurydice/Character/Sky Light"
                 half3 fill = _ShadeColor.rgb * (_ShadowFill + 0.12h * sky) + 0.12h * saturate(SampleSH(n));
                 half3 daylight = _SunColor.rgb * (0.64h + 0.43h * min(sun.color, 2.0h));
                 half3 color = albedo * lerp(fill, daylight, lit);
+                half thin = _ThinTransmission * saturate((albedo.r - albedo.g) * 6);
+                if (_EurydiceLowMist.w > 0)
+                {
+                    color = albedo * MoonIrradiance(n, sun);
+                    color += ThinMoonLight(albedo, n, view, sun.direction, sun.color * sun.shadowAttenuation, thin);
+                }
                 half clothSheen = pow(saturate(dot(n, SafeNormalize(view + sun.direction))), 12.0h);
                 color += lerp(albedo, _SunColor.rgb, 0.14h) * (0.085h * clothSheen * sunEnergy * sun.shadowAttenuation);
 
@@ -158,7 +167,10 @@ Shader "Eurydice/Character/Sky Light"
                     #endif
                     uint lightCount = GetAdditionalLightsCount();
                     LIGHT_LOOP_BEGIN(lightCount)
-                        local += LocalDiffuse(GetAdditionalLight(lightIndex, i.positionWS, half4(1,1,1,1)), n);
+                        Light lamp = GetAdditionalLight(lightIndex, i.positionWS, half4(1,1,1,1));
+                        local += LocalDiffuse(lamp, n);
+                        if (_EurydiceLowMist.w > 0)
+                            color += ThinMoonLight(albedo, n, view, lamp.direction, lamp.color * lamp.distanceAttenuation, thin);
                     LIGHT_LOOP_END
                     color += albedo * min(local, 2.0h) * 0.55h;
                 #elif defined(_ADDITIONAL_LIGHTS_VERTEX)
@@ -176,7 +188,7 @@ Shader "Eurydice/Character/Sky Light"
                 }
                 if (_StitchGlow > 0.0h)
                     color += _StitchColor.rgb * (_StitchGlow * StitchMask(i.uv));
-                return half4(MixFog(color, i.fogFactor), 1);
+                return half4(MixFog(MoonlitLowMist(color, i.positionWS), i.fogFactor), 1);
             }
             ENDHLSL
         }

@@ -28,6 +28,7 @@ namespace Eurydice.Gameplay
         [SerializeField] private ParticleSystem wickSparks, threshold, constellation;
 
         private static readonly Dictionary<Scene, CampaignPresentation> Active = new();
+        private UnderworldLights lightFigures;
         private GameAudioManager audioManager;
         private ChapterProgress progress;
         public Texture2D View(int index) => chapters[index].view;
@@ -38,6 +39,14 @@ namespace Eurydice.Gameplay
         private void OnEnable()
         {
             Active[gameObject.scene] = this;
+            if (gameObject.scene.name.EndsWith("Large", StringComparison.Ordinal) && !lightFigures)
+            {
+                var host = new GameObject("Underworld light figures");
+                host.transform.SetParent(transform, false);
+                lightFigures = host.AddComponent<UnderworldLights>();
+                lightFigures.Initialize(chapterIndex);
+            }
+            if (lightFigures) lightFigures.gameObject.SetActive(true);
             audioManager = GetComponent<GameAudioManager>();
         }
 
@@ -52,6 +61,7 @@ namespace Eurydice.Gameplay
         private void OnDisable()
         {
             Active.Remove(gameObject.scene);
+            if (lightFigures) lightFigures.gameObject.SetActive(false);
             if (progress != null) progress.ChapterCompleted -= FinishChapter;
         }
 
@@ -61,12 +71,18 @@ namespace Eurydice.Gameplay
         {
             audioManager.PlayAt(ignite, position);
             Burst(wickSparks, position);
+            if (lightFigures) lightFigures.Respond(position, true, false);
         }
 
-        public void RevealStone(Vector3 position) => audioManager.PlayAt(reveal, position);
+        public void RevealStone(Vector3 position)
+        {
+            audioManager.PlayAt(reveal, position);
+            if (lightFigures) lightFigures.Respond(position, false, false);
+        }
         public void GatherStone(Vector3 position)
         {
             if (progress == null || !progress.IsComplete) audioManager.PlayAt(collect, position);
+            if (lightFigures) lightFigures.Respond(position, false, true);
         }
 
         public void LockedPortal(Vector3 position) => audioManager.PlayAt(locked, position);

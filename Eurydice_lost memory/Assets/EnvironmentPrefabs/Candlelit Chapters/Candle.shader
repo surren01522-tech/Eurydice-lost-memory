@@ -21,6 +21,7 @@ Shader "Eurydice/Candlelit Chapters/Candle"
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "Assets/_Project/Environment/Shaders/MoonlitLowMist.hlsl"
             CBUFFER_START(UnityPerMaterial)
             half4 _BaseColor;
             half _Heat,_Flame;
@@ -48,6 +49,8 @@ Shader "Eurydice/Candlelit Chapters/Candle"
                 {
                     half core=saturate(dot(normal,GetWorldSpaceNormalizeViewDir(i.world)))*saturate(1.25-i.height*3);
                     half3 emission=lerp(half3(1.6,.48,.075),half3(3.2,2.27,1.12),smoothstep(.03,.68,core));
+                    if (_EurydiceLowMist.w > 0)
+                        emission *= lerp(0.14h, 2.15h, NearlightWeight(i.world));
                     return half4(MixFog(emission,i.fog),1);
                 }
                 Light moon=GetMainLight(TransformWorldToShadowCoord(i.world));

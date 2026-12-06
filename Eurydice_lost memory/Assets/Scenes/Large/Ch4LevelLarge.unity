@@ -15,18 +15,18 @@ RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
   m_Fog: 1
-  m_FogColor: {r: 0.33333, g: 0.33725, b: 0.45490, a: 1}
-  m_FogMode: 2
-  m_FogDensity: 0.0068
+  m_FogColor: {r: 0.1843, g: 0.2000, b: 0.3176, a: 1}
+  m_FogMode: 3
+  m_FogDensity: 0.01984
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.42435, g: 0.42869, b: 0.55892, a: 1}
-  m_AmbientEquatorColor: {r: 0.32084, g: 0.32428, b: 0.42781, a: 1}
-  m_AmbientGroundColor: {r: 0.15029, g: 0.15575, b: 0.22954, a: 1}
+  m_AmbientSkyColor: {r: 0.2706, g: 0.2863, b: 0.4039, a: 1}
+  m_AmbientEquatorColor: {r: 0.1529, g: 0.1686, b: 0.2667, a: 1}
+  m_AmbientGroundColor: {r: 0.0863, g: 0.0941, b: 0.1490, a: 1}
   m_AmbientIntensity: 1
   m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 2100000, guid: e1108c152f3a40542b189952a40e805f, type: 2}
+  m_SkyboxMaterial: {fileID: 2100000, guid: e52469509ddc5a01bacad68844d418ae, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -178,7 +178,7 @@ PrefabInstance:
     - target: {fileID: 1002, guid: 823bdfb45ef446d48413e00ca459932b, type: 3}
       propertyPath: skyboxMaterial
       value: 
-      objectReference: {fileID: 2100000, guid: e1108c152f3a40542b189952a40e805f, type: 2}
+      objectReference: {fileID: 2100000, guid: e52469509ddc5a01bacad68844d418ae, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5226,9 +5226,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 8391634632517701975, guid: 931c7bbcef6cd9b4d961aed6208241cc, type: 3}
+      propertyPath: sharedProfile
+      value: 
+      objectReference: {fileID: 11400000, guid: c518fd2be5785beabdd62b487ee09088, type: 2}
     - target: {fileID: 1993417240245627959, guid: 931c7bbcef6cd9b4d961aed6208241cc, type: 3}
       propertyPath: m_Intensity
-      value: 0.91
+      value: 0.423
       objectReference: {fileID: 0}
     - target: {fileID: 1993417240245627959, guid: 931c7bbcef6cd9b4d961aed6208241cc, type: 3}
       propertyPath: m_Shadows.m_Strength
@@ -30208,6 +30212,24 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 662f81bfe8b7dd541b296baffa61d058, type: 2}
+--- !u!1001 &891630000001
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f4ae44b56a79e07458acfd6e65f86378, type: 3}
+--- !u!4 &891630000002 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3518104131459526933, guid: f4ae44b56a79e07458acfd6e65f86378, type: 3}
+  m_PrefabInstance: {fileID: 891630000001}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -30276,3 +30298,4 @@ SceneRoots:
   - {fileID: 833420040001}
   - {fileID: 847500000004}
   - {fileID: 2018411936}
+  - {fileID: 891630000002}

@@ -8,6 +8,7 @@ namespace Eurydice.Gameplay.Environment
     {
         [SerializeField, Range(0f, 1f)] private float strength = 0.8f;
         private static readonly int SurfaceLight = Shader.PropertyToID("_EurydiceStageSurfaceLight");
+        private static readonly int LowMist = Shader.PropertyToID("_EurydiceLowMist");
         private static StageSurfaceLighting owner;
         [SerializeField] private Texture2D pavingMask;
         [SerializeField] private Vector4 pavingWorldToUV;
@@ -41,6 +42,11 @@ namespace Eurydice.Gameplay.Environment
             {
                 owner = this;
                 Shader.SetGlobalFloat(SurfaceLight, strength);
+                Color haze = RenderSettings.fogColor;
+                if (QualitySettings.activeColorSpace == ColorSpace.Linear) haze = haze.linear;
+                float density = RenderSettings.fog && RenderSettings.fogMode == FogMode.ExponentialSquared
+                    ? RenderSettings.fogDensity : 0f;
+                Shader.SetGlobalVector(LowMist, new Vector4(haze.r, haze.g, haze.b, density));
                 Shader.SetGlobalTexture(PavingMask, pavingMask);
                 Shader.SetGlobalVector(PavingUV, pavingMask ? pavingWorldToUV : Vector4.zero);
             }
@@ -51,6 +57,7 @@ namespace Eurydice.Gameplay.Environment
         {
             if (owner != this) return;
             Shader.SetGlobalFloat(SurfaceLight, 0f);
+            Shader.SetGlobalVector(LowMist, Vector4.zero);
             Shader.SetGlobalVector(PavingUV, Vector4.zero);
             Shader.SetGlobalTexture(PavingMask, null);
             owner = null;

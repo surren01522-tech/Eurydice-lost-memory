@@ -24,6 +24,7 @@ Shader "Eurydice/Soul Stone/Faceted Glass"
             #pragma fragment Frag
             #pragma multi_compile_fog
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "Assets/_Project/Environment/Shaders/MoonlitLowMist.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareOpaqueTexture.hlsl"
             CBUFFER_START(UnityPerMaterial)
                 half4 _Deep, _Pale, _Gleam;
@@ -63,6 +64,11 @@ Shader "Eurydice/Soul Stone/Faceted Glass"
                 jewel+=_Gleam.rgb*(.27*ribbon*sky+.92*glint+edge*.65);
                 jewel=lerp(jewel,_Gleam.rgb*(.64+.32*i.h+.20*sin(_Time.y*1.5+i.h*2)),_Heart);
                 half alpha=saturate(_Opacity+(1-facet)*(.11+.09*(1-i.h))+_Edge*(.32*fresnel+.11*ribbon+.17*glint)+edge*.40);
+                if (_EurydiceLowMist.w > 0)
+                {
+                    half glimmer = 0.38h + 1.65h * saturate(edge + ribbon * sky + fresnel);
+                    jewel = lerp(jewel * 0.35h, jewel + _Gleam.rgb * glimmer, NearlightWeight(i.world));
+                }
                 half3 contribution=MixFog(jewel,i.fog)*alpha;
                 // Offset the transmitted opaque scene slightly while retaining transparent objects behind the shell.
                 if(_Bend>0 && _CameraOpaqueTexture_TexelSize.z>8)
