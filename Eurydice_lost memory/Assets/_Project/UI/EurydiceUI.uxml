@@ -22,6 +22,7 @@
                         <ui:Button name="open-journal" text="기억의 여정" class="choice hidden" />
                         <ui:Button name="open-settings" text="게임 설정" class="choice" />
                         <ui:Button name="open-controls" text="조작법" class="choice" />
+                        <ui:Button name="open-reset" text="저장 데이터 초기화" class="choice quiet hidden" />
                         <ui:Button name="open-quit" text="게임 종료" class="choice quiet" />
                     </ui:VisualElement>
                     <ui:VisualElement class="chapter-card">
@@ -68,6 +69,13 @@
                     <ui:VisualElement class="key-row"><ui:Label text="1 · 2 · 3" class="key" picking-mode="Ignore" /><ui:Label text="앉아서 이야기하기 · 차 마시기 · 열매 먹기" class="copy" picking-mode="Ignore" /></ui:VisualElement>
                     <ui:VisualElement class="key-row"><ui:Label text="F2" class="key" picking-mode="Ignore" /><ui:Label text="기억 연출 보기" class="copy" picking-mode="Ignore" /></ui:VisualElement>
                     <ui:VisualElement class="key-row"><ui:Label text="Esc" class="key" picking-mode="Ignore" /><ui:Label text="일시정지 · 뒤로" class="copy" picking-mode="Ignore" /></ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="reset-save" class="page hidden">
+                    <ui:Label text="챕터 진행, 협곡 완주 기록, 기억 연출 시청 기록을 초기화합니다. 되돌릴 수 없습니다." class="caption" />
+                    <ui:VisualElement class="quit-buttons">
+                        <ui:Button name="cancel-reset" text="취소" class="choice primary" />
+                        <ui:Button name="confirm-reset" text="초기화하기" class="choice" />
+                    </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="quit" class="page hidden">
                     <ui:Label text="게임을 종료할까요?" class="chapter-name" picking-mode="Ignore" />

@@ -27,6 +27,7 @@ namespace Eurydice.Gameplay.Progression
             "떠날 때 들리지 않던 화음이 협곡에 남았다."
         };
         private const string FirstClearKey = "Eurydice.EchoCanyon.FirstClearSeconds";
+        internal static void ResetFirstClear() => PlayerPrefs.DeleteKey(FirstClearKey);
         public static int FirstClearSeconds => PlayerPrefs.GetInt(FirstClearKey, 0);
         private float elapsed;
         private int arrivals;

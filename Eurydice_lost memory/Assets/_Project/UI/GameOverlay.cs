@@ -23,7 +23,7 @@ namespace Eurydice.Gameplay.UI
 
         [SerializeField] private Stage[] stages = Array.Empty<Stage>();
         [SerializeField] private AudioClip previewClip;
-        private enum Page { Play, Pause, Settings, Controls, Journal, Quit }
+        private enum Page { Play, Pause, Settings, Controls, Journal, Quit, ResetSave }
 
         private static GameOverlay current;
         [SerializeField] private bool titleScreen;
@@ -123,7 +123,22 @@ namespace Eurydice.Gameplay.UI
             }
             root.Q<Label>("chapter-name").text = stageTitle;
             settings = new GameSettingsPanel(root, Preview);
-            if (titleScreen) root.Q<Button>("resume").clicked += LoadLobby;
+            if (titleScreen)
+            {
+                root.Q<Button>("resume").clicked += LoadLobby;
+                var reset = root.Q<Button>("open-reset");
+                reset.RemoveFromClassList("hidden");
+                reset.clicked += () => ShowPage(Page.ResetSave);
+                root.Q<Button>("cancel-reset").clicked += Back;
+                root.Q<Button>("confirm-reset").clicked += () =>
+                {
+                    if (page != Page.ResetSave) return;
+                    ChapterSequence.ResetCampaign();
+                    RefreshProgress();
+                    ShowPage(Page.Pause);
+                    cardCaption.text = "저장 데이터를 초기화했습니다.";
+                };
+            }
             else root.Q<Button>("resume").clicked += Back;
             root.Q<Button>("back").clicked += Back;
             root.Q<Button>("open-settings").clicked += () => ShowPage(Page.Settings);
@@ -384,6 +399,7 @@ namespace Eurydice.Gameplay.UI
             shell.Q("back").EnableInClassList("hidden", titleScreen && next == Page.Pause);
             shell.Q<Button>("resume").text = titleScreen
                 ? (ChapterSequence.Completed > 0 ? "여정 이어가기" : "여정 시작") : "계속하기";
+            shell.Q("reset-save").EnableInClassList("hidden", next != Page.ResetSave);
             shell.Q("quit").EnableInClassList("hidden", next != Page.Quit);
             if (next == Page.Play) return;
             string focus = "back";
@@ -393,6 +409,7 @@ namespace Eurydice.Gameplay.UI
                 case Page.Pause: heading.text = titleScreen ? "바람의 잔향" : "잠시 멈춤"; focus = "resume"; break;
                 case Page.Settings: heading.text = "게임 설정"; settings.Open(); focus = "tab-audio"; break;
                 case Page.Controls: heading.text = "조작법"; break;
+                case Page.ResetSave: heading.text = "저장 데이터를 초기화할까요?"; focus = "cancel-reset"; break;
                 case Page.Quit: heading.text = "게임 종료"; focus = "stay"; break;
             }
             shell.Q<Button>(focus).Focus();

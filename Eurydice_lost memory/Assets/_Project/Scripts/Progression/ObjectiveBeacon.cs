@@ -22,7 +22,7 @@ namespace Eurydice.Gameplay.Progression
                     Vector3.forward, new Vector3(1,0,1), new Vector3(0,1,1), Vector3.one
                 };
                 quad.triangles = new[] { 0, 2, 1, 1, 2, 3, 4, 6, 5, 5, 6, 7 };
-                quad.bounds = new Bounds(Vector3.up * 8f, new Vector3(6f, 17f, 6f));
+                quad.bounds = new Bounds(Vector3.up * 20f, new Vector3(6f, 41f, 6f));
                 quad.UploadMeshData(true);
             }
             var host = new GameObject(isStone ? "Soul stone beacon" : "Candle beacon");

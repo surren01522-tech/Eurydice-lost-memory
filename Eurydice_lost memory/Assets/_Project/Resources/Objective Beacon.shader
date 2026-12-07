@@ -30,7 +30,7 @@ Shader "Eurydice/Objective Beacon"
                 float width = lerp(.55,.74,_Stone) * lerp(1,.45,uv.y);
                 width *= 1 + .7 * smoothstep(25,95,length(view));
                 float3 world = origin + float3(side.x,0,side.y) * ((uv.x*2-1)*width);
-                world.y += uv.y * lerp(12,16,_Stone);
+                world.y += uv.y * lerp(30,40,_Stone);
                 if (input.position.z > .5)
                     world = origin + float3(uv.x*2-1,.02,uv.y*2-1)*lerp(.8,1.05,_Stone);
                 o.clip = TransformWorldToHClip(world);

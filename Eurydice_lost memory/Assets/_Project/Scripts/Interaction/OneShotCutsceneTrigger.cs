@@ -64,6 +64,10 @@ namespace Eurydice.Gameplay.Interaction
             return result;
         }
 
+        private const string GenerationKey = "Eurydice.Sequence.Generation";
+        private static int WatchGeneration => PlayerPrefs.GetInt(GenerationKey, 1);
+        internal static void ResetWatched() => PlayerPrefs.SetInt(GenerationKey, WatchGeneration + 1);
+
         private string SaveKey => SavePrefix + sequenceNumber;
 
         private void Reset()
@@ -87,7 +91,7 @@ namespace Eurydice.Gameplay.Interaction
                 }
             }
 
-            if (rememberAfterRestart && PlayerPrefs.GetInt(SaveKey, 0) == 1)
+            if (rememberAfterRestart && PlayerPrefs.GetInt(SaveKey, 0) == WatchGeneration)
             {
                 gameObject.SetActive(false);
             }
@@ -172,7 +176,7 @@ namespace Eurydice.Gameplay.Interaction
 
             if (rememberAfterRestart)
             {
-                PlayerPrefs.SetInt(SaveKey, 1);
+                PlayerPrefs.SetInt(SaveKey, WatchGeneration);
                 PlayerPrefs.Save();
             }
 

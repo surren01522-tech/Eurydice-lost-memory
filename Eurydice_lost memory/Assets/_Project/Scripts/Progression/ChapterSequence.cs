@@ -16,6 +16,15 @@ namespace Eurydice.Gameplay.Progression
         public static bool CanEnter(int chapter) =>
             chapter >= 1 && chapter <= ChapterCount && chapter <= Completed + 1;
 
+        internal static void ResetCampaign()
+        {
+            PlayerPrefs.DeleteKey(SaveKey);
+            EchoWindCircuit.ResetFirstClear();
+            Eurydice.Gameplay.Interaction.OneShotCutsceneTrigger.ResetWatched();
+            PlayerPrefs.Save();
+            Changed?.Invoke();
+        }
+
         internal static void Complete(int chapter)
         {
             if (!CanEnter(chapter) || chapter != Completed + 1) return;
