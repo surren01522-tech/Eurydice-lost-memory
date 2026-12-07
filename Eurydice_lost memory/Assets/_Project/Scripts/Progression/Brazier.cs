@@ -16,6 +16,7 @@ namespace Eurydice.Gameplay.Progression
         [SerializeField, Min(0f)] private float interactionAnimationDuration = 1.2f;
 
         public bool IsLit { get; private set; }
+        private GameObject beacon;
         private bool countedForProgress;
         public bool HasBeenLit => countedForProgress;
 
@@ -27,8 +28,12 @@ namespace Eurydice.Gameplay.Progression
         {
             if (progress == null) progress = ChapterProgress.ForScene(gameObject.scene);
             progress.RegisterLight();
+            beacon = ObjectiveBeacon.Attach(transform, litVisual ? litVisual.transform.position : transform.position, false);
             ApplyVisualState();
         }
+
+        private void OnEnable() { if (beacon) beacon.SetActive(!IsLit); }
+        private void OnDisable() { if (beacon) beacon.SetActive(false); }
 
         private void OnDestroy()
         {
@@ -68,6 +73,7 @@ namespace Eurydice.Gameplay.Progression
 
         private void ApplyVisualState()
         {
+            if (beacon) beacon.SetActive(!IsLit && isActiveAndEnabled);
             if (unlitVisual != null) unlitVisual.SetActive(!IsLit);
             if (litVisual != null) litVisual.SetActive(IsLit);
         }

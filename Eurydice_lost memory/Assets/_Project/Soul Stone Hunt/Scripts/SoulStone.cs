@@ -24,6 +24,7 @@ namespace Eurydice.Gameplay.Progression
         private void Awake()
         {
             fragment = GetComponent<MemoryFragment>();
+            ObjectiveBeacon.Attach(transform, crystal.position, true);
             restPosition = crystal.localPosition;
             restRotation = crystal.localRotation;
             restScale = crystal.localScale;
