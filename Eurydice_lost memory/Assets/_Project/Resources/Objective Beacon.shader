@@ -27,7 +27,7 @@ Shader "Eurydice/Objective Beacon"
                 float3 origin = TransformObjectToWorld(float3(0,0,0));
                 float2 view = GetCameraPositionWS().xz - origin.xz;
                 float2 side = float2(view.y,-view.x) * rsqrt(max(dot(view,view),0.0001));
-                float width = lerp(.55,.74,_Stone) * lerp(1,.45,uv.y);
+                float width = lerp(.3384,.4536,_Stone) * lerp(1,.45,uv.y);
                 width *= 1 + .7 * smoothstep(25,95,length(view));
                 float3 world = origin + float3(side.x,0,side.y) * ((uv.x*2-1)*width);
                 world.y += uv.y * lerp(30,40,_Stone);
